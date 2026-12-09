@@ -1,0 +1,657 @@
+# Architecture: MVVM in layers
+
+[English](#english) · [Deutsch](#deutsch)
+
+## English
+
+All three apps share one architecture: **MVVM** (Model – View – ViewModel) for the UI, inside a
+**layered structure with ports and adapters**. The examples come from the Gym Tracker; the other
+apps use the same folders and rules.
+
+### Why this architecture
+
+Three goals drive it:
+
+1. **Swappable persistence** – IndexedDB, a background sync or a plain REST adapter, without
+   touching a single feature.
+2. **Swappable UI library** – business logic never imports the component library; only
+   presentational components do.
+3. **Testable business rules** – pure functions and services that run against an in-memory
+   adapter, without a browser.
+
+### MVVM, MVP and MVC – the difference that matters
+
+All three patterns separate what is shown from the logic behind it. They differ in **who talks
+to whom**:
+
+| Pattern | Who handles the UI logic | How the view gets updated                                                         |
+| ------- | ------------------------ | --------------------------------------------------------------------------------- |
+| MVC     | Controller               | The view reads the model; the controller reacts to input                          |
+| MVP     | Presenter                | The presenter knows the view (through an interface) and pushes values into it     |
+| MVVM    | ViewModel                | The view **binds** to observable state of the ViewModel; the ViewModel knows no view |
+
+The last column is why I prefer MVVM: the ViewModel has no reference to any component, so it can
+be tested without rendering anything, and a view can be redesigned without touching it. Angular
+signals make the binding cheap and explicit: the template reads a signal, Angular updates exactly
+what depends on it.
+
+### How MVVM maps to the folders
+
+```mermaid
+flowchart TB
+  subgraph View
+    P["Page (container)<br/>features/*/pages"]
+    U["Presentational components<br/>features/*/ui, ui/"]
+  end
+  subgraph ViewModel
+    S["Feature store (signalStore)<br/>features/*/state"]
+  end
+  subgraph Model
+    A["Use-case services<br/>application/"]
+    D["Domain: models, pure logic, ports<br/>domain/"]
+  end
+  R["Adapters: IndexedDB, HTTP, sync<br/>data/"]
+
+  P -- "inputs" --> U
+  U -- "outputs (intent)" --> P
+  P -- "reads signals, calls methods" --> S
+  S --> A
+  A --> D
+  R -. "implements ports" .-> D
+```
+
+| MVVM role | Where                    | Responsibility                                                              |
+| --------- | ------------------------ | --------------------------------------------------------------------------- |
+| Model     | `domain/`, `application/` | Data, business rules as pure functions, use cases, persistence **ports**    |
+| ViewModel | `features/*/state/`      | Loads data, derives what the view shows (`computed`), runs use cases        |
+| View      | `features/*/pages/`      | Container: connects store and components, no component-library imports     |
+| View      | `features/*/ui/`, `ui/`  | Presentational: data in via `input()`, intent out via `output()`            |
+
+Data flows in one direction: **state down, intent up.** A presentational component never changes
+state itself; it emits what the user wants, the page passes it to the store.
+
+### The layers
+
+```
+src/app
+├── domain/        Framework-free TypeScript: models, errors, pure logic, ports
+├── application/   Use-case services (the API features call), change notifications
+├── data/          Adapters implementing the ports
+│   ├── local/     Dexie/IndexedDB (schema + migrations, repositories, change log)
+│   ├── remote/    HTTP repositories for the REST backend
+│   └── sync/      Offline-first background sync (outbox push + cursor pull)
+├── core/          App-wide, UI-agnostic infrastructure: access control, i18n, theme, feedback ports
+├── ui/            UI kit adapter (PrimeNG): primitives, layout, charts, dialogs, pipes, theme
+├── shared/        Generic helpers (formatting, files, UUID)
+├── features/
+│   └── <feature>/
+│       ├── state/  ViewModel: feature store
+│       ├── pages/  View: routed containers
+│       └── ui/     View: presentational components
+├── app.config.ts  Composition root: selects the data adapter and the UI kit
+└── app.routes.ts  Lazy feature routes
+```
+
+#### Dependency rules
+
+| Layer       | May depend on                                                            |
+| ----------- | ------------------------------------------------------------------------ |
+| domain      | nothing                                                                  |
+| application | domain, shared                                                           |
+| data        | domain, shared                                                           |
+| core        | application, domain, shared                                              |
+| ui          | core, domain, shared                                                     |
+| features    | application, core, domain, shared, ui – never another feature or `data/` |
+
+The layers form no cycle, and **the rules are not a convention but a lint error**. Excerpt from
+`eslint.config.js`:
+
+```js
+const NO_UI_LIBRARY = pattern(
+  UI_LIBRARY,
+  'The UI library is only used in presentational components (src/app/ui, features/*/ui).',
+);
+const NO_DATA = pattern(
+  ['**/data/local/**', '**/data/remote/**', '**/data/provide-data-layer'],
+  'Only app.config.ts wires the data layer; depend on the ports in domain/ports.',
+);
+
+// …
+{
+  files: ['src/app/domain/**/*.ts'],
+  ignores: ['**/*.spec.ts'],
+  rules: restrict(
+    pattern(
+      ['@angular/*', 'rxjs', 'rxjs/*', ...UI_LIBRARY, 'dexie', '@ngx-translate/*'],
+      'The domain is framework-free TypeScript.',
+    ),
+    pattern(
+      ['**/application/**', '**/data/**', '**/core/**', '**/ui/**', '**/features/**'],
+      'The domain must not depend on outer layers.',
+    ),
+  ),
+},
+```
+
+A wrong import fails CI with a message that explains the rule. That matters even more when
+coding agents write code (see [Working with coding agents](04-coding-agents.md)).
+
+### Model: ports and adapters
+
+The application layer depends on abstract repositories in `domain/ports`. Abstract classes
+instead of interfaces double as Angular DI tokens, without the domain importing Angular:
+
+```ts
+/**
+ * Repositories are deliberately "dumb": CRUD plus the queries the app needs. Business rules
+ * (cascades, invariants) live in the application services and pure domain logic.
+ */
+export abstract class EntityRepository<T extends { id: string }> {
+  abstract getAll(): Promise<T[]>;
+  abstract getById(id: string): Promise<T | undefined>;
+  /** Inserts or fully replaces the entity (upsert). */
+  abstract save(entity: T): Promise<void>;
+  abstract saveMany(entities: T[]): Promise<void>;
+  /** Deleting a missing entity is not an error. */
+  abstract delete(id: string): Promise<void>;
+}
+
+export abstract class WorkoutSessionRepository extends EntityRepository<WorkoutSession> {
+  /** The `limit` most recently completed sessions, most recent first. */
+  abstract findLatestCompleted(limit: number): Promise<WorkoutSession[]>;
+  // …
+}
+```
+
+Only the composition root chooses the adapter – switching persistence is one line:
+
+```ts
+// app.config.ts
+provideDataLayer({ mode: 'local' });                          // IndexedDB only, no backend
+provideDataLayer({ mode: 'sync', apiBaseUrl: '/api/v1' });    // offline-first + background sync
+provideDataLayer({ mode: 'remote', apiBaseUrl: '/api/v1' });  // REST only
+```
+
+Every successful write reports a change (`DataChangeNotifier`); the sync engine reports pulled
+remote changes the same way. Stores reload on a per-entity version signal, so the UI stays
+current no matter where the data came from.
+
+### ViewModel: the feature store
+
+Feature stores are `signalStore`s from `@ngrx/signals`, provided by the page (one instance per
+page). State, derived values and methods – business rules are called, not re-implemented
+(shortened):
+
+```ts
+/** Muscle groups and exercises: browse, search, create, edit, archive, delete. */
+export const ExerciseLibraryStore = signalStore(
+  withState<ExerciseLibraryState>({
+    muscleGroups: [],
+    exercises: [],
+    query: '',
+    loaded: false,
+    importing: false,
+  }),
+  withComputed((store) => {
+    const matching = computed(() =>
+      store.exercises().filter((exercise) => matchesExerciseQuery(exercise, store.query())),
+    );
+    return {
+      groups: computed(() => {
+        const groups = groupExercisesByMuscleGroup(matching(), store.muscleGroups());
+        // While searching, hide groups without hits.
+        return store.query().trim() ? groups.filter((entry) => entry.exercises.length > 0) : groups;
+      }),
+      archived: computed(() =>
+        matching()
+          .filter((exercise) => exercise.archived)
+          .sort((a, b) => a.name.localeCompare(b.name)),
+      ),
+    };
+  }),
+  withMethods((store, exercises = inject(ExerciseService), feedback = inject(UserFeedback)) => ({
+    setQuery(query: string): void {
+      patchState(store, { query });
+    },
+    async archiveExercise(exercise: Exercise): Promise<void> {
+      // … calls the use case, shows a toast with "Undo"
+    },
+    // …
+  })),
+  withHooks({
+    onInit(store, changes = inject(DataChangeNotifier)) {
+      // Reload whenever exercises or muscle groups change – locally or through sync.
+      effect(() => {
+        changes.version('exercises')();
+        changes.version('muscleGroups')();
+        untracked(() => void store.load());
+      });
+    },
+  }),
+);
+```
+
+`matchesExerciseQuery` and `groupExercisesByMuscleGroup` are pure functions from
+`domain/logic` – the store stays thin and the rules stay testable.
+
+### View: container and presentational components
+
+The **page** wires store and components. It may not import PrimeNG (lint rule):
+
+```ts
+@Component({
+  selector: 'app-exercise-library-page',
+  providers: [ExerciseLibraryStore],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    @if (store.loaded()) {
+      <app-library-toolbar
+        [query]="store.query()"
+        [canAddExercise]="store.muscleGroups().length > 0"
+        (queryChange)="store.setQuery($event)"
+        (addExercise)="openExerciseDialog(null, '')"
+      />
+      @for (entry of store.groups(); track entry.group.id) {
+        <app-muscle-group-section
+          [entry]="entry"
+          (archiveExercise)="store.archiveExercise($event)"
+        />
+      }
+    } @else {
+      <app-page-skeleton variant="library" />
+    }
+  `,
+})
+export class ExerciseLibraryPageComponent {
+  protected readonly store = inject(ExerciseLibraryStore);
+}
+```
+
+The **presentational component** knows only its inputs and outputs. It is the one place where
+PrimeNG appears:
+
+```ts
+/** Search field plus create actions. */
+@Component({
+  selector: 'app-library-toolbar',
+  imports: [TranslatePipe, Button, IconField, InputIcon, InputText, IconComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <p-iconfield class="flex-1">
+      <p-inputicon styleClass="pi pi-search" />
+      <input
+        pInputText
+        type="search"
+        [value]="query()"
+        (input)="queryChange.emit($any($event.target).value)"
+        [attr.aria-label]="'library.search' | translate"
+      />
+    </p-iconfield>
+    <p-button
+      [label]="'library.exercise.single' | translate"
+      [disabled]="!canAddExercise()"
+      (onClick)="addExercise.emit()"
+    />
+  `,
+})
+export class LibraryToolbarComponent {
+  readonly query = input('');
+  readonly canAddExercise = input(false);
+
+  readonly queryChange = output<string>();
+  readonly addExercise = output<void>();
+}
+```
+
+Cross-cutting UI (toasts, confirmation dialogs) sits behind ports in `core/feedback`
+(`NotificationService`, `ConfirmService`); `provideUiKit()` binds them to PrimeNG. Replacing the
+component library therefore touches `ui/`, `features/*/ui/` and one provider – the domain,
+services, stores and pages stay as they are.
+
+### Testing follows the layers
+
+| Level        | Tool                                  | What it proves                                   |
+| ------------ | ------------------------------------- | ------------------------------------------------ |
+| Domain logic | Vitest                                | Business rules, edge cases                       |
+| Services     | Vitest + in-memory adapter            | Use cases without a database                     |
+| Adapters     | fake-indexeddb, HttpTestingController | Persistence and the REST contract                |
+| Stores / UI  | TestBed                               | ViewModel behaviour, component inputs and outputs |
+| End-to-end   | Playwright (desktop + phone) + axe    | Real production build, accessibility per page    |
+
+### Variations between the apps
+
+- **Gym Tracker** – offline-first: IndexedDB is the source of truth for the UI, a sync engine
+  pushes an outbox and pulls by cursor; the Spring Boot backend delivers the app only after login.
+- **Transcript Analyzer** – the server is the single data source (processing needs it anyway),
+  so there is only a remote adapter; the FastAPI backend serves the app.
+- **Application Manager** – no backend at all; everything lives in IndexedDB. Two build
+  _flavors_ from one code base keep developer-only features out of the public bundle.
+
+## Deutsch
+
+Alle drei Apps teilen eine Architektur: **MVVM** (Model – View – ViewModel) für die Oberfläche,
+eingebettet in eine **Schichtenstruktur mit Ports und Adaptern**. Die Beispiele stammen aus dem
+Gym Tracker; die anderen Apps nutzen dieselben Ordner und Regeln.
+
+### Warum diese Architektur
+
+Drei Ziele bestimmen sie:
+
+1. **Austauschbare Persistenz** – IndexedDB, eine Hintergrund-Synchronisation oder ein reiner
+   REST-Adapter, ohne ein einziges Feature anzufassen.
+2. **Austauschbare UI-Bibliothek** – Geschäftslogik importiert nie die Komponentenbibliothek; das
+   tun nur Präsentationskomponenten.
+3. **Testbare Geschäftsregeln** – reine Funktionen und Services, die gegen einen
+   In-Memory-Adapter laufen, ohne Browser.
+
+### MVVM, MVP und MVC – der Unterschied, auf den es ankommt
+
+Alle drei Muster trennen das Angezeigte von der Logik dahinter. Sie unterscheiden sich darin,
+**wer mit wem spricht**:
+
+| Muster | Wer die UI-Logik trägt | Wie die View aktualisiert wird                                                          |
+| ------ | ---------------------- | --------------------------------------------------------------------------------------- |
+| MVC    | Controller             | Die View liest das Model; der Controller reagiert auf Eingaben                          |
+| MVP    | Presenter              | Der Presenter kennt die View (über ein Interface) und schiebt Werte hinein              |
+| MVVM   | ViewModel              | Die View **bindet** sich an beobachtbaren Zustand des ViewModels; das ViewModel kennt keine View |
+
+Die letzte Spalte ist der Grund, warum ich MVVM bevorzuge: Das ViewModel hat keine Referenz auf
+eine Komponente. Es lässt sich testen, ohne etwas zu rendern, und eine View lässt sich
+umgestalten, ohne es anzufassen. Angular-Signals machen die Bindung günstig und explizit: Das
+Template liest ein Signal, Angular aktualisiert genau das, was davon abhängt.
+
+### Wie MVVM auf die Ordner abgebildet ist
+
+```mermaid
+flowchart TB
+  subgraph View
+    P["Page (Container)<br/>features/*/pages"]
+    U["Präsentationskomponenten<br/>features/*/ui, ui/"]
+  end
+  subgraph ViewModel
+    S["Feature-Store (signalStore)<br/>features/*/state"]
+  end
+  subgraph Model
+    A["Use-Case-Services<br/>application/"]
+    D["Domain: Modelle, reine Logik, Ports<br/>domain/"]
+  end
+  R["Adapter: IndexedDB, HTTP, Sync<br/>data/"]
+
+  P -- "Inputs" --> U
+  U -- "Outputs (Absicht)" --> P
+  P -- "liest Signals, ruft Methoden" --> S
+  S --> A
+  A --> D
+  R -. "implementiert Ports" .-> D
+```
+
+| MVVM-Rolle | Wo                        | Aufgabe                                                                       |
+| ---------- | ------------------------- | ----------------------------------------------------------------------------- |
+| Model      | `domain/`, `application/` | Daten, Geschäftsregeln als reine Funktionen, Use Cases, Persistenz-**Ports**  |
+| ViewModel  | `features/*/state/`       | Lädt Daten, leitet ab, was die View zeigt (`computed`), führt Use Cases aus   |
+| View       | `features/*/pages/`       | Container: verbindet Store und Komponenten, keine Imports der Komponentenbibliothek |
+| View       | `features/*/ui/`, `ui/`   | Präsentation: Daten rein über `input()`, Absicht raus über `output()`         |
+
+Daten fließen in eine Richtung: **Zustand nach unten, Absicht nach oben.** Eine
+Präsentationskomponente ändert nie selbst Zustand; sie meldet, was der Nutzer will, die Page gibt
+es an den Store weiter.
+
+### Die Schichten
+
+```
+src/app
+├── domain/        Framework-freies TypeScript: Modelle, Fehler, reine Logik, Ports
+├── application/   Use-Case-Services (die API für Features), Änderungsbenachrichtigungen
+├── data/          Adapter, die die Ports implementieren
+│   ├── local/     Dexie/IndexedDB (Schema + Migrationen, Repositories, Änderungsprotokoll)
+│   ├── remote/    HTTP-Repositories für das REST-Backend
+│   └── sync/      Offline-first-Synchronisation im Hintergrund (Outbox-Push + Cursor-Pull)
+├── core/          App-weite, UI-unabhängige Infrastruktur: Zugriffskontrolle, i18n, Theme, Feedback-Ports
+├── ui/            UI-Kit-Adapter (PrimeNG): Grundbausteine, Layout, Diagramme, Dialoge, Pipes, Theme
+├── shared/        Allgemeine Helfer (Formatierung, Dateien, UUID)
+├── features/
+│   └── <feature>/
+│       ├── state/  ViewModel: Feature-Store
+│       ├── pages/  View: geroutete Container
+│       └── ui/     View: Präsentationskomponenten
+├── app.config.ts  Composition Root: wählt Datenadapter und UI-Kit
+└── app.routes.ts  Lazy geladene Feature-Routen
+```
+
+#### Abhängigkeitsregeln
+
+| Schicht     | Darf abhängen von                                                            |
+| ----------- | ---------------------------------------------------------------------------- |
+| domain      | nichts                                                                       |
+| application | domain, shared                                                               |
+| data        | domain, shared                                                               |
+| core        | application, domain, shared                                                  |
+| ui          | core, domain, shared                                                         |
+| features    | application, core, domain, shared, ui – nie von einem anderen Feature oder `data/` |
+
+Die Schichten bilden keinen Zyklus, und **die Regeln sind keine Konvention, sondern ein
+Lint-Fehler**. Auszug aus `eslint.config.js`:
+
+```js
+const NO_UI_LIBRARY = pattern(
+  UI_LIBRARY,
+  'The UI library is only used in presentational components (src/app/ui, features/*/ui).',
+);
+const NO_DATA = pattern(
+  ['**/data/local/**', '**/data/remote/**', '**/data/provide-data-layer'],
+  'Only app.config.ts wires the data layer; depend on the ports in domain/ports.',
+);
+
+// …
+{
+  files: ['src/app/domain/**/*.ts'],
+  ignores: ['**/*.spec.ts'],
+  rules: restrict(
+    pattern(
+      ['@angular/*', 'rxjs', 'rxjs/*', ...UI_LIBRARY, 'dexie', '@ngx-translate/*'],
+      'The domain is framework-free TypeScript.',
+    ),
+    pattern(
+      ['**/application/**', '**/data/**', '**/core/**', '**/ui/**', '**/features/**'],
+      'The domain must not depend on outer layers.',
+    ),
+  ),
+},
+```
+
+Ein falscher Import lässt die CI scheitern, mit einer Meldung, die die Regel erklärt. Das zählt
+umso mehr, wenn Coding Agents Code schreiben (siehe
+[Arbeit mit Coding Agents](04-coding-agents.md#deutsch)).
+
+### Modell: Ports und Adapter
+
+Die Application-Schicht hängt von abstrakten Repositories in `domain/ports` ab. Abstrakte Klassen
+statt Interfaces dienen zugleich als Angular-DI-Tokens, ohne dass die Domain Angular importiert:
+
+```ts
+/**
+ * Repositories are deliberately "dumb": CRUD plus the queries the app needs. Business rules
+ * (cascades, invariants) live in the application services and pure domain logic.
+ */
+export abstract class EntityRepository<T extends { id: string }> {
+  abstract getAll(): Promise<T[]>;
+  abstract getById(id: string): Promise<T | undefined>;
+  /** Inserts or fully replaces the entity (upsert). */
+  abstract save(entity: T): Promise<void>;
+  abstract saveMany(entities: T[]): Promise<void>;
+  /** Deleting a missing entity is not an error. */
+  abstract delete(id: string): Promise<void>;
+}
+
+export abstract class WorkoutSessionRepository extends EntityRepository<WorkoutSession> {
+  /** The `limit` most recently completed sessions, most recent first. */
+  abstract findLatestCompleted(limit: number): Promise<WorkoutSession[]>;
+  // …
+}
+```
+
+Nur der Composition Root wählt den Adapter – die Persistenz zu wechseln ist eine Zeile:
+
+```ts
+// app.config.ts
+provideDataLayer({ mode: 'local' });                          // nur IndexedDB, kein Backend
+provideDataLayer({ mode: 'sync', apiBaseUrl: '/api/v1' });    // offline-first + Hintergrund-Sync
+provideDataLayer({ mode: 'remote', apiBaseUrl: '/api/v1' });  // nur REST
+```
+
+Jeder erfolgreiche Schreibvorgang meldet eine Änderung (`DataChangeNotifier`); die Sync-Engine
+meldet vom Server geholte Änderungen auf dieselbe Weise. Stores laden über ein Versions-Signal je
+Entität neu, sodass die Oberfläche aktuell bleibt, egal woher die Daten kamen.
+
+### ViewModel: der Feature-Store
+
+Feature-Stores sind `signalStore`s aus `@ngrx/signals`, bereitgestellt von der Page (eine Instanz
+pro Page). Zustand, abgeleitete Werte und Methoden – Geschäftsregeln werden aufgerufen, nicht neu
+implementiert (gekürzt):
+
+```ts
+/** Muscle groups and exercises: browse, search, create, edit, archive, delete. */
+export const ExerciseLibraryStore = signalStore(
+  withState<ExerciseLibraryState>({
+    muscleGroups: [],
+    exercises: [],
+    query: '',
+    loaded: false,
+    importing: false,
+  }),
+  withComputed((store) => {
+    const matching = computed(() =>
+      store.exercises().filter((exercise) => matchesExerciseQuery(exercise, store.query())),
+    );
+    return {
+      groups: computed(() => {
+        const groups = groupExercisesByMuscleGroup(matching(), store.muscleGroups());
+        // While searching, hide groups without hits.
+        return store.query().trim() ? groups.filter((entry) => entry.exercises.length > 0) : groups;
+      }),
+      archived: computed(() =>
+        matching()
+          .filter((exercise) => exercise.archived)
+          .sort((a, b) => a.name.localeCompare(b.name)),
+      ),
+    };
+  }),
+  withMethods((store, exercises = inject(ExerciseService), feedback = inject(UserFeedback)) => ({
+    setQuery(query: string): void {
+      patchState(store, { query });
+    },
+    async archiveExercise(exercise: Exercise): Promise<void> {
+      // … calls the use case, shows a toast with "Undo"
+    },
+    // …
+  })),
+  withHooks({
+    onInit(store, changes = inject(DataChangeNotifier)) {
+      // Reload whenever exercises or muscle groups change – locally or through sync.
+      effect(() => {
+        changes.version('exercises')();
+        changes.version('muscleGroups')();
+        untracked(() => void store.load());
+      });
+    },
+  }),
+);
+```
+
+`matchesExerciseQuery` und `groupExercisesByMuscleGroup` sind reine Funktionen aus
+`domain/logic` – der Store bleibt schlank und die Regeln bleiben testbar.
+
+### View: Container- und Präsentationskomponenten
+
+Die **Page** verbindet Store und Komponenten. Sie darf PrimeNG nicht importieren (Lint-Regel):
+
+```ts
+@Component({
+  selector: 'app-exercise-library-page',
+  providers: [ExerciseLibraryStore],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    @if (store.loaded()) {
+      <app-library-toolbar
+        [query]="store.query()"
+        [canAddExercise]="store.muscleGroups().length > 0"
+        (queryChange)="store.setQuery($event)"
+        (addExercise)="openExerciseDialog(null, '')"
+      />
+      @for (entry of store.groups(); track entry.group.id) {
+        <app-muscle-group-section
+          [entry]="entry"
+          (archiveExercise)="store.archiveExercise($event)"
+        />
+      }
+    } @else {
+      <app-page-skeleton variant="library" />
+    }
+  `,
+})
+export class ExerciseLibraryPageComponent {
+  protected readonly store = inject(ExerciseLibraryStore);
+}
+```
+
+Die **Präsentationskomponente** kennt nur ihre Inputs und Outputs. Sie ist der einzige Ort, an
+dem PrimeNG vorkommt:
+
+```ts
+/** Search field plus create actions. */
+@Component({
+  selector: 'app-library-toolbar',
+  imports: [TranslatePipe, Button, IconField, InputIcon, InputText, IconComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <p-iconfield class="flex-1">
+      <p-inputicon styleClass="pi pi-search" />
+      <input
+        pInputText
+        type="search"
+        [value]="query()"
+        (input)="queryChange.emit($any($event.target).value)"
+        [attr.aria-label]="'library.search' | translate"
+      />
+    </p-iconfield>
+    <p-button
+      [label]="'library.exercise.single' | translate"
+      [disabled]="!canAddExercise()"
+      (onClick)="addExercise.emit()"
+    />
+  `,
+})
+export class LibraryToolbarComponent {
+  readonly query = input('');
+  readonly canAddExercise = input(false);
+
+  readonly queryChange = output<string>();
+  readonly addExercise = output<void>();
+}
+```
+
+Querschnittliche UI (Toasts, Bestätigungsdialoge) liegt hinter Ports in `core/feedback`
+(`NotificationService`, `ConfirmService`); `provideUiKit()` bindet sie an PrimeNG. Ein Wechsel der
+Komponentenbibliothek betrifft daher `ui/`, `features/*/ui/` und einen Provider – Domain,
+Services, Stores und Pages bleiben, wie sie sind.
+
+### Tests folgen den Schichten
+
+| Ebene          | Werkzeug                              | Was sie belegt                                        |
+| -------------- | ------------------------------------- | ----------------------------------------------------- |
+| Domänenlogik   | Vitest                                | Geschäftsregeln, Grenzfälle                           |
+| Services       | Vitest + In-Memory-Adapter            | Use Cases ohne Datenbank                              |
+| Adapter        | fake-indexeddb, HttpTestingController | Persistenz und REST-Vertrag                           |
+| Stores / UI    | TestBed                               | Verhalten des ViewModels, Inputs und Outputs          |
+| End-to-End     | Playwright (Desktop + Smartphone) + axe | Echter Produktions-Build, Barrierefreiheit je Seite |
+
+### Unterschiede zwischen den Apps
+
+- **Gym Tracker** – offline-first: IndexedDB ist die Quelle der Wahrheit für die Oberfläche, eine
+  Sync-Engine schiebt eine Outbox hoch und holt Änderungen per Cursor; das Spring-Boot-Backend
+  liefert die App erst nach dem Login aus.
+- **Transcript Analyzer** – der Server ist die einzige Datenquelle (die Verarbeitung braucht ihn
+  ohnehin), daher gibt es nur einen Remote-Adapter; das FastAPI-Backend liefert die App aus.
+- **Application Manager** – gar kein Backend; alles liegt in IndexedDB. Zwei Build-_Flavors_ aus
+  einer Codebasis halten Funktionen, die nur für den Entwickler gedacht sind, aus dem öffentlichen
+  Bundle heraus.
