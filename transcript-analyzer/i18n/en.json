@@ -69,7 +69,8 @@
     "API_KEY_INVALID": "The AI provider rejects your API key. Check it in the settings under “AI”.",
     "OUTSIDE_WINDOW": "It is outside your time window right now. The check starts once it opens.",
     "load_server": "The app could not load the data just now.",
-    "LAST_SUMMARY": "The last summary of a video stays. Delete the video instead."
+    "LAST_SUMMARY": "The last summary of a video stays. Delete the video instead.",
+    "DEMO_DISABLED": "This is switched off in the demo – no API key is stored here."
   },
   "app_update": {
     "ready": "A new version of the app is ready.",

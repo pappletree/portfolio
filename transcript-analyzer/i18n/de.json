@@ -69,7 +69,8 @@
     "API_KEY_INVALID": "Der KI-Anbieter lehnt deinen API-Key ab. Prüfe ihn in den Einstellungen unter „KI“.",
     "OUTSIDE_WINDOW": "Gerade ist außerhalb deines Zeitfensters. Die Prüfung startet, sobald es sich öffnet.",
     "load_server": "Die App konnte die Daten gerade nicht laden.",
-    "LAST_SUMMARY": "Die letzte Zusammenfassung eines Videos bleibt. Lösche stattdessen das Video."
+    "LAST_SUMMARY": "Die letzte Zusammenfassung eines Videos bleibt. Lösche stattdessen das Video.",
+    "DEMO_DISABLED": "In der Demo ist das abgeschaltet – hier wird kein API-Key gespeichert."
   },
   "app_update": {
     "ready": "Eine neue Version der App ist bereit.",
