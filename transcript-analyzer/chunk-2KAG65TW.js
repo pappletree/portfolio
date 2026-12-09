@@ -1,0 +1,1 @@
+import{b as t}from"./chunk-63ZTPCR3.js";import"./chunk-HRJ6RLMW.js";import"./chunk-7CGTOI24.js";var n=[{path:"",title:"login.title",data:{brand:!0},canActivate:[t],loadComponent:()=>import("./chunk-BU4NSFUY.js").then(o=>o.LoginPageComponent)}];export{n as LOGIN_ROUTES};

@@ -170,7 +170,17 @@
         "one": "{{count}} Woche in Folge geschafft",
         "other": "{{count}} Wochen in Folge geschafft"
       },
-      "no_streak": "Schaffe dein Ziel, um eine Serie zu starten."
+      "no_streak": "Schaffe dein Ziel, um eine Serie zu starten.",
+      "days_caption": "Trainingstage der Vorwoche und dieser Woche",
+      "previous_week": "Vorwoche",
+      "this_week": "Diese Woche",
+      "day_upcoming": "noch offen",
+      "today": "heute",
+      "day_workouts": {
+        "one": "{{count}} Training",
+        "other": "{{count}} Trainings"
+      },
+      "day_rest": "kein Training"
     },
     "muscle_sets": {
       "title": "Sätze pro Muskelgruppe",
@@ -180,7 +190,8 @@
       "no_target": "ohne Ziel",
       "progress_sr": "{{sets}} von {{target}} Sätzen",
       "reached_sr": "{{sets}} von {{target}} Sätzen, Ziel erreicht"
-    }
+    },
+    "other_plans": "Weitere Pläne"
   },
   "plans": {
     "new": "Neuer Plan",
@@ -289,7 +300,9 @@
     "notifications_on": "Bei Ablauf benachrichtigen",
     "notifications_off": "Benachrichtigungen ausschalten",
     "finished": "Pause vorbei",
-    "auto": "Auto-Start"
+    "auto": "Auto-Start",
+    "expand": "Pausentimer ausklappen",
+    "collapse": "Pausentimer einklappen"
   },
   "workout": {
     "title": "Training",
@@ -376,7 +389,24 @@
       "hint": "Deaktiviert: Die Übung wird in diesem Training übersprungen und zählt nicht zu den offenen Sätzen.",
       "plan_off": "Die Übung ist auch im Plan „{{plan}}“ deaktiviert.",
       "plan_on": "Die Übung ist auch im Plan „{{plan}}“ wieder aktiv."
-    }
+    },
+    "dock": {
+      "label": "Satzeingabe",
+      "title": "Satz {{number}} · {{exercise}}",
+      "complete": "Satz {{number}} OK",
+      "next": "Weiter",
+      "apply": "Übernehmen",
+      "apply_label": "Werte von vorher in Satz {{number}} übernehmen: {{weight}} × {{reps}}",
+      "collapse": "Satzeingabe einklappen",
+      "expand": "Satzeingabe ausklappen"
+    },
+    "set_sheet": {
+      "title": "Satz {{number}} · {{exercise}}",
+      "group": "Satz",
+      "remove": "Satz entfernen"
+    },
+    "select_set": "Satz {{number}} bearbeiten ({{exercise}})",
+    "start": "Start"
   },
   "history": {
     "detail_title": "Training",
@@ -591,7 +621,7 @@
         "green": "Grün",
         "amber": "Bernstein",
         "orange": "Orange",
-        "red": "Rot",
+        "red": "Korall",
         "pink": "Pink"
       },
       "font_size": "Schriftgröße",
@@ -800,7 +830,7 @@
       "drop": "D",
       "failure": "V"
     },
-    "menu": "Satz {{number}} ({{exercise}}): {{type}} – Satztyp ändern"
+    "menu": "Satz {{number}} ({{exercise}}): {{type}} – Aktionen"
   },
   "load": {
     "title": "Belastungsart",
@@ -957,15 +987,10 @@
     },
     "context": "Satz {{number}}, {{exercise}}",
     "skip": "Überspringen",
-    "change": "{{effort}} bei Satz {{number}} ändern",
     "none": "Keine Angabe",
     "menu": {
       "rir": "RIR (Wdh. in Reserve)",
       "rpe": "RPE (Anstrengung)"
-    },
-    "add": {
-      "rir": "RIR für Satz {{number}} eintragen",
-      "rpe": "RPE für Satz {{number}} eintragen"
     }
   },
   "performance": {

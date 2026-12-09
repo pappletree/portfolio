@@ -170,7 +170,17 @@
         "one": "Goal reached {{count}} week in a row",
         "other": "Goal reached {{count}} weeks in a row"
       },
-      "no_streak": "Reach your goal to start a streak."
+      "no_streak": "Reach your goal to start a streak.",
+      "days_caption": "Training days of last week and this week",
+      "previous_week": "Last week",
+      "this_week": "This week",
+      "day_upcoming": "still to come",
+      "today": "today",
+      "day_workouts": {
+        "one": "{{count}} workout",
+        "other": "{{count}} workouts"
+      },
+      "day_rest": "no workout"
     },
     "muscle_sets": {
       "title": "Sets per muscle group",
@@ -180,7 +190,8 @@
       "no_target": "no target",
       "progress_sr": "{{sets}} of {{target}} sets",
       "reached_sr": "{{sets}} of {{target}} sets, target reached"
-    }
+    },
+    "other_plans": "Other plans"
   },
   "plans": {
     "new": "New plan",
@@ -289,7 +300,9 @@
     "notifications_on": "Notify when finished",
     "notifications_off": "Turn off notifications",
     "finished": "Rest is over",
-    "auto": "Auto start"
+    "auto": "Auto start",
+    "expand": "Expand rest timer",
+    "collapse": "Collapse rest timer"
   },
   "workout": {
     "title": "Workout",
@@ -376,7 +389,24 @@
       "hint": "Disabled: the exercise is skipped in this workout and its sets do not count as open.",
       "plan_off": "The exercise is disabled in the plan “{{plan}}” as well.",
       "plan_on": "The exercise is active again in the plan “{{plan}}” as well."
-    }
+    },
+    "dock": {
+      "label": "Set entry",
+      "title": "Set {{number}} · {{exercise}}",
+      "complete": "Set {{number}} OK",
+      "next": "Next",
+      "apply": "Apply",
+      "apply_label": "Use previous values for set {{number}}: {{weight}} × {{reps}}",
+      "collapse": "Collapse set entry",
+      "expand": "Expand set entry"
+    },
+    "set_sheet": {
+      "title": "Set {{number}} · {{exercise}}",
+      "group": "Set",
+      "remove": "Remove set"
+    },
+    "select_set": "Edit set {{number}} ({{exercise}})",
+    "start": "Start"
   },
   "history": {
     "detail_title": "Workout",
@@ -591,7 +621,7 @@
         "green": "Green",
         "amber": "Amber",
         "orange": "Orange",
-        "red": "Red",
+        "red": "Coral",
         "pink": "Pink"
       },
       "font_size": "Font size",
@@ -800,7 +830,7 @@
       "drop": "D",
       "failure": "F"
     },
-    "menu": "Set {{number}} ({{exercise}}): {{type}} – change set type"
+    "menu": "Set {{number}} ({{exercise}}): {{type}} – actions"
   },
   "load": {
     "title": "Load type",
@@ -957,15 +987,10 @@
     },
     "context": "set {{number}}, {{exercise}}",
     "skip": "Skip",
-    "change": "Change {{effort}} of set {{number}}",
     "none": "Not recorded",
     "menu": {
       "rir": "RIR (reps in reserve)",
       "rpe": "RPE (effort)"
-    },
-    "add": {
-      "rir": "Enter RIR for set {{number}}",
-      "rpe": "Enter RPE for set {{number}}"
     }
   },
   "performance": {
