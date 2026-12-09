@@ -8,9 +8,14 @@ Offline-first PWA for planning and logging strength workouts: plans with sets an
 fast workout logger with "last time" values and personal records, history, progress charts and
 an exercise library.
 
-**Demo:** _coming soon_ – runs entirely in the browser with sample data.
+**Demo:** [https://pappletree.github.io/portfolio/gym-tracker/](https://pappletree.github.io/portfolio/gym-tracker/) – runs entirely in the browser with sample data.
 
-<!-- Screenshots: add to ./screenshots and reference them here. -->
+| | |
+| --- | --- |
+| ![Start page with the training rotation](screenshots/home.png) | ![Progress over three months](screenshots/progress.png) |
+| _Start page with the training rotation_ | _Progress over three months_ |
+| ![A completed workout with records](screenshots/workout.png) | ![Plans on a phone](screenshots/phone-plans.png) |
+| _A completed workout with records_ | _Plans on a phone_ |
 
 ### Stack
 
@@ -142,9 +147,14 @@ Offline-fähige PWA zum Planen und Protokollieren von Krafttraining: Pläne mit 
 Pausentimern, ein schneller Trainingslogger mit Werten vom „letzten Mal" und persönlichen
 Rekorden, Verlauf, Fortschrittsdiagramme und eine Übungsbibliothek.
 
-**Demo:** _folgt_ – läuft komplett im Browser, mit Beispieldaten.
+**Demo:** [https://pappletree.github.io/portfolio/gym-tracker/](https://pappletree.github.io/portfolio/gym-tracker/) – läuft komplett im Browser, mit Beispieldaten.
 
-<!-- Screenshots: in ./screenshots ablegen und hier einbinden. -->
+| | |
+| --- | --- |
+| ![Startseite mit Trainingsrotation](screenshots/home.png) | ![Fortschritt über drei Monate](screenshots/progress.png) |
+| _Startseite mit Trainingsrotation_ | _Fortschritt über drei Monate_ |
+| ![Ein abgeschlossenes Training mit Rekorden](screenshots/workout.png) | ![Pläne auf dem Smartphone](screenshots/phone-plans.png) |
+| _Ein abgeschlossenes Training mit Rekorden_ | _Pläne auf dem Smartphone_ |
 
 ### Stack
 

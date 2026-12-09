@@ -8,9 +8,14 @@ Creates the documents of a job application – cover letter, motivation letter a
 downloads them as PDF. It runs entirely in the browser: no backend, no account, all data stays on
 the device.
 
-**Demo:** _coming soon_ – the full app with a sample applicant and sample applications.
+**Demo:** [https://pappletree.github.io/portfolio/application-manager/](https://pappletree.github.io/portfolio/application-manager/) – the full app with a sample applicant and sample applications.
 
-<!-- Screenshots: add to ./screenshots and reference them here. -->
+| | |
+| --- | --- |
+| ![Cover letter with live PDF preview](screenshots/letter.png) | ![Applications and their status](screenshots/applications.png) |
+| _Cover letter with live PDF preview_ | _Applications and their status_ |
+| ![Two-column CV](screenshots/cv.png) | ![Status table](screenshots/status.png) |
+| _Two-column CV_ | _Status table_ |
 
 ### Stack
 
@@ -157,9 +162,14 @@ Erstellt die Unterlagen einer Bewerbung – Anschreiben, Motivationsschreiben un
 lädt sie als PDF herunter. Die App läuft komplett im Browser: kein Backend, kein Konto, alle Daten
 bleiben auf dem Gerät.
 
-**Demo:** _folgt_ – die vollständige App mit einem Beispiel-Bewerber und Beispiel-Bewerbungen.
+**Demo:** [https://pappletree.github.io/portfolio/application-manager/](https://pappletree.github.io/portfolio/application-manager/) – die vollständige App mit einem Beispiel-Bewerber und Beispiel-Bewerbungen.
 
-<!-- Screenshots: in ./screenshots ablegen und hier einbinden. -->
+| | |
+| --- | --- |
+| ![Anschreiben mit Live-PDF-Vorschau](screenshots/letter.png) | ![Bewerbungen und ihr Status](screenshots/applications.png) |
+| _Anschreiben mit Live-PDF-Vorschau_ | _Bewerbungen und ihr Status_ |
+| ![Zweispaltiger Lebenslauf](screenshots/cv.png) | ![Statustabelle](screenshots/status.png) |
+| _Zweispaltiger Lebenslauf_ | _Statustabelle_ |
 
 ### Stack
 

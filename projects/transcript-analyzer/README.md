@@ -10,9 +10,14 @@ Angular app manages playlists and settings, shows the archive and saves summarie
 folder on the user's device – in my case straight into my
 [second brain](../../docs/04-coding-agents.md#context-my-second-brain).
 
-**Demo:** _coming soon_ – the app with a simulated server and sample videos.
+**Demo:** [https://pappletree.github.io/portfolio/transcript-analyzer/](https://pappletree.github.io/portfolio/transcript-analyzer/) – the app with a simulated server and sample videos.
 
-<!-- Screenshots: add to ./screenshots and reference them here. -->
+| | |
+| --- | --- |
+| ![Pipeline status at a glance](screenshots/overview.png) | ![Archive of summarized videos](screenshots/archive.png) |
+| _Pipeline status at a glance_ | _Archive of summarized videos_ |
+| ![Summary of a video](screenshots/summary.png) | ![Summary on a phone](screenshots/phone-summary.png) |
+| _Summary of a video_ | _Summary on a phone_ |
 
 ### Stack
 
@@ -147,9 +152,14 @@ Zusammenfassung als Markdown. Eine installierbare Angular-App verwaltet Playlist
 Einstellungen, zeigt das Archiv und speichert Zusammenfassungen als Notizen in einen Ordner auf
 dem Gerät des Nutzers – bei mir direkt in mein [Second Brain](../../docs/04-coding-agents.md#kontext-mein-second-brain).
 
-**Demo:** _folgt_ – die App mit simuliertem Server und Beispielvideos.
+**Demo:** [https://pappletree.github.io/portfolio/transcript-analyzer/](https://pappletree.github.io/portfolio/transcript-analyzer/) – die App mit simuliertem Server und Beispielvideos.
 
-<!-- Screenshots: in ./screenshots ablegen und hier einbinden. -->
+| | |
+| --- | --- |
+| ![Zustand der Verarbeitung auf einen Blick](screenshots/overview.png) | ![Archiv der zusammengefassten Videos](screenshots/archive.png) |
+| _Zustand der Verarbeitung auf einen Blick_ | _Archiv der zusammengefassten Videos_ |
+| ![Zusammenfassung eines Videos](screenshots/summary.png) | ![Zusammenfassung auf dem Smartphone](screenshots/phone-summary.png) |
+| _Zusammenfassung eines Videos_ | _Zusammenfassung auf dem Smartphone_ |
 
 ### Stack
 

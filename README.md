@@ -14,9 +14,9 @@ excerpts from the real code. Every app also has a demo with sample data.
 
 | Project | What it does | Stack | Demo |
 | ------- | ------------ | ----- | ---- |
-| [Gym Tracker](projects/gym-tracker/README.md) | Offline-first PWA for planning and logging strength workouts, with sync | Angular 21, PrimeNG, Dexie, Spring Boot | _coming soon_ |
-| [Transcript Analyzer](projects/transcript-analyzer/README.md) | Watches YouTube playlists, transcribes and summarizes new videos with an LLM | Angular 21, FastAPI, faster-whisper | _coming soon_ |
-| [Application Manager](projects/application-manager/README.md) | Creates job application documents as PDF, entirely in the browser | Angular 21, PrimeNG, Dexie, pdfmake | _coming soon_ |
+| [Gym Tracker](projects/gym-tracker/README.md) | Offline-first PWA for planning and logging strength workouts, with sync | Angular 21, PrimeNG, Dexie, Spring Boot | [Open](https://pappletree.github.io/portfolio/gym-tracker/) |
+| [Transcript Analyzer](projects/transcript-analyzer/README.md) | Watches YouTube playlists, transcribes and summarizes new videos with an LLM | Angular 21, FastAPI, faster-whisper | [Open](https://pappletree.github.io/portfolio/transcript-analyzer/) |
+| [Application Manager](projects/application-manager/README.md) | Creates job application documents as PDF, entirely in the browser | Angular 21, PrimeNG, Dexie, pdfmake | [Open](https://pappletree.github.io/portfolio/application-manager/) |
 
 ### How I work
 
@@ -61,9 +61,9 @@ Demo mit Beispieldaten.
 
 | Projekt | Was es tut | Stack | Demo |
 | ------- | ---------- | ----- | ---- |
-| [Gym Tracker](projects/gym-tracker/README.md#deutsch) | Offline-fähige PWA zum Planen und Protokollieren von Krafttraining, mit Synchronisation | Angular 21, PrimeNG, Dexie, Spring Boot | _folgt_ |
-| [Transcript Analyzer](projects/transcript-analyzer/README.md#deutsch) | Beobachtet YouTube-Playlists, transkribiert neue Videos und fasst sie mit einem LLM zusammen | Angular 21, FastAPI, faster-whisper | _folgt_ |
-| [Application Manager](projects/application-manager/README.md#deutsch) | Erstellt Bewerbungsunterlagen als PDF, komplett im Browser | Angular 21, PrimeNG, Dexie, pdfmake | _folgt_ |
+| [Gym Tracker](projects/gym-tracker/README.md#deutsch) | Offline-fähige PWA zum Planen und Protokollieren von Krafttraining, mit Synchronisation | Angular 21, PrimeNG, Dexie, Spring Boot | [Öffnen](https://pappletree.github.io/portfolio/gym-tracker/) |
+| [Transcript Analyzer](projects/transcript-analyzer/README.md#deutsch) | Beobachtet YouTube-Playlists, transkribiert neue Videos und fasst sie mit einem LLM zusammen | Angular 21, FastAPI, faster-whisper | [Öffnen](https://pappletree.github.io/portfolio/transcript-analyzer/) |
+| [Application Manager](projects/application-manager/README.md#deutsch) | Erstellt Bewerbungsunterlagen als PDF, komplett im Browser | Angular 21, PrimeNG, Dexie, pdfmake | [Öffnen](https://pappletree.github.io/portfolio/application-manager/) |
 
 ### Wie ich arbeite
 
