@@ -298,7 +298,13 @@
       "hint_collision": "Heißt dort schon eine andere Notiz so, bekommt der Name die Video-ID.",
       "saved_here": "Schon in diesem Ordner gespeichert als „{{file}}“. Speichern ersetzt die Zusammenfassung und die Tags. Was du unter der Zusammenfassung ergänzt hast, bleibt.",
       "update": "Notiz aktualisieren",
-      "share_hint": "„An App senden“ gibt die Notiz als Text weiter, z. B. an Obsidian. Dort legst du sie an."
+      "share_hint": "„An App senden“ gibt die Notiz als Text weiter, z. B. an Obsidian. Dort legst du sie an.",
+      "save_in": "In „{{folder}}“ speichern",
+      "update_in": "Notiz in „{{folder}}“ aktualisieren",
+      "update_in_hint": "Was du darunter ergänzt hast, bleibt",
+      "other": "Anders exportieren …",
+      "other_hint": "Anderer Ordner, an App senden, herunterladen",
+      "other_hint_no_share": "Anderer Ordner oder herunterladen"
     },
     "delete": {
       "title": "Video löschen?",
@@ -771,7 +777,10 @@
     "allow_access": "Zugriff erlauben",
     "download_only": "Dieser Browser kann nicht direkt in einen Ordner speichern. Das geht in Chrome und Edge über HTTPS. Die Notiz wird heruntergeladen.",
     "saved": "Gespeichert als „{{file}}“.",
-    "saved_many": "Im Ordner gespeichert: {{count}}",
+    "saved_many": {
+      "one": "Eine Notiz in „{{folder}}“ gespeichert.",
+      "other": "{{count}} Notizen in „{{folder}}“ gespeichert."
+    },
     "downloaded": "„{{file}}“ wird heruntergeladen.",
     "access_notice": {
       "one": "Eine Notiz wartet auf den Ordner „{{folder}}“. Erlaube den Zugriff, dann speichert die App sie.",
@@ -780,14 +789,28 @@
     "auto": {
       "enabled": "Neue Zusammenfassungen werden auf diesem Gerät automatisch gespeichert.",
       "disabled": "Der automatische Export ist aus.",
-      "done": "Automatisch gespeichert: {{count}}"
+      "done": {
+        "one": "Eine neue Zusammenfassung wurde automatisch gespeichert.",
+        "other": "{{count}} neue Zusammenfassungen wurden automatisch gespeichert."
+      }
     },
-    "tags_updated": "Tags in exportierten Notizen aktualisiert: {{count}}",
+    "tags_updated": {
+      "one": "Die Tags einer gespeicherten Notiz wurden aktualisiert.",
+      "other": "Die Tags von {{count}} gespeicherten Notizen wurden aktualisiert."
+    },
     "shared": "Die Notiz wurde an eine App gesendet.",
     "updated": "„{{file}}“ wurde aktualisiert.",
-    "saved_many_updated": "Im Ordner gespeichert: {{count}}, davon aktualisiert: {{updated}}",
+    "saved_many_updated": {
+      "one": "Die Notiz in „{{folder}}“ wurde aktualisiert.",
+      "other": "{{count}} Notizen in „{{folder}}“ gespeichert, davon {{updated}} aktualisiert."
+    },
     "access_denied": "Die App darf nicht in den Ordner „{{folder}}“ schreiben. Tippe noch einmal und erlaube den Zugriff, wenn der Browser fragt.",
-    "no_folder_share": "Dieser Browser kann nicht direkt in einen Ordner speichern. Das geht in Chrome und Edge über HTTPS."
+    "no_folder_share": "Dieser Browser kann nicht direkt in einen Ordner speichern. Das geht in Chrome und Edge über HTTPS.",
+    "forget": {
+      "title": "Ordner vergessen?",
+      "message": "Die App speichert dann nicht mehr in „{{folder}}“. Notizen, die schon dort liegen, bleiben.",
+      "auto_off": "Der automatische Export geht damit aus."
+    }
   },
   "checks": {
     "title": "Letzte Prüfung",

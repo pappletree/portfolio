@@ -298,7 +298,13 @@
       "hint_collision": "If the folder already has a note with this title, the video ID is added to the name.",
       "saved_here": "Already saved in this folder as “{{file}}”. Saving replaces the summary and the tags. What you added below the summary stays.",
       "update": "Update note",
-      "share_hint": "“Send to app” hands the note over as text, e.g. to Obsidian. You create it there."
+      "share_hint": "“Send to app” hands the note over as text, e.g. to Obsidian. You create it there.",
+      "save_in": "Save to “{{folder}}”",
+      "update_in": "Update note in “{{folder}}”",
+      "update_in_hint": "What you added below it stays",
+      "other": "Export another way …",
+      "other_hint": "Another folder, send to app, download",
+      "other_hint_no_share": "Another folder or download"
     },
     "delete": {
       "title": "Delete video?",
@@ -771,7 +777,10 @@
     "allow_access": "Allow access",
     "download_only": "This browser cannot save directly into a folder. Chrome and Edge can, over HTTPS. The note is downloaded.",
     "saved": "Saved as “{{file}}”.",
-    "saved_many": "Saved in the folder: {{count}}",
+    "saved_many": {
+      "one": "Saved one note to “{{folder}}”.",
+      "other": "Saved {{count}} notes to “{{folder}}”."
+    },
     "downloaded": "Downloading “{{file}}”.",
     "access_notice": {
       "one": "One note waits for the folder “{{folder}}”. Allow access and the app saves it.",
@@ -780,14 +789,28 @@
     "auto": {
       "enabled": "New summaries are saved automatically on this device.",
       "disabled": "The automatic export is off.",
-      "done": "Saved automatically: {{count}}"
+      "done": {
+        "one": "One new summary was saved automatically.",
+        "other": "{{count}} new summaries were saved automatically."
+      }
     },
-    "tags_updated": "Tags updated in exported notes: {{count}}",
+    "tags_updated": {
+      "one": "The tags of one saved note were updated.",
+      "other": "The tags of {{count}} saved notes were updated."
+    },
     "shared": "The note was sent to an app.",
     "updated": "“{{file}}” was updated.",
-    "saved_many_updated": "Saved to the folder: {{count}}, of which updated: {{updated}}",
+    "saved_many_updated": {
+      "one": "The note in “{{folder}}” was updated.",
+      "other": "Saved {{count}} notes to “{{folder}}”, {{updated}} of them updated."
+    },
     "access_denied": "The app may not write into the folder “{{folder}}”. Tap again and allow access when the browser asks.",
-    "no_folder_share": "This browser cannot save directly into a folder. Chrome and Edge can, over HTTPS."
+    "no_folder_share": "This browser cannot save directly into a folder. Chrome and Edge can, over HTTPS.",
+    "forget": {
+      "title": "Forget the folder?",
+      "message": "The app no longer saves into “{{folder}}”. Notes that are already there stay.",
+      "auto_off": "This also turns the automatic export off."
+    }
   },
   "checks": {
     "title": "Last check",
