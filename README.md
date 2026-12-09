@@ -1,12 +1,16 @@
 # Portfolio
 
+[English](#english) · [Deutsch](#deutsch)
+
+## English
+
 <!-- TODO(Patrick): two or three sentences about yourself – role, focus, what you are looking for. -->
 
 My projects live in private repositories. This repository shows **how** I build them: the
 architecture I use, the rules I write code by, how I work with coding agents, and selected
 excerpts from the real code. Every app also has a demo with sample data.
 
-## Projects
+### Projects
 
 | Project | What it does | Stack | Demo |
 | ------- | ------------ | ----- | ---- |
@@ -14,7 +18,7 @@ excerpts from the real code. Every app also has a demo with sample data.
 | [Transcript Analyzer](projects/transcript-analyzer/README.md) | Watches YouTube playlists, transcribes and summarizes new videos with an LLM | Angular 21, FastAPI, faster-whisper | _coming soon_ |
 | [Application Manager](projects/application-manager/README.md) | Creates job application documents as PDF, entirely in the browser | Angular 21, PrimeNG, Dexie, pdfmake | _coming soon_ |
 
-## How I work
+### How I work
 
 1. **[Process](docs/01-process.md)** – from idea to merged pull request: product brief,
    architecture doc, small branches, CI as the gate.
@@ -25,7 +29,7 @@ excerpts from the real code. Every app also has a demo with sample data.
 4. **[Working with coding agents](docs/04-coding-agents.md)** – how I instruct, constrain and
    review AI agents so the code still looks like mine.
 
-## In short
+### In short
 
 - **The same architecture in every app.** Domain, application, data, core, UI and features;
   a reader who knows one project finds their way in the others.
@@ -36,9 +40,59 @@ excerpts from the real code. Every app also has a demo with sample data.
 - **Accessible and bilingual by default.** WCAG 2.1 AA in light and dark mode, German and
   English.
 - **Agents implement, I decide.** Architecture, decisions and reviews stay with me; agents work
-  on branches, open draft pull requests and must pass CI.
+  on branches, open draft pull requests and must pass CI. They draw on my second brain, an
+  Obsidian vault they help maintain.
 
-## About the code excerpts
+### About the code excerpts
 
 The excerpts are copied from the private repositories, sometimes shortened (marked with `// …`).
 They show the code as it is, not code written for this page.
+
+## Deutsch
+
+<!-- TODO(Patrick): zwei, drei Sätze über dich – Rolle, Schwerpunkt, was du suchst. -->
+
+Meine Projekte liegen in privaten Repositories. Dieses Repository zeigt, **wie** ich sie baue:
+die Architektur, nach der ich arbeite, die Regeln, nach denen ich Code schreibe, wie ich mit
+Coding Agents arbeite, und ausgewählte Auszüge aus dem echten Code. Zu jeder App gibt es eine
+Demo mit Beispieldaten.
+
+### Projekte
+
+| Projekt | Was es tut | Stack | Demo |
+| ------- | ---------- | ----- | ---- |
+| [Gym Tracker](projects/gym-tracker/README.md#deutsch) | Offline-fähige PWA zum Planen und Protokollieren von Krafttraining, mit Synchronisation | Angular 21, PrimeNG, Dexie, Spring Boot | _folgt_ |
+| [Transcript Analyzer](projects/transcript-analyzer/README.md#deutsch) | Beobachtet YouTube-Playlists, transkribiert neue Videos und fasst sie mit einem LLM zusammen | Angular 21, FastAPI, faster-whisper | _folgt_ |
+| [Application Manager](projects/application-manager/README.md#deutsch) | Erstellt Bewerbungsunterlagen als PDF, komplett im Browser | Angular 21, PrimeNG, Dexie, pdfmake | _folgt_ |
+
+### Wie ich arbeite
+
+1. **[Vorgehen](docs/01-process.md#deutsch)** – von der Idee zum gemergten Pull Request:
+   Produkt-Brief, Architekturdokument, kleine Branches, CI als Schranke.
+2. **[Architektur](docs/02-architecture.md#deutsch)** – MVVM in Angular mit Signals, in Schichten
+   mit Ports und Adaptern; die Grenzen prüft der Linter.
+3. **[Coding-Richtlinien](docs/03-coding-guidelines.md#deutsch)** – die Regeln, denen jede Zeile
+   Code folgt, und warum.
+4. **[Arbeit mit Coding Agents](docs/04-coding-agents.md#deutsch)** – wie ich KI-Agents anleite,
+   begrenze und prüfe, damit der Code trotzdem nach mir aussieht.
+
+### Kurz gesagt
+
+- **Dieselbe Architektur in jeder App.** Domain, Application, Data, Core, UI und Features; wer
+  ein Projekt kennt, findet sich in den anderen zurecht.
+- **Wichtige Regeln prüfen Werkzeuge.** Schichtgrenzen sind ESLint-Regeln, Barrierefreiheit
+  prüft axe in jedem E2E-Lauf, der Produktions-Build wird nach Code durchsucht, der nicht
+  ausgeliefert werden darf.
+- **Geschäftsregeln sind reine Funktionen mit Tests.** Kein Framework, kein I/O, leicht
+  nachvollziehbar.
+- **Barrierefrei und zweisprachig von Anfang an.** WCAG 2.1 AA im hellen und dunklen Modus,
+  Deutsch und Englisch.
+- **Agents setzen um, ich entscheide.** Architektur, Entscheidungen und Reviews bleiben bei mir;
+  Agents arbeiten auf Branches, öffnen Draft-Pull-Requests und müssen die CI bestehen. Als
+  Kontext nutzen sie mein Second Brain, eine Obsidian-Vault, die sie mitpflegen.
+
+### Zu den Code-Auszügen
+
+Die Auszüge stammen aus den privaten Repositories, teils gekürzt (markiert mit `// …`). Sie
+zeigen den Code, wie er ist – keinen Code, der für diese Seite geschrieben wurde. Code und
+Kommentare sind, wie in allen meinen Projekten, auf Englisch.

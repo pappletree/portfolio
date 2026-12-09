@@ -1,5 +1,9 @@
 # Gym Tracker
 
+[English](#english) · [Deutsch](#deutsch)
+
+## English
+
 Offline-first PWA for planning and logging strength workouts: plans with sets and rest timers, a
 fast workout logger with "last time" values and personal records, history, progress charts and
 an exercise library.
@@ -8,7 +12,7 @@ an exercise library.
 
 <!-- Screenshots: add to ./screenshots and reference them here. -->
 
-## Stack
+### Stack
 
 | Area        | Choice                                                    |
 | ----------- | --------------------------------------------------------- |
@@ -20,7 +24,7 @@ an exercise library.
 | Tests       | Vitest, Playwright (desktop + phone) with axe             |
 | Languages   | German, English                                           |
 
-## Highlights
+### Highlights
 
 - **Offline-first with sync.** IndexedDB is the source of truth for the UI. Every local write is
   recorded in an outbox **in the same transaction**; a sync engine pushes it and pulls remote
@@ -37,7 +41,7 @@ an exercise library.
   table; long series are thinned with Largest-Triangle-Three-Buckets, which keeps peaks such as
   records visible.
 
-## Excerpt: a domain rule as a pure function
+### Excerpt: a domain rule as a pure function
 
 Estimated one-rep max and personal records. No Angular, no storage – just the rule, documented
 where it is not obvious:
@@ -88,7 +92,7 @@ export function isBetterRecord(kind: RecordKind, a: number, b: number | undefine
 }
 ```
 
-## Excerpt: the test next to it
+### Excerpt: the test next to it
 
 Builders keep each test focused on what it checks:
 
@@ -114,7 +118,7 @@ describe('buildRecordBaseline', () => {
 });
 ```
 
-## Excerpt: domain rules written down
+### Excerpt: domain rules written down
 
 From the architecture document – invariants the code relies on without re-checking them:
 
@@ -131,3 +135,140 @@ From the architecture document – invariants the code relies on without re-chec
 
 More: the [MVVM walkthrough](../../docs/02-architecture.md) uses this app's exercise library as
 its example (store, page and presentational component).
+
+## Deutsch
+
+Offline-fähige PWA zum Planen und Protokollieren von Krafttraining: Pläne mit Sätzen und
+Pausentimern, ein schneller Trainingslogger mit Werten vom „letzten Mal" und persönlichen
+Rekorden, Verlauf, Fortschrittsdiagramme und eine Übungsbibliothek.
+
+**Demo:** _folgt_ – läuft komplett im Browser, mit Beispieldaten.
+
+<!-- Screenshots: in ./screenshots ablegen und hier einbinden. -->
+
+### Stack
+
+| Bereich     | Wahl                                                      |
+| ----------- | --------------------------------------------------------- |
+| Frontend    | Angular 21 (standalone, zoneless, Signals, OnPush), PWA   |
+| UI          | PrimeNG 21, Tailwind CSS 4, eigene SVG-Diagramme          |
+| Zustand     | `@ngrx/signals` (`signalStore`)                           |
+| Persistenz  | Dexie (IndexedDB), Synchronisation im Hintergrund         |
+| Backend     | Spring Boot, SQLite; liefert die App erst nach dem Login  |
+| Tests       | Vitest, Playwright (Desktop + Smartphone) mit axe         |
+| Sprachen    | Deutsch, Englisch                                         |
+
+### Highlights
+
+- **Offline-first mit Synchronisation.** IndexedDB ist die Quelle der Wahrheit für die
+  Oberfläche. Jeder lokale Schreibvorgang landet **in derselben Transaktion** in einer Outbox;
+  eine Sync-Engine schiebt sie hoch und holt Änderungen über einen undurchsichtigen Cursor. Vom
+  Server geholte Datensätze überschreiben nie lokale Datensätze mit noch nicht übertragenen
+  Änderungen.
+- **Persistenz-Wechsel in einer Zeile.** `local`, `sync` oder `remote` – die Features merken davon
+  nichts (siehe [Architektur](../../docs/02-architecture.md#modell-ports-und-adapter)).
+- **Abgeleitet, nie gespeichert.** Persönliche Rekorde werden aus der Historie berechnet; ein
+  korrigiertes altes Training kann daher nie einen veralteten Rekord hinterlassen.
+- **Zugriffskontrolle, die offline funktioniert.** Die installierte App läuft aus dem Cache des
+  Service Workers, womöglich offline, während die Sitzung ablaufen kann. Eine reine Funktion
+  entscheidet zwischen `open`, `grace` (ein laufendes Training darf innerhalb von 24 h beendet
+  werden) und `locked`.
+- **Barrierefreie Diagramme ohne Diagrammbibliothek.** Jedes Diagramm bietet seine Werte als
+  seitenweise Datentabelle an; lange Reihen werden mit Largest-Triangle-Three-Buckets ausgedünnt,
+  das Spitzen wie Rekorde sichtbar hält.
+
+### Auszug: eine Domänenregel als reine Funktion
+
+Geschätztes Ein-Wiederholungs-Maximum (1RM) und persönliche Rekorde. Kein Angular, kein Speicher –
+nur die Regel, dokumentiert, wo sie nicht offensichtlich ist:
+
+```ts
+/** Above this rep count, 1RM estimates become too inaccurate to be useful. */
+export const MAX_REPS_FOR_ONE_REP_MAX = 12;
+
+/**
+ * Estimated one-rep max (Epley). A single rep is the weight itself.
+ * Returns `null` when no meaningful estimate is possible.
+ */
+export function estimateOneRepMax(weight: number, reps: number): number | null {
+  if (!(weight > 0) || !(reps > 0) || reps > MAX_REPS_FOR_ONE_REP_MAX) return null;
+  return reps === 1 ? weight : weight * (1 + reps / 30);
+}
+
+/**
+ * Estimated one-rep max of a set. With a recorded effort the reps left in reserve count as
+ * well (reps to failure = reps + RIR), so an easy set is not mistaken for a maximal one.
+ */
+export function estimateSetOneRepMax(
+  set: Pick<SessionSet, 'weight' | 'reps' | 'rpe'>,
+): number | null {
+  const reserve = set.rpe === undefined ? 0 : rirFromRpe(set.rpe);
+  return estimateOneRepMax(set.weight, set.reps + reserve);
+}
+
+/**
+ * What a set beat:
+ * - `weight`: heaviest (added) weight
+ * - `e1rm`: best estimated 1RM (weighted exercises)
+ * - `reps`: most reps in one set (body-weight and assisted exercises)
+ * - `assistance`: least assistance (assisted exercises; lower is better)
+ */
+export type RecordKind = 'weight' | 'e1rm' | 'reps' | 'assistance';
+
+const RECORD_KINDS: Record<LoadType, readonly RecordKind[]> = {
+  weighted: ['weight', 'e1rm'],
+  bodyweight: ['reps', 'weight'],
+  assisted: ['reps', 'assistance'],
+};
+
+/** `a` is strictly better than `b` (assistance: lower is better). */
+export function isBetterRecord(kind: RecordKind, a: number, b: number | undefined): boolean {
+  if (b === undefined) return true;
+  return kind === 'assistance' ? a < b : a > b;
+}
+```
+
+### Auszug: der Test daneben
+
+Builder halten jeden Test auf das fokussiert, was er prüft:
+
+```ts
+describe('buildRecordBaseline', () => {
+  it('collects bests of completed sets from sessions completed before the cut-off', () => {
+    const baseline = buildRecordBaseline(
+      [
+        session(1_000, 'bench', [
+          { weight: 60, reps: 10 },
+          { weight: 100, reps: 1, completed: false },
+        ]),
+        session(2_000, 'bench', [{ weight: 70, reps: 3 }]),
+        session(3_000, 'bench', [{ weight: 90, reps: 1 }]),
+        session(undefined, 'bench', [{ weight: 120, reps: 1 }]),
+      ],
+      [catalogScope('bench')],
+      3_000,
+    );
+
+    expect(baseline.get('bench')).toEqual({ weight: 70, e1rm: 80 });
+  });
+});
+```
+
+### Auszug: aufgeschriebene Domänenregeln
+
+Aus dem Architekturdokument (übersetzt) – Invarianten, auf die sich der Code verlässt, ohne sie
+erneut zu prüfen:
+
+> - **Gewichte werden in Kilogramm gespeichert**, auch wenn der Nutzer in Pfund arbeitet. Die
+>   Umrechnung passiert nur an den Rändern: Anzeige (`WeightPipe`) und Eingabe. Berechnungen,
+>   Diagramme und Rekorde hängen daher nie von der gewählten Einheit ab.
+> - **Die Anstrengung wird als RPE gespeichert** (10 = Muskelversagen). Wiederholungen in Reserve
+>   (RIR = 10 − RPE) sind nur eine in den Einstellungen wählbare Anzeige- und Eingabeskala.
+> - **Sätze zählen anteilig für Muskelgruppen**: voll für die Muskelgruppe der Übung, halb für jede
+>   sekundäre – die übliche „fraktionale" Zählung, gestützt durch die Dosis-Wirkungs-Metaregression
+>   von Pelland et al. (2024).
+> - **Nur abgeschlossene Arbeitssätze zählen.** Aufwärmsätze und offene Sätze ignorieren Volumen,
+>   Rekorde und Progression.
+
+Mehr: Der [MVVM-Rundgang](../../docs/02-architecture.md#deutsch) nutzt die Übungsbibliothek dieser
+App als Beispiel (Store, Page und Präsentationskomponente).
