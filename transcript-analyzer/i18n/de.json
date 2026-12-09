@@ -1,0 +1,903 @@
+{
+  "app": {
+    "name": "Transkript-Analyzer"
+  },
+  "nav": {
+    "overview": "Übersicht",
+    "archive": "Archiv",
+    "playlists": "Playlists",
+    "settings": "Einstellungen",
+    "back": "Zurück",
+    "back_to": "Zurück: {{page}}",
+    "main": "Hauptnavigation",
+    "skip_to_content": "Zum Inhalt springen"
+  },
+  "actions": {
+    "add": "Hinzufügen",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "delete": "Löschen",
+    "remove": "Entfernen",
+    "save": "Speichern",
+    "undo": "Rückgängig"
+  },
+  "common": {
+    "tag_required": "Bitte gib einen Tag ein.",
+    "loading": "Wird geladen …",
+    "opens_new_tab": "(öffnet in neuem Tab)"
+  },
+  "empty": {
+    "note": "Leer",
+    "no_match": "Nichts",
+    "missing": "Fehlt",
+    "never": "Noch nie",
+    "failed": "Fehler"
+  },
+  "errors": {
+    "NOT_FOUND": "Der Eintrag wurde nicht gefunden.",
+    "FILE_NOT_FOUND": "Die Datei wurde auf dem Server nicht gefunden.",
+    "NO_SUMMARY": "Das Video hat noch keine Zusammenfassung.",
+    "INVALID_PLAYLIST_URL": "Das ist keine gültige YouTube-Playlist-URL.",
+    "DUPLICATE_PLAYLIST": "Diese Playlist wird bereits überwacht.",
+    "FOLDER_UNAVAILABLE": "Die App kommt nicht an den Ordner. Wurde er verschoben oder umbenannt, wähle ihn in den Einstellungen neu.",
+    "EXPORT_FAILED": "Die Notiz konnte nicht gespeichert werden.",
+    "INVALID_CREDENTIALS": "Benutzername oder Passwort ist falsch.",
+    "TOO_MANY_ATTEMPTS": "Zu viele Fehlversuche. Bitte versuche es in 15 Minuten erneut.",
+    "AUTH_NOT_CONFIGURED": "Der Login ist auf dem Server noch nicht eingerichtet (APP_USERNAME und APP_PASSWORD_HASH).",
+    "UNAUTHENTICATED": "Bitte melde dich erneut an.",
+    "OFFLINE": "Die App ist nicht erreichbar. Prüfe die Verbindung.",
+    "SERVER_FAILURE": "In der App ist etwas schiefgelaufen. Versuche es später erneut.",
+    "load": "Die Daten konnten nicht geladen werden.",
+    "load_hint_admin": {
+      "server": "Was genau schiefging, steht in den Logs des Containers.",
+      "offline": "Prüfe, ob der Container läuft."
+    },
+    "reload": "Erneut laden",
+    "save": "Speichern fehlgeschlagen.",
+    "delete": "Löschen fehlgeschlagen.",
+    "export": "Export fehlgeschlagen.",
+    "API_KEY_MISSING": "Ohne deinen API-Key kann die App nichts zusammenfassen. Trage ihn in den Einstellungen unter „KI“ ein.",
+    "WORKER_BUSY": "Die App verarbeitet gerade Videos. Versuche es, wenn sie fertig ist.",
+    "FORBIDDEN": "Das darf nur der Admin.",
+    "INVALID_USERNAME": "Der Name braucht 2 bis 32 Zeichen: Kleinbuchstaben, Ziffern, - und _.",
+    "PASSWORD_TOO_SHORT": "Das Passwort braucht mindestens 10 Zeichen.",
+    "USER_EXISTS": "Diesen Nutzer gibt es schon.",
+    "CANNOT_DELETE_ADMIN": "Der Admin kann nicht entfernt werden.",
+    "PROCESSING_PAUSED": "Die Verarbeitung ist pausiert. Setze sie in der Übersicht fort.",
+    "YOUTUBE_UNREACHABLE": "YouTube hat nicht geantwortet. Ohne die Liste ihrer Videos kann die App die Playlist nicht für nur neue Videos hinzufügen. Versuche es gleich noch einmal.",
+    "QUOTA_EXHAUSTED": "Das Kontingent beim KI-Anbieter ist noch aufgebraucht. Versuche es später erneut.",
+    "API_KEY_INVALID": "Der KI-Anbieter lehnt deinen API-Key ab. Prüfe ihn in den Einstellungen unter „KI“.",
+    "OUTSIDE_WINDOW": "Gerade ist außerhalb deines Zeitfensters. Die Prüfung startet, sobald es sich öffnet.",
+    "load_server": "Die App konnte die Daten gerade nicht laden.",
+    "LAST_SUMMARY": "Die letzte Zusammenfassung eines Videos bleibt. Lösche stattdessen das Video."
+  },
+  "app_update": {
+    "ready": "Eine neue Version der App ist bereit.",
+    "apply": "Jetzt aktualisieren",
+    "broken": "Die App muss neu geladen werden, um weiter zu funktionieren.",
+    "reload": "Neu laden"
+  },
+  "login": {
+    "title": "Anmelden",
+    "heading": "Anmelden",
+    "intro": "Melde dich an, um deine Playlists und Zusammenfassungen zu sehen. Dein Konto richtet der Admin dieser App ein.",
+    "username": "Benutzername",
+    "password": "Passwort",
+    "submit": "Anmelden",
+    "required": "Bitte Benutzername und Passwort eingeben.",
+    "admin_hint": "Kein Konto oder Passwort vergessen? Wende dich an den Admin dieser App.",
+    "show_password": "Passwort anzeigen",
+    "hide_password": "Passwort verbergen"
+  },
+  "worker": {
+    "stage": "Schritt {{step}} von {{total}}: {{stage}}",
+    "stages": {
+      "download": "Audio wird heruntergeladen",
+      "transcribe": "Audio wird transkribiert",
+      "summarize": "Zusammenfassung wird erstellt"
+    },
+    "check_now": "Jetzt prüfen",
+    "check_started": "Die Prüfung wurde gestartet.",
+    "line": {
+      "processing": "Verarbeitet · Schritt {{step}}/{{total}}",
+      "checking": "Prüft die Playlists",
+      "idle": "Nächste Prüfung {{time}}",
+      "ready": "Bereit",
+      "paused": "Pausiert, API-Key fehlt",
+      "unreachable": "App nicht erreichbar",
+      "open": "Zur Übersicht",
+      "overdue": "Prüfung überfällig",
+      "busy": "Arbeitet für andere",
+      "stopped": "Verarbeitung pausiert",
+      "window": "Wartet auf das Zeitfenster",
+      "window_at": "Zeitfenster öffnet {{time}}",
+      "attention": {
+        "one": "1 fehlgeschlagenes Video braucht dich",
+        "other": "{{count}} fehlgeschlagene Videos brauchen dich"
+      },
+      "open_count": {
+        "one": "{{count}} braucht dich",
+        "other": "{{count}} brauchen dich"
+      },
+      "offline": "Keine Verbindung",
+      "quota": {
+        "one": "1 Video wartet auf das KI-Kontingent",
+        "other": "{{count}} Videos warten auf das KI-Kontingent"
+      }
+    },
+    "toggle": {
+      "pause_short": "Verarbeitung pausieren",
+      "resume_short": "Verarbeitung fortsetzen",
+      "pause_word": "Alles pausieren"
+    },
+    "paused_on": "Die Verarbeitung ist pausiert.",
+    "paused_off": "Die Verarbeitung läuft wieder.",
+    "pause_confirm": {
+      "title": "Verarbeitung pausieren?",
+      "message": "Neue Videos werden nicht mehr geprüft und zusammengefasst, bis du die Verarbeitung fortsetzt. Ein Video, das gerade verarbeitet wird, wird noch fertig. Wartende Videos bleiben für später."
+    },
+    "line_short": {
+      "processing": "Schritt {{step}}/{{total}}",
+      "checking": "Prüft",
+      "idle": "Prüfung {{time}}",
+      "ready": "Bereit",
+      "paused": "Key fehlt",
+      "unreachable": "Nicht erreichbar",
+      "overdue": "Überfällig",
+      "busy": "Belegt",
+      "stopped": "Pausiert",
+      "window": "Zeitfenster",
+      "window_at": "ab {{time}}",
+      "attention": "{{count}} Fehler",
+      "offline": "Offline",
+      "quota": "Kontingent"
+    }
+  },
+  "health": {
+    "title": "Zustand der Verarbeitung",
+    "now": "Jetzt",
+    "next": "Nächste",
+    "verdict": {
+      "ok": "Alles läuft",
+      "working": "Arbeitet",
+      "attention": "Braucht dich",
+      "broken": "Gestört",
+      "unknown": "Unklar",
+      "setup": "Einrichtung",
+      "offline": "Keine Verbindung",
+      "waiting": "Wartet auf das Kontingent",
+      "paused": "Pausiert"
+    },
+    "reason": {
+      "unreachable": "Die App ist nicht erreichbar. Versuche es später erneut.",
+      "unreachable_admin": "Die App ist nicht erreichbar. Prüfe, ob der Container läuft.",
+      "processing": "Verarbeitet „{{title}}“.",
+      "checking": "Die Playlists werden auf neue Videos geprüft …",
+      "other_user": "Die App arbeitet gerade für jemand anderen. Deine Prüfung folgt danach.",
+      "api_key": "Ohne deinen API-Key werden keine Playlists geprüft und nichts zusammengefasst.",
+      "no_playlists": "Es gibt noch keine Playlist, also nichts zu prüfen.",
+      "paused": "Die Verarbeitung ist pausiert. Es wird nichts geprüft und nichts zusammengefasst.",
+      "overdue": "Die geplante Prüfung hat nicht begonnen. Starte sie von Hand.",
+      "overdue_admin": "Die geplante Prüfung hat nicht begonnen. Starte sie von Hand. Hilft das nicht, starte den Container neu.",
+      "interrupted": "Die letzte Prüfung wurde unterbrochen, etwa durch einen Neustart. Ihre offenen Videos holt die nächste Prüfung nach.",
+      "failed": {
+        "one": "{{count}} Video der letzten Prüfung ist fehlgeschlagen.",
+        "other": "{{count}} Videos der letzten Prüfung sind fehlgeschlagen."
+      },
+      "no_summary": {
+        "one": "Bei {{count}} Video fehlt die Zusammenfassung.",
+        "other": "Bei {{count}} Videos fehlt die Zusammenfassung."
+      },
+      "outside_window": "Außerhalb deines Zeitfensters. Prüfungen und Zusammenfassungen warten, bis es sich öffnet.",
+      "scheduled": "Es ist nichts offen.",
+      "ready": "Es ist nichts offen.",
+      "details_unknown": "Ob Videos offen sind, ließ sich gerade nicht laden.",
+      "setup": {
+        "one": "Noch ein Schritt, dann holt die App die ersten Videos.",
+        "other": "Noch {{count}} Schritte, dann holt die App die ersten Videos."
+      },
+      "quota": {
+        "one": "Das KI-Kontingent deines Anbieters ist aufgebraucht. 1 Video wartet auf seine Zusammenfassung.",
+        "other": "Das KI-Kontingent deines Anbieters ist aufgebraucht. {{count}} Videos warten auf ihre Zusammenfassung."
+      },
+      "offline": "Dieses Gerät ist offline. Der Stand wird geladen, sobald es wieder Netz hat."
+    },
+    "next_at": "Prüfung {{time}}",
+    "next_overdue": "Prüfung überfällig seit {{time}}",
+    "next_paused": "Pausiert, bis dein API-Key gespeichert ist.",
+    "next_resume": "Läuft erst nach dem Fortsetzen weiter.",
+    "next_no_playlists": "Sobald eine Playlist hinzugefügt ist.",
+    "next_after_work": "Startet, wenn die laufende Arbeit fertig ist.",
+    "next_unknown": "Keine Prüfung geplant.",
+    "next_window": "Ab {{time}}, wenn dein Zeitfenster öffnet.",
+    "next_window_unknown": "Sobald dein Zeitfenster öffnet.",
+    "change_window": "Zeitfenster ändern",
+    "also_open": {
+      "one": "Außerdem wartet 1 fehlgeschlagenes Video auf dich.",
+      "other": "Außerdem warten {{count}} fehlgeschlagene Videos auf dich."
+    },
+    "known_open": {
+      "one": "1 fehlgeschlagenes Video wartet auf dich.",
+      "other": "{{count}} fehlgeschlagene Videos warten auf dich."
+    },
+    "summarize_missing": "Alle fehlenden Zusammenfassungen erstellen",
+    "show_failures": "Fehler ansehen",
+    "quota_checked": "Noch aufgebraucht, geprüft um {{time}}.",
+    "quota_check_again": "Erneut prüfen",
+    "also_quota": {
+      "one": "Außerdem wartet 1 Video auf das KI-Kontingent.",
+      "other": "Außerdem warten {{count}} Videos auf das KI-Kontingent."
+    }
+  },
+  "archive": {
+    "detail_title": "Video",
+    "search": "Titel, Zusammenfassung oder Transkript durchsuchen",
+    "count": {
+      "one": "{{count}} Video",
+      "other": "{{count}} Videos"
+    },
+    "no_results": "Keine Videos passen zur Suche.",
+    "reset_search": "Suche zurücksetzen",
+    "toc": {
+      "title": {
+        "one": "Inhalt · {{count}} Abschnitt",
+        "other": "Inhalt · {{count}} Abschnitte"
+      }
+    },
+    "exported": "Exportiert",
+    "tags": "Tags",
+    "tags_hint": "Die KI vergibt beim Verarbeiten Tags, dazu kommen die Standard-Tags. Änderungen übernimmt die App auch in die exportierte Notiz.",
+    "no_tags": "Dieses Video hat keine Tags.",
+    "new_tag": "Neuer Tag",
+    "remove_tag": "Tag „{{tag}}“ entfernen",
+    "filter": {
+      "title": "Filter",
+      "playlists": "Playlist",
+      "all_playlists": "Alle Playlists",
+      "tags": "Tags",
+      "all_tags": "Alle Tags",
+      "search_tags": "Tags suchen",
+      "no_tags": "Keine Tags gefunden",
+      "period": "Zeitraum",
+      "periods": {
+        "all": "Jederzeit",
+        "week": "Letzte 7 Tage",
+        "month": "Letzte 30 Tage",
+        "year": "Letzte 12 Monate",
+        "custom": "Eigener Zeitraum …"
+      },
+      "from": "Verarbeitet ab",
+      "to": "Verarbeitet bis",
+      "clear": "Filter zurücksetzen",
+      "toggle_count": "Filter ({{count}})",
+      "remove_tag": "Tag-Filter „{{tag}}“ entfernen",
+      "remove_playlist": "Playlist-Filter „{{name}}“ entfernen",
+      "remove_period": "Zeitraum-Filter entfernen"
+    },
+    "empty": {
+      "title": "Noch keine Videos verarbeitet",
+      "description": "Füge eine Playlist hinzu. Neue Videos werden dann automatisch transkribiert und zusammengefasst.",
+      "action": "Playlist hinzufügen",
+      "waiting_title": "Noch keine Zusammenfassung",
+      "waiting_description": "Die nächste Prüfung verarbeitet die Videos deiner Playlists. Ein Video dauert einige Minuten.",
+      "waiting_action": "Zur Übersicht"
+    },
+    "not_found": "Dieses Video gibt es nicht (mehr).",
+    "processed_at": "Verarbeitet am",
+    "open_youtube": "Auf YouTube",
+    "export": {
+      "action": "Exportieren",
+      "again": "Erneut exportieren",
+      "title": "Zusammenfassung exportieren",
+      "folder": "Ordner auf diesem Gerät",
+      "hint": "Die Notiz bekommt die Tags des Videos.",
+      "access_hint": "Beim Speichern fragt der Browser, ob die App in den Ordner schreiben darf.",
+      "save": "In Ordner speichern",
+      "download": "Herunterladen",
+      "share": "An App senden",
+      "hint_collision": "Heißt dort schon eine andere Notiz so, bekommt der Name die Video-ID.",
+      "saved_here": "Schon in diesem Ordner gespeichert als „{{file}}“. Speichern ersetzt die Zusammenfassung und die Tags. Was du unter der Zusammenfassung ergänzt hast, bleibt.",
+      "update": "Notiz aktualisieren",
+      "share_hint": "„An App senden“ gibt die Notiz als Text weiter, z. B. an Obsidian. Dort legst du sie an."
+    },
+    "delete": {
+      "title": "Video löschen?",
+      "message": "Zusammenfassung und Transkript von „{{title}}“ werden gelöscht. Soll die App das Video wieder holen, wenn es noch in einer überwachten Playlist ist?",
+      "done": "Das Video wurde gelöscht.",
+      "keep_out": "Löschen und nicht wieder holen",
+      "fetch_again": "Löschen, bei der nächsten Prüfung neu holen",
+      "done_kept_out": "Das Video wurde gelöscht. Die App holt es nicht wieder. Unter „Ignoriert“ in der Übersicht kannst du es zurückholen.",
+      "note_kept": "Die Notiz in deinem Ordner bleibt erhalten."
+    },
+    "view": {
+      "label": "Ansicht",
+      "summary": "Zusammenfassung",
+      "transcript": "Transkript",
+      "read_all": {
+        "summary": "Ganze Zusammenfassung lesen",
+        "transcript": "Ganzes Transkript lesen"
+      },
+      "read_less": "Weniger anzeigen"
+    },
+    "file_missing": {
+      "summary": "Die Zusammenfassung fehlt.",
+      "transcript": "Das Transkript fehlt.",
+      "description": "Die Datei liegt nicht mehr auf dem Server."
+    },
+    "processing": {
+      "text": "Transkribiert mit",
+      "error": "Letzte Fehlermeldung",
+      "youtube": "YouTube-Untertitel",
+      "whisper": "Spracherkennung, Modell {{model}}, Genauigkeit {{beamSize}}, Stille überspringen: {{vad}}",
+      "vad_on": "an",
+      "vad_off": "aus",
+      "no_subtitles": "(keine passenden YouTube-Untertitel)",
+      "detail_level": "Detailstufe",
+      "unknown": "unbekannt (verarbeitet, bevor die App die Einstellungen festhielt)",
+      "language": "Sprache",
+      "languages": {
+        "de": "Deutsch",
+        "en": "Englisch"
+      }
+    },
+    "reprocess": {
+      "action": "Erneut verarbeiten",
+      "title": "Video erneut verarbeiten?",
+      "message": "„{{title}}“ wird neu transkribiert und zusammengefasst. Tags und gespeicherte Notiz bleiben, ebenso Zusammenfassungen anderer Detailstufen. Was du unten änderst, gilt nur für diesen Durchlauf.",
+      "started": "Das Video wird erneut verarbeitet.",
+      "done": "Das Video wurde erneut verarbeitet.",
+      "failed": "Das Video konnte nicht erneut verarbeitet werden. Es bleibt, wie es war.",
+      "hint": "Audio, Transkript und Zusammenfassung"
+    },
+    "working": "Wird verarbeitet …",
+    "summarize": {
+      "action": "Zusammenfassung neu erstellen",
+      "retry": "Zusammenfassung neu erstellen",
+      "title": "Zusammenfassung neu erstellen?",
+      "message": "Die KI fasst „{{title}}“ aus dem gespeicherten Transkript neu zusammen. Tags und gespeicherte Notiz bleiben, ebenso Zusammenfassungen anderer Detailstufen. Was du unten änderst, gilt nur für diesen Durchlauf.",
+      "started": "Die Zusammenfassung wird erstellt.",
+      "done": "Die Zusammenfassung wurde erstellt.",
+      "failed": "Die Zusammenfassung konnte nicht gestartet werden. Das Video bleibt, wie es war.",
+      "hint": "Nur die Zusammenfassung, aus dem Transkript, auch in einer anderen Detailstufe"
+    },
+    "summary_error": {
+      "quota": "Die Zusammenfassung ist fehlgeschlagen, weil das Kontingent beim KI-Anbieter aufgebraucht ist.",
+      "failed": "Zusammenfassung fehlgeschlagen.",
+      "transcript_only": "Das Transkript ist gespeichert. Erstelle die Zusammenfassung erneut, sobald die KI wieder verfügbar ist.",
+      "kept": "Die neue Transkription ist gespeichert. Angezeigt wird noch die vorige Zusammenfassung. Erstelle sie erneut, sobald die KI wieder verfügbar ist.",
+      "none": "Ohne Zusammenfassung",
+      "none_description": "Die KI konnte das Video noch nicht zusammenfassen. Das Transkript ist gespeichert.",
+      "none_short": "Noch keine Zusammenfassung. Das Transkript findest du unter „Transkript“."
+    },
+    "selection": {
+      "start": "Auswählen",
+      "title": "Auswahl",
+      "all": "Alle auswählen",
+      "count": {
+        "one": "{{count}} Video ausgewählt",
+        "other": "{{count}} Videos ausgewählt"
+      },
+      "edit_tags": "Tags",
+      "export": "Exportieren",
+      "nothing_to_export": "Die ausgewählten Videos haben keine Zusammenfassung, aus der eine Notiz entstehen könnte.",
+      "end": "Auswahl beenden",
+      "done": "Beenden",
+      "count_short": "{{count}} gewählt"
+    },
+    "bulk_tags": {
+      "title": {
+        "one": "Tags von {{count}} Video",
+        "other": "Tags von {{count}} Videos"
+      },
+      "search": "Tags suchen oder neu anlegen",
+      "create": "„{{tag}}“ anlegen und zuweisen",
+      "some": "{{count}} von {{total}}",
+      "none": "Keine Tags gefunden.",
+      "done": "Schließen"
+    },
+    "tags_edit": "Bearbeiten",
+    "tags_done": "Fertig",
+    "details": {
+      "title": "Verarbeitungsdetails",
+      "video_id": "Video-ID",
+      "margin": "Verarbeitung",
+      "show": "Details anzeigen"
+    },
+    "exported_to": "Exportiert nach {{file}}",
+    "order": {
+      "label": "Sortierung",
+      "newest": "Neueste zuerst",
+      "oldest": "Älteste zuerst",
+      "title": "Titel A–Z"
+    },
+    "search_placeholder": "Titel, Zusammenfassung, Transkript",
+    "blocked": {
+      "busy": "Erneut verarbeiten und neu zusammenfassen geht wieder, sobald die laufende Verarbeitung fertig ist.",
+      "key": "Erneut verarbeiten und neu zusammenfassen geht erst mit gespeichertem API-Key."
+    },
+    "pager": {
+      "label": "Weitere Videos",
+      "newer": "Neueres Video",
+      "older": "Älteres Video"
+    },
+    "level": {
+      "label": "Detailstufe der Zusammenfassung",
+      "short": "Detailstufe",
+      "create_other": "Andere Detailstufe erstellen",
+      "create_other_hint": "Eine weitere Zusammenfassung aus dem Transkript, z. B. ausführlicher",
+      "prefix": "Stufe",
+      "delete": "Stufe „{{level}}“ löschen",
+      "delete_hint": "Die anderen Stufen bleiben",
+      "delete_title": "Stufe „{{level}}“ löschen?",
+      "delete_message": "Die Zusammenfassung der Stufe „{{level}}“ wird gelöscht. Die anderen Stufen und das Transkript bleiben.",
+      "deleted": "Die Stufe „{{level}}“ wurde gelöscht."
+    },
+    "options": {
+      "detail_level": "Detailstufe",
+      "replaces": "Eine Zusammenfassung der Stufe „{{level}}“ gibt es schon. Sie wird ersetzt.",
+      "adds": "Die Zusammenfassung der Stufe „{{level}}“ kommt zu den vorhandenen hinzu."
+    },
+    "search_shortcut": "Taste / springt zur Suche",
+    "actions": {
+      "label": "Aktionen für dieses Video",
+      "edit_tags": "Tags bearbeiten",
+      "short": "Aktionen"
+    },
+    "text_failed": {
+      "summary": "Die Zusammenfassung ließ sich nicht laden.",
+      "transcript": "Das Transkript ließ sich nicht laden."
+    }
+  },
+  "playlists": {
+    "add": {
+      "title": "Playlist hinzufügen",
+      "url": "Playlist-URL",
+      "name": "Eigener Name (optional)",
+      "url_hint": "Öffentliche YouTube-Playlist, z. B. https://www.youtube.com/playlist?list=…",
+      "url_required": "Bitte gib die URL der Playlist ein.",
+      "url_invalid": "Das ist keine YouTube-Playlist-URL. Eine Playlist-URL enthält „list=…“.",
+      "name_hint": "Leer lassen, um den Namen der Playlist auf YouTube zu verwenden.",
+      "locked": "Playlists kannst du hinzufügen, sobald dein API-Key gespeichert ist.",
+      "existing": "Vorhandene Videos verarbeiten",
+      "existing_on": "Die nächste Prüfung verarbeitet alle Videos der Playlist, die noch nicht im Archiv sind. Jedes Video nutzt deinen API-Key.",
+      "existing_off": "Nur Videos, die ab jetzt neu in die Playlist kommen, werden verarbeitet.",
+      "existing_counting": "Zählt die Videos der Playlist …",
+      "existing_on_count": {
+        "one": "Die Playlist hat {{total}} Videos, davon kommt 1 neu ins Archiv. Jedes Video nutzt deinen API-Key.",
+        "other": "Die Playlist hat {{total}} Videos, davon kommen {{count}} neu ins Archiv. Jedes Video nutzt deinen API-Key."
+      },
+      "existing_off_count": {
+        "one": "Das 1 Video, das schon in der Playlist ist, bleibt aus. Nur neue Videos werden verarbeitet.",
+        "other": "Die {{count}} Videos, die schon in der Playlist sind, bleiben aus. Nur neue Videos werden verarbeitet."
+      }
+    },
+    "added": {
+      "title": "„{{name}}“ wird jetzt überwacht.",
+      "next_all": "Die nächste Prüfung am {{time}} verarbeitet alle ihre Videos, die noch nicht im Archiv sind. Jedes Video nutzt deinen API-Key.",
+      "soon_all": "Die nächste Prüfung verarbeitet alle ihre Videos, die noch nicht im Archiv sind. Jedes Video nutzt deinen API-Key.",
+      "next_new": "Ab der nächsten Prüfung am {{time}} kommen nur Videos dazu, die neu in die Playlist kommen.",
+      "soon_new": "Ab der nächsten Prüfung kommen nur Videos dazu, die neu in die Playlist kommen."
+    },
+    "monitored": "Überwachte Playlists",
+    "monitored_hint": "Die App prüft diese Playlists regelmäßig und fasst neue Videos zusammen.",
+    "video_count": {
+      "one": "{{count}} Video",
+      "other": "{{count}} Videos"
+    },
+    "state": {
+      "processing": "Ein Video wird gerade verarbeitet.",
+      "failed": {
+        "one": "{{count}} Video der letzten Prüfung ist fehlgeschlagen.",
+        "other": "{{count}} Videos der letzten Prüfung sind fehlgeschlagen."
+      },
+      "failed_action": "Fehlgeschlagene Videos in der Übersicht ansehen",
+      "failed_action_short": "Ansehen",
+      "waiting": "Neue Videos warten auf die Verarbeitung.",
+      "done": "Zuletzt neu: {{date}}",
+      "empty": "Noch keine Videos.",
+      "paused": "Pausiert, neue Videos werden nicht verarbeitet",
+      "all_paused": "Pausiert (alle)",
+      "new": "Wird bei der nächsten Prüfung geholt."
+    },
+    "edit": "Playlist „{{name}}“ bearbeiten",
+    "remove": {
+      "action": "Playlist „{{name}}“ entfernen",
+      "title": "Playlist entfernen?",
+      "message": "„{{name}}“ wird nicht mehr überwacht. Bereits verarbeitete Videos bleiben im Archiv.",
+      "done": "Die Playlist wurde entfernt.",
+      "label": "Playlist entfernen"
+    },
+    "original_name": "Ursprünglicher Name: {{name}}",
+    "all_paused": {
+      "text": "Die Verarbeitung ist pausiert. Neue Videos werden bei keiner Playlist verarbeitet.",
+      "action": "In der Übersicht fortsetzen"
+    },
+    "rename": {
+      "label": "Name",
+      "hint": "Leer lassen, um den Namen auf YouTube zu verwenden.",
+      "url": "Adresse der Playlist",
+      "done": "Umbenannt in „{{name}}“.",
+      "restored": "Der Name auf YouTube wird wieder verwendet: „{{name}}“."
+    },
+    "pause": "Playlist „{{name}}“ pausieren",
+    "resume": "Playlist „{{name}}“ fortsetzen",
+    "paused_on": "„{{name}}“ ist pausiert.",
+    "paused_off": "„{{name}}“ läuft wieder.",
+    "pause_short": "Pausieren",
+    "resume_short": "Fortsetzen",
+    "edit_short": "Bearbeiten",
+    "margin": {
+      "processing": "Läuft",
+      "waiting": "Wartet",
+      "done": "Aktiv",
+      "empty": "Leer",
+      "paused": "Pausiert",
+      "new": "Neu",
+      "attention": "Braucht dich"
+    },
+    "empty_intro": "Noch keine Playlist.",
+    "youtube_short": "YouTube",
+    "youtube_label": "Playlist „{{name}}“ auf YouTube öffnen"
+  },
+  "settings": {
+    "saved": "Gespeichert.",
+    "unavailable": "Die Einstellungen konnten nicht geladen werden. Prüfe die Verbindung und lade die Seite neu.",
+    "summary": {
+      "title": "Zusammenfassungen",
+      "hint": "Wie ausführlich die KI neue Videos zusammenfasst.",
+      "levels": {
+        "brief": {
+          "label": "Kurz",
+          "description": "Knappe Stichpunkte und ein kurzes Fazit."
+        },
+        "standard": {
+          "label": "Standard",
+          "description": "Alle wesentlichen Aussagen, knapp formuliert."
+        },
+        "detailed": {
+          "label": "Detailliert",
+          "description": "Fast der ganze Inhalt, nur ohne Werbung und Füllsätze."
+        }
+      }
+    },
+    "tags": {
+      "title": "Standard-Tags",
+      "hint": "Jedes neue Video bekommt die angehakten Tags, dazu schlägt die KI eigene vor. „Entfernen“ löscht einen Tag aus dieser Liste.",
+      "no_tags": "Ist kein Tag angehakt, bekommen neue Videos nur die Tags der KI.",
+      "new_tag": "Neuer Tag",
+      "remove_tag": "Tag „{{tag}}“ entfernen",
+      "added": "Der Tag wurde hinzugefügt.",
+      "removed": "Tag „{{tag}}“ entfernt.",
+      "remove_short": "Entfernen"
+    },
+    "ai": {
+      "title": "KI",
+      "provider": "Anbieter",
+      "model": "Modell",
+      "api_key": "API-Key",
+      "key_set": "Dein API-Key ist gespeichert.",
+      "key_missing": "Noch kein API-Key gespeichert. Die KI schreibt die Zusammenfassungen und schlägt Tags vor, und dafür braucht die App einen API-Key, eine Art Passwort für dein Konto beim KI-Anbieter. Ohne ihn macht die App nichts.",
+      "enter_key": "API-Key eingeben",
+      "replace_key": "Neuen API-Key eingeben",
+      "remove_key": "API-Key entfernen",
+      "key_hint": "Der Key gilt nur für dich. Die App bewahrt ihn auf und zeigt ihn nie wieder an.",
+      "get_key": "Key bei {{site}} erstellen",
+      "key_required": "Gib zuerst einen API-Key ein.",
+      "key_saved": "Der API-Key wurde gespeichert.",
+      "key_removed": "Der API-Key wurde entfernt.",
+      "test_key": "Key testen",
+      "testing": "Frage {{provider}} …",
+      "remove_confirm": {
+        "title": "API-Key entfernen?",
+        "message": "Ohne Key prüft die App keine Playlists mehr und erstellt keine Zusammenfassungen, bis du einen neuen einträgst."
+      },
+      "test": {
+        "ok": "Der Key funktioniert. {{provider}} hat geantwortet.",
+        "quota": "Der Key funktioniert, aber sein Kontingent bei {{provider}} ist aufgebraucht. Zusammenfassungen gelingen erst wieder, wenn es sich erneuert.",
+        "invalid": "{{provider}} lehnt den Key ab. Prüfe ihn und trage ihn neu ein.",
+        "failed": "{{provider}} hat nicht geantwortet. Versuche es später noch einmal.",
+        "answer": "Meldung:"
+      },
+      "replace_key_action": "API-Key ersetzen oder entfernen",
+      "insecure": "Diese Verbindung ist nicht verschlüsselt. Gib den Key erst ein, wenn die Adresse mit https:// beginnt.",
+      "get_key_hint": "Du meldest dich dort an und kopierst den Key hierher. Was die Nutzung kostet, steht beim Anbieter.",
+      "model_hint": "Das Modell schreibt die Zusammenfassungen und schlägt die Tags vor. Welches es ist, legt die Konfiguration der App fest.",
+      "next_playlist": "Weiter mit einer Playlist"
+    },
+    "transcription": {
+      "title": "Transkription",
+      "subtitles": "YouTube-Untertitel nutzen",
+      "subtitles_hint": "Gibt es Untertitel auf YouTube, übernimmt die App sie in Sekunden. Ohne Untertitel oder wenn das hier aus ist, hört die App das Video selbst ab. Das dauert einige Minuten.",
+      "advanced": "Spracherkennung anpassen",
+      "beam_size": "Genauigkeit",
+      "beam": {
+        "fast": "Schnell",
+        "balanced": "Mittel",
+        "accurate": "Genau",
+        "custom": "Eigener Wert ({{value}})"
+      },
+      "beam_size_hint": "„Genau“ erkennt mehr Wörter richtig, braucht aber länger. „Schnell“ ist flotter und verhört sich öfter.",
+      "vad": "Stille überspringen",
+      "vad_hint": "Lässt Pausen und reine Musik aus. Das geht schneller, aber leise Sprache unter Musik kann dabei verloren gehen.",
+      "advanced_hint": "Gilt nur, wenn die App den Text selbst aus dem Ton erkennt.",
+      "rule_title": "Welche Videos die App verarbeiten kann",
+      "rule": "Videos auf Deutsch oder Englisch verarbeitet die App immer. Bei Videos in einer anderen Sprache, zum Beispiel Spanisch, braucht sie deutsche oder englische Untertitel von YouTube. Die holt sie dann auch, wenn „YouTube-Untertitel nutzen“ ausgeschaltet ist. Gibt es solche Untertitel nicht, überspringt die App das Video."
+    },
+    "check": {
+      "title": "Wann die App arbeitet",
+      "interval": "Wie oft prüft die App?",
+      "hint": "Die App schaut dann nach neuen Videos in deinen Playlists. Änderst du den Abstand, beginnt die Wartezeit neu.",
+      "minutes": {
+        "one": "{{count}} Minute",
+        "other": "{{count}} Minuten"
+      },
+      "hours": {
+        "one": "{{count}} Stunde",
+        "other": "{{count}} Stunden"
+      },
+      "hours_minutes": "{{hours}} Std. {{minutes}} Min."
+    },
+    "export": {
+      "title": "Export",
+      "folder": "Ordner auf diesem Gerät",
+      "folder_hint": "Am besten der Ordner deiner Notiz-App, zum Beispiel Obsidian. Jede Zusammenfassung wird dort eine eigene Markdown-Datei.",
+      "access_needed": "Der Browser braucht deine Erlaubnis, um wieder in den Ordner zu schreiben.",
+      "forget_folder": "Ordner vergessen",
+      "auto": "Automatisch exportieren",
+      "auto_hint": "Speichert neue Zusammenfassungen von selbst im Ordner, solange die App hier offen ist, und holt Verpasstes beim nächsten Öffnen nach.",
+      "auto_hint_no_folder": "Speichert neue Zusammenfassungen von selbst im Ordner. Wähle dafür zuerst einen Ordner."
+    },
+    "appearance": {
+      "title": "Darstellung",
+      "modes": {
+        "light": "Hell",
+        "dark": "Dunkel",
+        "auto": "System"
+      },
+      "mode": "Farbschema"
+    },
+    "language": {
+      "title": "Sprache der App",
+      "saved_de": "Neue Zusammenfassungen entstehen jetzt auf Deutsch.",
+      "saved_en": "Neue Zusammenfassungen entstehen jetzt auf Englisch.",
+      "hint": "Gilt für Menüs und Texte der App, nicht für die Zusammenfassungen."
+    },
+    "account": {
+      "title": "Anmeldung",
+      "signed_in_as": "Angemeldet als {{name}}",
+      "sign_out": "Abmelden",
+      "change_password": "Passwort ändern",
+      "current_password": "Aktuelles Passwort",
+      "new_password": "Neues Passwort",
+      "password_hint": "Mindestens 10 Zeichen. Andere Geräte werden abgemeldet.",
+      "password_changed": "Dein Passwort wurde geändert.",
+      "save_password": "Passwort speichern",
+      "docs": "Anleitung und Einrichtung"
+    },
+    "groups": {
+      "server": {
+        "title": "Verarbeitung",
+        "hint": "Das gilt für dich auf allen deinen Geräten. Fertige Zusammenfassungen ändern sich dadurch nicht.",
+        "short": "Verarbeitung"
+      },
+      "device": {
+        "title": "Gerät",
+        "hint": "Das gilt nur auf diesem Gerät.",
+        "short": "Gerät"
+      },
+      "users": {
+        "title": "Verwaltung",
+        "hint": "Nur du als Admin siehst diesen Bereich.",
+        "short": "Verwaltung"
+      },
+      "account": {
+        "title": "Konto",
+        "short": "Konto",
+        "hint": "Anmeldung und Passwort gelten auf allen deinen Geräten."
+      }
+    },
+    "users": {
+      "title": "Nutzer",
+      "hint": "Jede Person hat eigene Playlists, ein eigenes Archiv und einen eigenen API-Key. Niemand sieht die Daten der anderen.",
+      "roles": {
+        "admin": "Admin",
+        "user": "Nutzer"
+      },
+      "set_password": "Passwort setzen",
+      "set_password_for": "Passwort von {{name}} setzen",
+      "added_on": "Angelegt am {{date}}",
+      "new_password_for": "Neues Passwort für {{name}}",
+      "remove": "Nutzer entfernen",
+      "remove_user": "{{name}} entfernen",
+      "add": "Nutzer hinzufügen",
+      "name": "Name",
+      "name_hint": "2 bis 32 Zeichen, nur Kleinbuchstaben, Ziffern, Bindestrich und Unterstrich.",
+      "start_password": "Startpasswort",
+      "start_password_hint": "Mindestens 10 Zeichen. Gib es der Person weiter, sie kann es danach unter „Konto“ selbst ändern.",
+      "added": "{{name}} kann sich jetzt anmelden.",
+      "password_set": "Neues Passwort für {{name}} gesetzt. {{name}} ist jetzt auf allen Geräten abgemeldet.",
+      "removed": "{{name}} wurde mit allen Daten entfernt.",
+      "remove_confirm": {
+        "title": "Nutzer entfernen?",
+        "message": "{{name}} kann sich nicht mehr anmelden. Playlists, Archiv mit allen Zusammenfassungen und Einstellungen von {{name}} werden gelöscht."
+      }
+    },
+    "window": {
+      "label": "Nur in diesen Stunden arbeiten",
+      "hint": "Neue Videos warten dann bis zum Beginn, zum Beispiel bis zur Nacht, und starten von selbst. Die Uhrzeiten gelten in der Zeitzone der App.",
+      "start": "Von",
+      "end": "Bis",
+      "all_day": "Beginn und Ende sind gleich. Damit beschränkt das Fenster nichts, verarbeitet wird den ganzen Tag.",
+      "overnight": "Verarbeitet wird täglich von {{start}} Uhr bis {{end}} Uhr am nächsten Tag.",
+      "same_day": "Verarbeitet wird täglich von {{start}} bis {{end}} Uhr."
+    },
+    "jump": {
+      "label": "Zu einer Gruppe springen"
+    },
+    "summary_language": {
+      "title": "Sprache der Zusammenfassungen",
+      "hint": "Zusammenfassungen und Tags neuer Videos entstehen in dieser Sprache, egal in welcher Sprache das Video ist."
+    }
+  },
+  "primeng": {
+    "emptyMessage": "Keine Einträge",
+    "emptyFilterMessage": "Keine Treffer",
+    "emptySearchMessage": "Keine Ergebnisse",
+    "emptySelectionMessage": "Nichts ausgewählt",
+    "searchMessage": "{0} Ergebnisse verfügbar",
+    "selectionMessage": "{0} Einträge ausgewählt",
+    "aria": {
+      "close": "Schließen",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "navigation": "Navigation",
+      "trueLabel": "Ja",
+      "falseLabel": "Nein",
+      "nullLabel": "Nicht ausgewählt",
+      "firstPageLabel": "Erste Seite",
+      "lastPageLabel": "Letzte Seite",
+      "nextPageLabel": "Nächste Seite",
+      "prevPageLabel": "Vorherige Seite",
+      "previousPageLabel": "Vorherige Seite",
+      "pageLabel": "Seite {page}",
+      "rowsPerPageLabel": "Einträge pro Seite",
+      "jumpToPageDropdownLabel": "Zu Seite springen"
+    }
+  },
+  "export": {
+    "no_folder": "Noch kein Ordner gewählt",
+    "choose_folder": "Ordner wählen …",
+    "change_folder": "Anderen Ordner wählen …",
+    "allow_access": "Zugriff erlauben",
+    "download_only": "Dieser Browser kann nicht direkt in einen Ordner speichern. Das geht in Chrome und Edge über HTTPS. Die Notiz wird heruntergeladen.",
+    "saved": "Gespeichert als „{{file}}“.",
+    "saved_many": "Im Ordner gespeichert: {{count}}",
+    "downloaded": "„{{file}}“ wird heruntergeladen.",
+    "access_notice": {
+      "one": "Eine Notiz wartet auf den Ordner „{{folder}}“. Erlaube den Zugriff, dann speichert die App sie.",
+      "other": "{{count}} Notizen warten auf den Ordner „{{folder}}“. Erlaube den Zugriff, dann speichert die App sie."
+    },
+    "auto": {
+      "enabled": "Neue Zusammenfassungen werden auf diesem Gerät automatisch gespeichert.",
+      "disabled": "Der automatische Export ist aus.",
+      "done": "Automatisch gespeichert: {{count}}"
+    },
+    "tags_updated": "Tags in exportierten Notizen aktualisiert: {{count}}",
+    "shared": "Die Notiz wurde an eine App gesendet.",
+    "updated": "„{{file}}“ wurde aktualisiert.",
+    "saved_many_updated": "Im Ordner gespeichert: {{count}}, davon aktualisiert: {{updated}}",
+    "access_denied": "Die App darf nicht in den Ordner „{{folder}}“ schreiben. Tippe noch einmal und erlaube den Zugriff, wenn der Browser fragt.",
+    "no_folder_share": "Dieser Browser kann nicht direkt in einen Ordner speichern. Das geht in Chrome und Edge über HTTPS."
+  },
+  "checks": {
+    "title": "Letzte Prüfung",
+    "subtitle": "Gestartet {{date}}",
+    "never": "Die Playlists wurden noch nicht geprüft.",
+    "nothing_new": "Die letzte Prüfung hat keine neuen Videos gefunden.",
+    "running": "Die Prüfung läuft …",
+    "search": "Neue Videos durchsuchen",
+    "count": {
+      "one": "{{count}} neues Video",
+      "other": "{{count}} neue Videos"
+    },
+    "no_results": "Keine neuen Videos passen zur Suche.",
+    "short_states": {
+      "pending": "Wartet",
+      "processing": "Läuft",
+      "done": "Fertig",
+      "no_summary": "Teilweise",
+      "failed": "Fehler",
+      "dismissed": "Ignoriert"
+    },
+    "states": {
+      "pending": "Wartet",
+      "processing": "Wird verarbeitet",
+      "done": "Fertig",
+      "no_summary": "Nur Transkript, die Zusammenfassung ist fehlgeschlagen",
+      "failed": "Fehlgeschlagen und übersprungen",
+      "no_summary_quota": "Nur Transkript, das Kontingent beim KI-Anbieter ist aufgebraucht"
+    },
+    "parts": {
+      "done": "{{count}} fertig",
+      "no_summary": "{{count}} nur Transkript",
+      "open": "{{count}} wartend",
+      "failed": "{{count}} fehlgeschlagen",
+      "ignored": "{{count}} ignoriert",
+      "running": "{{count}} läuft"
+    },
+    "failure": {
+      "download": "Das Audio ließ sich nicht laden, z. B. weil das Video privat oder gesperrt ist.",
+      "error": "Die Verarbeitung ist fehlgeschlagen.",
+      "language": "Das Video ist auf {{language}}. Die Spracherkennung versteht nur Deutsch und Englisch, und es gibt weder deutsche noch englische Untertitel.",
+      "skipped": "Die App versucht es nicht von selbst erneut.",
+      "deleted": "Du hast das Video gelöscht und willst es nicht wieder holen."
+    },
+    "open_youtube": "Auf YouTube"
+  },
+  "api_key_notice": {
+    "text": "Ohne deinen eigenen API-Key kann die App keine Zusammenfassungen erstellen. Bis du ihn einträgst, sind das Prüfen und Hinzufügen von Playlists gesperrt.",
+    "action": "API-Key eintragen"
+  },
+  "overview": {
+    "attention": {
+      "title": "Zusammenfassung fehlt",
+      "hint": "Bei diesen Videos ist die Zusammenfassung fehlgeschlagen. Öffne ein Video, um sie erneut zu erstellen.",
+      "reason": "Nur Transkript, Zusammenfassung fehlt"
+    },
+    "latest": {
+      "title": "Neu im Archiv",
+      "all": "Ganzes Archiv anzeigen"
+    },
+    "skipped": {
+      "title": "Übersprungen",
+      "hint": "Die Verarbeitung dieser Videos ist fehlgeschlagen. Prüfungen lassen sie aus. Versuche es erneut, wenn sich etwas geändert hat (z. B. Untertitel bei YouTube), oder ignoriere ein Video, das sich nicht verarbeiten lässt.",
+      "retry": "Erneut versuchen",
+      "retry_label": "„{{title}}“ erneut versuchen",
+      "started": "Das Video wird erneut verarbeitet.",
+      "margin": "Fehler",
+      "queued": "Vorgemerkt. Startet nach der laufenden Arbeit.",
+      "queued_toast": "Vorgemerkt. Das Video startet nach der laufenden Arbeit.",
+      "dismiss": "Ignorieren",
+      "dismiss_label": "„{{title}}“ ignorieren",
+      "dismissed_toast": "„{{title}}“ wird ignoriert. Die App lässt es aus, bis du es zurückholst.",
+      "dismissed_title": {
+        "one": "{{count}} ignoriertes Video",
+        "other": "{{count}} ignorierte Videos"
+      },
+      "restore": "Zurückholen",
+      "restore_label": "„{{title}}“ zurückholen",
+      "restored_toast": "„{{title}}“ ist zurück. Versuche es erneut, wenn sich etwas geändert hat.",
+      "hint_ignored": "Diese Videos lässt die App aus. Es sind fehlgeschlagene, die du ignoriert hast, und gelöschte, die sie nicht wieder holen soll. Hol eins zurück, wenn du es doch verarbeiten willst.",
+      "restored_deleted_toast": "„{{title}}“ wird bei der nächsten Prüfung neu geholt."
+    },
+    "summarize_missing_started": {
+      "one": "1 Zusammenfassung wird erstellt.",
+      "other": "{{count}} Zusammenfassungen werden nacheinander erstellt."
+    },
+    "failures_not_shown": "Die fehlgeschlagenen Videos sind gerade nicht geladen. Lade die Seite erneut."
+  },
+  "setup": {
+    "title": "Erste Schritte",
+    "subtitle": "Drei Schritte bis zur ersten Zusammenfassung.",
+    "step": "Schritt {{number}}",
+    "done": "(erledigt)",
+    "api_key": {
+      "title": "API-Key der KI speichern",
+      "description": "Ohne deinen eigenen Key prüft und fasst die App nichts zusammen.",
+      "action": "API-Key eintragen"
+    },
+    "playlist": {
+      "title": "Playlist hinzufügen",
+      "description": "Eine öffentliche YouTube-Playlist. Die App prüft sie regelmäßig und fasst neue Videos zusammen.",
+      "action": "Playlist hinzufügen"
+    },
+    "first_summary": {
+      "title": "Erste Zusammenfassung abwarten",
+      "description": "Sobald eine Playlist da ist, holt die nächste Prüfung ihre neuen Videos. Mit „Jetzt prüfen“ unter „Nächste“ startet sie sofort. Ein Video dauert einige Minuten.",
+      "description_waiting": "Nach der ersten Playlist holt die nächste Prüfung ihre Videos. Ein Video dauert einige Minuten."
+    }
+  },
+  "demo": {
+    "notice": "Demo mit Beispieldaten: Der Server wird im Browser simuliert, Änderungen gelten bis zum Neuladen."
+  }
+}

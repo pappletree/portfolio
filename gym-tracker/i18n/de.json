@@ -1,0 +1,1003 @@
+{
+  "app": {
+    "name": "Gym Tracker"
+  },
+  "app_update": {
+    "ready": "Eine neue Version der App ist bereit.",
+    "apply": "Jetzt aktualisieren",
+    "broken": "Die App muss neu geladen werden, um weiter zu funktionieren.",
+    "reload": "Neu laden"
+  },
+  "nav": {
+    "home": "Start",
+    "plans": "Pläne",
+    "history": "Verlauf",
+    "exercises": "Übungen",
+    "settings": "Einstellungen",
+    "back": "Zurück",
+    "main": "Hauptnavigation",
+    "skip_to_content": "Zum Inhalt springen",
+    "settings_short": "Optionen"
+  },
+  "demo": {
+    "notice": "Demo mit Beispieldaten. Alles, was du änderst, bleibt nur in diesem Browser."
+  },
+  "access": {
+    "locked": {
+      "title": "Anmeldung erforderlich",
+      "reason": {
+        "notSignedIn": "Melde dich an, um den Gym Tracker zu nutzen.",
+        "expired": "Deine Anmeldung ist abgelaufen. Melde dich erneut an, um weiterzumachen.",
+        "signedOut": "Du hast dich abgemeldet.",
+        "clockChanged": "Die Uhrzeit dieses Geräts wurde zurückgestellt. Melde dich erneut an, um weiterzumachen."
+      },
+      "data_kept": "Deine Daten auf diesem Gerät bleiben erhalten.",
+      "pending": {
+        "one": "{{count}} Änderung wird nach der Anmeldung übertragen.",
+        "other": "{{count}} Änderungen werden nach der Anmeldung übertragen."
+      },
+      "sign_in": "Anmelden",
+      "offline": "Du bist offline. Die Anmeldung ist möglich, sobald wieder eine Verbindung besteht."
+    },
+    "grace": {
+      "title": "Laufendes Training abschließen",
+      "description": "Du kannst dein laufendes Training noch bis {{until}} abschließen.",
+      "continue": "Training fortsetzen",
+      "notice": "Deine Anmeldung ist abgelaufen. Schließe dein Training bis {{until}} ab oder melde dich erneut an."
+    },
+    "legacy_data": {
+      "title": "Vorhandene Daten übernehmen?",
+      "message": "Auf diesem Gerät gibt es Trainingsdaten aus der Zeit vor der Anmeldung. Sollen sie deinem Konto zugeordnet und synchronisiert werden? Die Frage erscheint nur einmal; andere Konten auf diesem Gerät erhalten diese Daten nicht.",
+      "accept": "Übernehmen",
+      "reject": "Nicht übernehmen",
+      "moved": "Die Daten wurden deinem Konto zugeordnet."
+    }
+  },
+  "actions": {
+    "add": "Hinzufügen",
+    "archive": "Archivieren",
+    "back": "Zurück",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "delete": "Löschen",
+    "done": "Fertig",
+    "edit": "Bearbeiten",
+    "more": "Weitere Aktionen",
+    "remove": "Entfernen",
+    "rename": "Umbenennen",
+    "restore": "Wiederherstellen",
+    "resume": "Fortsetzen",
+    "save": "Speichern",
+    "start": "Starten",
+    "undo": "Rückgängig",
+    "redo": "Wiederholen"
+  },
+  "common": {
+    "duration_hm": "{{hours}} h {{minutes}} min",
+    "duration_m": "{{minutes}} min",
+    "exercises": "Übungen",
+    "loading": "Wird geladen …",
+    "reps": "Wdh.",
+    "reps_short": "Wdh.",
+    "sets": "Sätze",
+    "unknown_exercise": "Unbekannte Übung",
+    "weight_unit": "Gewicht ({{unit}})"
+  },
+  "unsaved": {
+    "title": "Ungespeicherte Änderungen",
+    "message": "Du hast Änderungen, die noch nicht gespeichert sind. Möchtest du sie verwerfen?",
+    "discard": "Verwerfen",
+    "keep_editing": "Weiter bearbeiten"
+  },
+  "errors": {
+    "NOT_FOUND": "Der Eintrag wurde nicht gefunden.",
+    "ACTIVE_SESSION_EXISTS": "Für diesen Plan läuft bereits ein Training.",
+    "PLAN_HAS_ACTIVE_SESSION": "Dieser Plan wird gerade trainiert und kann nicht gelöscht werden. Beende zuerst das Training.",
+    "SESSION_NOT_ACTIVE": "Dieses Training ist bereits abgeschlossen.",
+    "INVALID_BACKUP": "Die Datei ist keine gültige Gym-Tracker-Sicherung.",
+    "STORAGE_FAILURE": "Die Daten konnten nicht gespeichert werden. Bitte versuche es erneut.",
+    "UNKNOWN": "Etwas ist schiefgelaufen.",
+    "load": "Die Daten konnten nicht geladen werden.",
+    "save": "Speichern fehlgeschlagen.",
+    "delete": "Löschen fehlgeschlagen.",
+    "export": "Export fehlgeschlagen.",
+    "import": "Import fehlgeschlagen.",
+    "start_workout": "Das Training konnte nicht gestartet werden.",
+    "complete_workout": "Das Training konnte nicht abgeschlossen werden.",
+    "OFFLINE": "Dafür ist eine Internetverbindung nötig.",
+    "update_plan": "Das Training wurde gespeichert, der Plan konnte aber nicht angepasst werden.",
+    "SESSION_NOT_COMPLETED": "Nur abgeschlossene Trainings können nachträglich bearbeitet werden.",
+    "INVALID_SESSION_TIME": "Zeitpunkt oder Dauer des Trainings sind ungültig.",
+    "USERNAME_TAKEN": "Diesen Benutzernamen gibt es schon.",
+    "INVALID_USERNAME": "Der Benutzername ist ungültig: 3–32 Zeichen aus Buchstaben, Ziffern, Punkt, Unterstrich oder Bindestrich.",
+    "INVALID_PASSWORD": "Das Passwort braucht mindestens 12 Zeichen (höchstens 72 Byte).",
+    "OWN_ACCOUNT": "Dein eigenes Konto kannst du nicht sperren.",
+    "FORBIDDEN": "Das dürfen nur Administratoren."
+  },
+  "notifications": {
+    "permission_unsupported": "Benachrichtigungen werden auf diesem Gerät oder Browser nicht unterstützt.",
+    "permission_granted": "Benachrichtigungen sind aktiviert.",
+    "permission_denied": "Benachrichtigungen wurden abgelehnt.",
+    "permission_pending": "Die Freigabe für Benachrichtigungen wurde nicht bestätigt.",
+    "timer_finished_title": "Pause vorbei",
+    "timer_finished_body": "{{label}} ist abgelaufen – weiter geht's!"
+  },
+  "home": {
+    "quick_start": "Training starten",
+    "recent": "Letzte Trainings",
+    "show_all": "Alle anzeigen",
+    "running": "Läuft",
+    "last_performed": "Zuletzt {{when}}",
+    "never_performed": "Noch nie trainiert",
+    "no_plans": {
+      "title": "Noch keine Trainingspläne",
+      "description": "Erstelle deinen ersten Plan mit Übungen und Sätzen."
+    },
+    "setup": {
+      "title": "In drei Schritten startklar",
+      "progress": "{{done}} von {{total}}",
+      "muscle_group": "Muskelgruppe anlegen",
+      "exercise": "Übung anlegen",
+      "plan": "Trainingsplan erstellen",
+      "done": "erledigt"
+    },
+    "stats": {
+      "title": "Statistik",
+      "last": "Letztes Training",
+      "period": "Zeitraum der Statistik",
+      "periods": {
+        "week": "Diese Woche",
+        "month": "Dieser Monat"
+      },
+      "workouts": {
+        "one": "Training",
+        "other": "Trainings"
+      },
+      "compare": {
+        "week": "Vorwoche: {{count}}",
+        "month": "Vormonat ({{month}}): {{count}}",
+        "year": "Vorjahr ({{year}}): {{count}}"
+      }
+    },
+    "next": "Als Nächstes",
+    "goal": {
+      "title": "Wochenziel",
+      "progress": {
+        "one": "{{done}} von {{count}} Training",
+        "other": "{{done}} von {{count}} Trainings"
+      },
+      "streak": {
+        "one": "{{count}} Woche in Folge geschafft",
+        "other": "{{count}} Wochen in Folge geschafft"
+      },
+      "no_streak": "Schaffe dein Ziel, um eine Serie zu starten."
+    },
+    "muscle_sets": {
+      "title": "Sätze pro Muskelgruppe",
+      "hint": "Erledigte Arbeitssätze dieser Woche im Vergleich zu deinem Wochenziel.",
+      "hint_no_targets": "Erledigte Arbeitssätze dieser Woche. Mit einem Wochenziel je Muskelgruppe siehst du hier deinen Fortschritt.",
+      "set_targets": "Wochenziele festlegen",
+      "no_target": "ohne Ziel",
+      "progress_sr": "{{sets}} von {{target}} Sätzen",
+      "reached_sr": "{{sets}} von {{target}} Sätzen, Ziel erreicht"
+    }
+  },
+  "plans": {
+    "new": "Neuer Plan",
+    "create": "Plan erstellen",
+    "archived": "Archiviert",
+    "exercise_count": {
+      "one": "{{count}} Übung",
+      "other": "{{count}} Übungen"
+    },
+    "set_count": {
+      "one": "{{count}} Satz",
+      "other": "{{count}} Sätze"
+    },
+    "timer_count": {
+      "one": "{{count}} Timer",
+      "other": "{{count}} Timer"
+    },
+    "archived_toast": "„{{name}}“ archiviert",
+    "restored_toast": "„{{name}}“ wiederhergestellt",
+    "deleted_toast": "Plan gelöscht",
+    "delete": {
+      "title": "Plan löschen?",
+      "message": "„{{name}}“ wird endgültig gelöscht. Abgeschlossene Trainings bleiben im Verlauf erhalten."
+    },
+    "empty": {
+      "title": "Noch keine Trainingspläne",
+      "description": "Ein Plan bündelt Übungen mit ihren Sätzen und Pausentimern."
+    },
+    "rotation_hint": "Die Reihenfolge bestimmt, welcher Plan auf der Startseite als Nächstes vorgeschlagen wird."
+  },
+  "editor": {
+    "create_title": "Neuer Plan",
+    "edit_title": "Plan bearbeiten",
+    "name": "Name des Plans",
+    "name_placeholder": "z. B. Oberkörper A",
+    "name_required": "Bitte gib einen Namen ein.",
+    "exercises": "Übungen",
+    "add_exercise": "Übung hinzufügen",
+    "add_set": "Satz hinzufügen",
+    "no_sets": "Noch keine Sätze",
+    "remove_exercise": "Übung entfernen",
+    "remove_set": "Satz {{number}} entfernen ({{exercise}})",
+    "weight_of_set": "Gewicht Satz {{number}} ({{exercise}})",
+    "reps_of_set": "Wiederholungen Satz {{number}} ({{exercise}})",
+    "last": "Zuletzt",
+    "timers_hint": "Stehen dir im Training zur Auswahl.",
+    "timer_auto_start": "Nach jedem Satz automatisch starten",
+    "timer_auto_start_hint": "Gilt ab dem nächsten Training mit diesem Plan; im Training kannst du es weiterhin ausschalten.",
+    "timer_auto_start_timer": "Timer",
+    "archived_hint": "Dieser Plan ist archiviert und erscheint nicht in der Startauswahl.",
+    "not_found": "Plan nicht gefunden",
+    "saved_toast": "Plan gespeichert",
+    "no_exercises": {
+      "title": "Noch keine Übungen",
+      "description": "Füge Übungen hinzu und lege die Sätze fest."
+    },
+    "progression": {
+      "title": "Progression",
+      "set": "Progression festlegen",
+      "remove": "Progression entfernen",
+      "hint": "Schaffst du in allen Sätzen das Maximum, wird beim Abschluss des Trainings mehr Gewicht vorgeschlagen.",
+      "rep_min": "Wdh. min.",
+      "rep_max": "Wdh. max.",
+      "increment": "Steigerung ({{unit}})",
+      "range_invalid": "Das Maximum muss mindestens so groß sein wie das Minimum.",
+      "of_exercise": "{{field}} ({{exercise}})"
+    },
+    "disable": {
+      "disable": "Übung deaktivieren",
+      "enable": "Übung aktivieren",
+      "badge": "Deaktiviert",
+      "hint": "Im Training eingeklappt und übersprungen, bis du sie wieder aktivierst."
+    }
+  },
+  "picker": {
+    "exercise": "Übung",
+    "search": "Übung suchen",
+    "no_results": "Keine passende Übung",
+    "create_exercise": "Neue Übung anlegen",
+    "muscle_group_filter": "Nach Muskelgruppe filtern",
+    "all_groups": "Alle Muskelgruppen",
+    "selected": "Ausgewählt",
+    "none_selected": "Noch keine Übung ausgewählt"
+  },
+  "timers": {
+    "title": "Pausentimer",
+    "add": "Timer hinzufügen",
+    "edit": "Timer bearbeiten",
+    "delete": "Timer löschen",
+    "none": "Noch keine Pausentimer",
+    "none_in_workout": "Kein Pausentimer",
+    "presets": "Schnellauswahl",
+    "minutes": "Minuten",
+    "seconds": "Sekunden",
+    "label": "Bezeichnung (optional)",
+    "label_placeholder": "z. B. Zwischen den Sätzen",
+    "duration_required": "Die Dauer muss größer als 0 sein.",
+    "select": "Pausentimer wählen",
+    "remaining": "Verbleibend: {{time}}",
+    "start": "Timer starten",
+    "pause": "Timer pausieren",
+    "reset": "Timer zurücksetzen",
+    "options": "Timer-Optionen",
+    "auto_start_on": "Nach jedem Satz automatisch starten",
+    "auto_start_off": "Automatischen Start ausschalten",
+    "notifications_on": "Bei Ablauf benachrichtigen",
+    "notifications_off": "Benachrichtigungen ausschalten",
+    "finished": "Pause vorbei",
+    "auto": "Auto-Start"
+  },
+  "workout": {
+    "title": "Training",
+    "banner": {
+      "elapsed": "Läuft seit {{time}}",
+      "rest": "Pause {{time}}",
+      "more": {
+        "one": "+{{count}} weiteres",
+        "other": "+{{count}} weitere"
+      }
+    },
+    "started_at": "Gestartet um {{time}}",
+    "duration": "Dauer",
+    "rest_time": "Pause gesamt",
+    "active_time": "Effektive Trainingszeit",
+    "rest_time_hint": "Pausen zählen, solange der Pausentimer läuft. Effektive Trainingszeit = Dauer − Pausen.",
+    "progress": "Fortschritt",
+    "sets_done": "{{done}} von {{total}} Sätzen",
+    "switch_session": "Laufendes Training wechseln",
+    "exercises": "Übungen",
+    "no_exercises": "Dieses Training enthält noch keine Übungen.",
+    "previous": "Vorher",
+    "previous_from": "Vom {{date}}",
+    "apply_previous": "Vorherige Werte übernehmen: {{weight}} × {{reps}}",
+    "check_set": "Satz {{number}} als erledigt markieren ({{exercise}})",
+    "uncheck_set": "Satz {{number}} wieder als offen markieren ({{exercise}})",
+    "done": "Erledigt",
+    "show_notes": "Notizen anzeigen",
+    "hide_notes": "Notizen ausblenden",
+    "previous_notes": "Notizen vom {{date}}",
+    "previous_notes_available": "frühere Notizen vorhanden",
+    "exercise_notes": "Notizen zur Übung",
+    "exercise_notes_placeholder": "z. B. Sitzhöhe, Griff, Gefühl",
+    "rename": "Nur für dieses Training anpassen",
+    "rename_hint": "Gilt nur für dieses Training. Plan und Übungskatalog bleiben unverändert.",
+    "renamed_hint": "nur für dieses Training angepasst",
+    "edit_sets": "Sätze löschen",
+    "notes": "Notizen zum Training",
+    "notes_placeholder": "Wie lief es heute?",
+    "finish": "Beenden",
+    "finish_title": "Training beenden",
+    "finish_confirm": "Training abschließen",
+    "finished_toast": "Training gespeichert – stark!",
+    "volume": "Volumen",
+    "open_sets_hint": {
+      "one": "{{count}} Satz ist noch nicht erledigt.",
+      "other": "{{count}} Sätze sind noch nicht erledigt."
+    },
+    "remove_exercise": {
+      "action": "Aus Training entfernen",
+      "title": "Übung entfernen?",
+      "message": "„{{name}}“ enthält bereits erledigte Sätze. Trotzdem entfernen?"
+    },
+    "discard": {
+      "action": "Training verwerfen",
+      "title": "Training verwerfen?",
+      "message": "Alle Einträge dieses Trainings werden gelöscht.",
+      "accept": "Verwerfen"
+    },
+    "none": {
+      "title": "Kein laufendes Training",
+      "description": "Starte ein Training über einen deiner Pläne.",
+      "action": "Zu den Plänen"
+    },
+    "show_history": "Verlauf anzeigen",
+    "plan_update": {
+      "apply": "Plan „{{name}}“ für das nächste Training anpassen",
+      "hint": "Übernimmt deine geschafften Werte. Hast du überall die obere Wiederholungsgrenze erreicht, wird das Gewicht erhöht.",
+      "progressed": "{{sign}}{{weight}}",
+      "set": "Satz {{number}}"
+    },
+    "previous_hint": "Vom {{date}} – antippen zum Übernehmen",
+    "effort_advice": {
+      "increase": "Letztes Mal Ø {{effort}} – Luft nach oben, Gewicht steigern.",
+      "keep": "Letztes Mal Ø {{effort}} – im Zielbereich.",
+      "limit": "Letztes Mal Ø {{effort}} – am Limit, Gewicht halten."
+    },
+    "expand": "Übung ausklappen",
+    "collapse": "Übung einklappen",
+    "disable": {
+      "disable": "Übung deaktivieren",
+      "enable": "Übung aktivieren",
+      "badge": "Deaktiviert",
+      "hint": "Deaktiviert: Die Übung wird in diesem Training übersprungen und zählt nicht zu den offenen Sätzen.",
+      "plan_off": "Die Übung ist auch im Plan „{{plan}}“ deaktiviert.",
+      "plan_on": "Die Übung ist auch im Plan „{{plan}}“ wieder aktiv."
+    }
+  },
+  "history": {
+    "detail_title": "Training",
+    "unknown_plan": "Unbekannter Plan",
+    "sets_done": "{{done}}/{{total}} Sätze",
+    "all_plans": "Alle Pläne",
+    "filter_plan": "Plan",
+    "workout_count": {
+      "one": "{{count}} Training",
+      "other": "{{count}} Trainings"
+    },
+    "no_matches": "Keine Trainings passend zu den Filtern.",
+    "summary": "Zusammenfassung",
+    "skipped": "nicht erledigt",
+    "repeat": "Plan erneut starten",
+    "deleted_toast": "Training gelöscht",
+    "not_found": "Training nicht gefunden",
+    "empty": {
+      "title": "Noch keine Trainings",
+      "description": "Abgeschlossene Trainings erscheinen hier."
+    },
+    "delete": {
+      "action": "Training löschen",
+      "title": "Training löschen?",
+      "message": "Das Training wird endgültig aus dem Verlauf entfernt."
+    },
+    "calendar": {
+      "days": {
+        "one": "{{count}} Trainingstag",
+        "other": "{{count}} Trainingstage"
+      },
+      "title": "Trainingstage im {{month}}"
+    },
+    "search": "Suchen",
+    "search_placeholder": "Titel, Notizen oder Übung",
+    "compared_to": "Veränderung ggü. dem Training vom {{date}}",
+    "tabs": {
+      "label": "Bereich im Verlauf",
+      "workouts": "Trainings",
+      "progress": "Fortschritt"
+    }
+  },
+  "session_edit": {
+    "title": "Training bearbeiten",
+    "action": "Training bearbeiten",
+    "hint": "Änderungen betreffen nur dieses Training. Der Plan bleibt unverändert – passe ihn bei Bedarf im Plan-Editor an.",
+    "timing": "Zeitpunkt und Dauer",
+    "date": "Datum",
+    "start_time": "Beginn",
+    "hours": "Stunden",
+    "minutes": "Minuten",
+    "ends_at": "Ende: {{date}}, {{time}}",
+    "error_date": "Bitte Datum und Beginn angeben.",
+    "error_duration": "Die Dauer muss zwischen 1 Minute und 24 Stunden liegen.",
+    "error_future": "Das Training kann nicht in der Zukunft enden.",
+    "discard": "Änderungen verwerfen",
+    "saved_toast": "Training gespeichert"
+  },
+  "library": {
+    "search": "Übungen durchsuchen",
+    "muscle_group": "Muskelgruppe",
+    "select_muscle_group": "Muskelgruppe wählen",
+    "muscle_group_new": "Neue Muskelgruppe",
+    "muscle_group_placeholder": "z. B. Beine",
+    "group_empty": "Noch keine Übungen in dieser Gruppe.",
+    "no_results": "Keine Treffer.",
+    "assign_group": "Muskelgruppe zuordnen",
+    "archived": "Archivierte Übungen",
+    "archived_toast": "„{{name}}“ archiviert",
+    "restored_toast": "Übung wiederhergestellt",
+    "exercise": {
+      "single": "Übung",
+      "name": "Name",
+      "name_placeholder": "z. B. Kniebeuge",
+      "secondary": "Weitere beteiligte Muskelgruppen",
+      "secondary_hint": "Nur Muskeln, die deutlich mitarbeiten (z. B. Gesäß bei der Beinpresse). Ihre Sätze zählen in Wochenzielen und Statistik zur Hälfte.",
+      "description": "Beschreibung",
+      "description_placeholder": "Optional: Technik, Geräteeinstellung …",
+      "create": "Übung anlegen",
+      "add_to": "Übung hinzufügen zu"
+    },
+    "exercise_dialog": {
+      "create": "Neue Übung",
+      "edit": "Übung bearbeiten"
+    },
+    "group_dialog": {
+      "create": "Neue Muskelgruppe",
+      "edit": "Muskelgruppe bearbeiten",
+      "name": "Name",
+      "target": "Wochenziel (Arbeitssätze)",
+      "target_placeholder": "Kein Ziel",
+      "target_hint": "Optional. Häufig empfohlen werden 10–20 Arbeitssätze pro Woche und Muskelgruppe. Der Fortschritt erscheint auf der Startseite."
+    },
+    "orphaned": {
+      "title": "Ohne Muskelgruppe",
+      "hint": "Diese Übungen gehören zu keiner Muskelgruppe mehr und können erst nach einer Zuordnung ausgewählt werden."
+    },
+    "delete_exercise": {
+      "title": "Übung löschen?",
+      "message": "„{{name}}“ wird gelöscht und aus allen Plänen entfernt. Vergangene Trainings bleiben erhalten.",
+      "done": "Übung gelöscht"
+    },
+    "reassign": {
+      "action": "Übungen neu zuordnen",
+      "title": "Übungen neu zuordnen – {{name}}",
+      "hint": "Ordne die Übungen feineren Muskelgruppen zu, z. B. Beinpresse → Oberschenkel vorne. Übungen aus dem Standardkatalog sind schon passend vorgewählt; mit „Neu:“ markierte Gruppen werden beim Übernehmen angelegt.",
+      "target": "Muskelgruppe für {{exercise}}",
+      "new_group": "Neu: {{name}}",
+      "changed": "{{count}} geändert",
+      "done": "Neu zugeordnete Übungen: {{count}}",
+      "done_empty": "Neu zugeordnete Übungen: {{count}}. „{{name}}“ ist jetzt leer."
+    },
+    "delete_group": {
+      "title": "Muskelgruppe löschen?",
+      "message": "„{{name}}“ wird gelöscht.",
+      "message_with_exercises": {
+        "one": "„{{name}}“ enthält 1 Übung. Sie bleibt erhalten und kann danach einer anderen Gruppe zugeordnet werden.",
+        "other": "„{{name}}“ enthält {{count}} Übungen. Sie bleiben erhalten und können danach einer anderen Gruppe zugeordnet werden."
+      },
+      "done": "Muskelgruppe gelöscht"
+    },
+    "empty": {
+      "title": "Baue deine Übungsbibliothek auf",
+      "description": "Übernimm mit einem Tipp {{count}} gängige Übungen samt Muskelgruppen – oder lege eigene an, beginnend mit einer Muskelgruppe."
+    },
+    "history": "Verlauf",
+    "weekly_target": {
+      "one": "Ziel: {{count}} Satz pro Woche",
+      "other": "Ziel: {{count}} Sätze pro Woche"
+    },
+    "targets": {
+      "title": "Wochenziele",
+      "hint": "Wie viele erledigte Arbeitssätze willst du pro Woche je Muskelgruppe schaffen? Häufig empfohlen werden 10–20. Leer lassen = kein Ziel. Der Fortschritt erscheint auf der Startseite.",
+      "summary": "Wochenziele: {{count}} von {{total}} Muskelgruppen",
+      "action": "Wochenziele festlegen",
+      "none": "Kein Wochenziel",
+      "saved": "Wochenziele gespeichert."
+    }
+  },
+  "release_notes": {
+    "title": "Was ist neu?",
+    "done": "Verstanden",
+    "empty": "Noch keine Neuerungen."
+  },
+  "settings": {
+    "account": {
+      "title": "Konto",
+      "signed_in_as": "Angemeldet als {{username}}",
+      "trial": "Probezugang bis {{date}}",
+      "active": "Ohne Verbindung nutzbar bis {{date}} – jede Nutzung mit Verbindung verlängert die Anmeldung.",
+      "sign_out": "Abmelden",
+      "sign_out_confirm": {
+        "title": "Abmelden?",
+        "message": "Deine Daten auf diesem Gerät bleiben erhalten. Noch nicht übertragene Änderungen werden nach der nächsten Anmeldung synchronisiert."
+      }
+    },
+    "users": {
+      "title": "Nutzer",
+      "hint": "Als Administrator legst du hier Konten an. Gib den Namen und das Startpasswort persönlich weiter.",
+      "loading": "Nutzer werden geladen …",
+      "load_failed": "Die Nutzer konnten nicht geladen werden. Prüfe die Verbindung.",
+      "reload": "Erneut laden",
+      "you": "du",
+      "admin": "Administrator",
+      "status": {
+        "active": "Aktiv",
+        "disabled": "Gesperrt",
+        "trial_until": "Probezugang bis {{date}}",
+        "trial_not_started": "Probezugang, 7 Tage ab der ersten Anmeldung"
+      },
+      "add": "Nutzer hinzufügen",
+      "activate": "Dauerhaft freischalten",
+      "enable": "Wieder freischalten",
+      "disable": "Sperren",
+      "change_password": "Neues Passwort",
+      "username": "Benutzername",
+      "username_hint": "3–32 Zeichen: Buchstaben, Ziffern, Punkt, Unterstrich oder Bindestrich.",
+      "start_password": "Startpasswort",
+      "new_password": "Neues Passwort",
+      "password_hint": "Mindestens {{min}} Zeichen.",
+      "active_label": "Dauerhaft freischalten",
+      "active_hint": "Aus: Probezugang für 7 Tage ab der ersten Anmeldung.",
+      "create_dialog": {
+        "title": "Nutzer hinzufügen"
+      },
+      "password_dialog": {
+        "title": "Neues Passwort für {{username}}",
+        "hint": "Alle Anmeldungen dieses Kontos werden beendet."
+      },
+      "disable_confirm": {
+        "title": "{{username}} sperren?",
+        "message": "Alle Anmeldungen werden sofort beendet und eine neue Anmeldung ist nicht mehr möglich. Die Daten bleiben erhalten; du kannst das Konto wieder freischalten."
+      },
+      "created": "{{username}} wurde angelegt.",
+      "activated": "{{username}} ist freigeschaltet.",
+      "disabled": "{{username}} ist gesperrt.",
+      "password_changed": "Das Passwort von {{username}} wurde geändert."
+    },
+    "appearance": {
+      "title": "Darstellung",
+      "mode": "Modus",
+      "modes": {
+        "light": "Hell",
+        "dark": "Dunkel",
+        "auto": "System"
+      },
+      "color": "Akzentfarbe",
+      "colors": {
+        "blue": "Blau",
+        "indigo": "Indigo",
+        "teal": "Türkis",
+        "green": "Grün",
+        "amber": "Bernstein",
+        "orange": "Orange",
+        "red": "Rot",
+        "pink": "Pink"
+      },
+      "font_size": "Schriftgröße",
+      "sizes": {
+        "small": "Klein",
+        "normal": "Normal",
+        "large": "Groß"
+      },
+      "contrast": "Hoher Kontrast",
+      "contrast_hint": "Kräftigere Texte und Rahmen für bessere Lesbarkeit."
+    },
+    "language": {
+      "title": "Sprache"
+    },
+    "notifications": {
+      "title": "Benachrichtigungen",
+      "timer": "Pausentimer",
+      "timer_hint": "Benachrichtigung, wenn eine Pause vorbei ist.",
+      "blocked": "Benachrichtigungen sind im Browser blockiert. Du kannst sie in den Website-Einstellungen erlauben."
+    },
+    "data": {
+      "title": "Daten",
+      "hint": "Deine Daten werden nur auf diesem Gerät gespeichert. Erstelle regelmäßig eine Sicherung.",
+      "export": "Sicherung exportieren",
+      "import": "Sicherung importieren",
+      "clear": "Alle Daten löschen",
+      "export_done": "Sicherung erstellt",
+      "import_done": "Sicherung importiert",
+      "clear_done": "Alle Daten gelöscht",
+      "import_confirm": {
+        "title": "Sicherung importieren?",
+        "message": "Alle vorhandenen Daten werden durch den Inhalt der Datei ersetzt.",
+        "accept": "Importieren"
+      },
+      "clear_confirm": {
+        "title": "Alle Daten löschen?",
+        "message": "Pläne, Übungen und der gesamte Verlauf werden unwiderruflich gelöscht.",
+        "accept": "Alles löschen"
+      },
+      "hint_sync": "Deine Daten werden auf diesem Gerät gespeichert und mit deinem Konto synchronisiert."
+    },
+    "about": {
+      "title": "App",
+      "offline": "Gym Tracker funktioniert vollständig offline. Installiere die App für den schnellen Zugriff vom Startbildschirm.",
+      "install": "App installieren",
+      "installed": "Die App ist auf diesem Gerät installiert.",
+      "install_done": "App installiert – du findest sie jetzt auf deinem Startbildschirm.",
+      "install_hint": "Dein Browser bietet hier keinen direkten Installationsdialog an. Öffne das Browsermenü und wähle „App installieren“ bzw. „Zum Startbildschirm hinzufügen“.",
+      "install_hint_ios": "Tippe in Safari auf das Teilen-Symbol und dann auf „Zum Home-Bildschirm“.",
+      "whats_new": "Was ist neu?",
+      "copyright": "© Patrick Abfalter. Die Nutzung ist nur mit eigenem Zugang gestattet."
+    },
+    "sync": {
+      "title": "Synchronisierung",
+      "now": "Jetzt synchronisieren",
+      "last": "Zuletzt {{when}}",
+      "never": "Noch nicht synchronisiert",
+      "pending": "{{count}} ausstehend",
+      "phase": {
+        "disabled": "Aus",
+        "idle": "Synchronisiert",
+        "syncing": "Wird synchronisiert …",
+        "offline": "Offline – Änderungen werden später übertragen",
+        "error": "Synchronisierung fehlgeschlagen"
+      }
+    },
+    "training": {
+      "title": "Training",
+      "wake_lock": "Display anlassen",
+      "wake_lock_hint": "Verhindert, dass der Bildschirm während eines Trainings ausgeht.",
+      "wake_lock_unsupported": "Dein Browser unterstützt diese Funktion nicht.",
+      "unit": "Gewichtseinheit",
+      "unit_hint": "Gespeichert wird intern immer in kg – ein Wechsel rechnet alle Werte, Rekorde und Diagramme nur für die Anzeige um.",
+      "weekly_goal": "Wochenziel",
+      "weekly_goal_hint": "Trainings pro Woche (Montag bis Sonntag).",
+      "no_goal": "Kein Ziel",
+      "goal_per_week": "{{count}}× pro Woche",
+      "effort": "Anstrengung pro Satz",
+      "effort_hint": "RIR = Wiederholungen, die noch möglich gewesen wären (0 = Versagen). RPE ist dieselbe Angabe als 10 − RIR. Wird nach dem Erledigen eines Satzes mit einem Tipp erfasst.",
+      "effort_options": {
+        "off": "Aus",
+        "rir": "RIR",
+        "rpe": "RPE"
+      }
+    }
+  },
+  "primeng": {
+    "accept": "Ja",
+    "reject": "Nein",
+    "emptyMessage": "Keine Einträge",
+    "emptyFilterMessage": "Keine Treffer",
+    "emptySearchMessage": "Keine Ergebnisse",
+    "emptySelectionMessage": "Nichts ausgewählt",
+    "searchMessage": "{0} Ergebnisse verfügbar",
+    "selectionMessage": "{0} Einträge ausgewählt",
+    "aria": {
+      "close": "Schließen",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "navigation": "Navigation",
+      "trueLabel": "Ja",
+      "falseLabel": "Nein",
+      "nullLabel": "Nicht ausgewählt",
+      "firstPageLabel": "Erste Seite",
+      "lastPageLabel": "Letzte Seite",
+      "nextPageLabel": "Nächste Seite",
+      "prevPageLabel": "Vorherige Seite",
+      "previousPageLabel": "Vorherige Seite",
+      "pageLabel": "Seite {page}",
+      "rowsPerPageLabel": "Einträge pro Seite",
+      "jumpToPageDropdownLabel": "Zu Seite springen",
+      "moveTop": "Ganz nach oben",
+      "moveUp": "Nach oben",
+      "moveDown": "Nach unten",
+      "moveBottom": "Ganz nach unten"
+    },
+    "chooseYear": "Jahr wählen",
+    "chooseMonth": "Monat wählen",
+    "prevYear": "Vorheriges Jahr",
+    "nextYear": "Nächstes Jahr",
+    "prevDecade": "Vorheriges Jahrzehnt",
+    "nextDecade": "Nächstes Jahrzehnt"
+  },
+  "chart": {
+    "empty": "Noch keine Daten",
+    "table": "Daten als Tabelle",
+    "date": "Datum",
+    "summary": "{{label}} über {{count}} Trainings: von {{first}} auf {{last}}, Bestwert {{best}}",
+    "period": "Zeitraum",
+    "bar_summary": "{{label}} in {{count}} Abschnitten: insgesamt {{total}}, am meisten {{best}} ({{bestLabel}})",
+    "range": "Angezeigter Zeitraum",
+    "range_start": "Beginn des angezeigten Zeitraums",
+    "range_end": "Ende des angezeigten Zeitraums",
+    "presets": {
+      "3m": "3 Monate",
+      "6m": "6 Monate",
+      "1y": "1 Jahr",
+      "all": "Alle"
+    }
+  },
+  "exercise_detail": {
+    "secondary": "Trainiert auch {{groups}} (zählt dort halb)",
+    "variant_of": "Nur im Training umbenannt – Variante von „{{name}}“, wird getrennt ausgewertet",
+    "title": "Übung",
+    "progress": "Fortschritt",
+    "history": "Verlauf",
+    "records": "Bestwerte",
+    "metrics": {
+      "e1rm": "Geschätztes 1RM",
+      "weight": "Max. Gewicht",
+      "volume": "Volumen",
+      "reps": "Max. Wdh.",
+      "totalReps": "Gesamt-Wdh.",
+      "assistance": "Unterstützung",
+      "effort_rir": "Ø RIR",
+      "effort_rpe": "Ø RPE"
+    },
+    "empty": {
+      "title": "Noch keine Daten",
+      "description": "Sobald du Sätze dieser Übung in einem Training erledigst, siehst du hier deinen Fortschritt."
+    },
+    "not_found": "Übung nicht gefunden",
+    "record_session": "In diesem Training hast du einen neuen Rekord aufgestellt.",
+    "records_by_metric": {
+      "e1rm": "Bestes 1RM (geschätzt)",
+      "weight": "Max. Gewicht",
+      "volume": "Bestes Volumen",
+      "reps": "Max. Wdh. im Satz",
+      "totalReps": "Max. Wdh. im Training",
+      "assistance": "Geringste Hilfe"
+    },
+    "delta_hint": "Veränderung je Satz gegenüber dem vorherigen Training",
+    "delta_sr": "Gegenüber dem vorherigen Training:",
+    "compare_group": "Mit allen Übungen der Muskelgruppe {{group}} vergleichen",
+    "compare_all": "Mit allen Übungen vergleichen",
+    "filter_year": "Jahr",
+    "filter_month": "Monat",
+    "filter_records": "Nur Trainings mit Rekord",
+    "all_years": "Alle Jahre",
+    "all_months": "Alle Monate",
+    "no_matches": "Keine Trainings passend zu den Filtern."
+  },
+  "records": {
+    "badge": "PR",
+    "count": {
+      "one": "{{count}} neuer Rekord",
+      "other": "{{count}} neue Rekorde"
+    },
+    "label": "Neuer Rekord: {{kinds}}",
+    "kinds": {
+      "weight": "Gewicht",
+      "e1rm": "geschätztes 1RM",
+      "reps": "Wiederholungen",
+      "assistance": "weniger Unterstützung"
+    },
+    "column": "Persönlicher Rekord"
+  },
+  "set_types": {
+    "title": "Satztyp",
+    "normal": "Normaler Satz",
+    "warmup": "Aufwärmsatz",
+    "drop": "Drop-Satz",
+    "failure": "Bis zum Versagen",
+    "short": {
+      "warmup": "A",
+      "drop": "D",
+      "failure": "V"
+    },
+    "menu": "Satz {{number}} ({{exercise}}): {{type}} – Satztyp ändern"
+  },
+  "load": {
+    "title": "Belastungsart",
+    "types": {
+      "weighted": "Zusatzlast",
+      "bodyweight": "Körpergewicht",
+      "assisted": "Unterstützt"
+    },
+    "hints": {
+      "weighted": "Langhantel, Kurzhantel, Maschine oder Kabelzug.",
+      "bodyweight": "Eingetragen wird nur das Zusatzgewicht (0 = ohne). Gezählt werden vor allem Wiederholungen.",
+      "assisted": "Eingetragen wird die Unterstützung, z. B. an der Klimmzugmaschine. Weniger ist besser."
+    },
+    "per_side": "Gewicht pro Seite bzw. Hand (z. B. Kurzhanteln)",
+    "column": {
+      "weighted": "{{unit}}",
+      "per_side": "{{unit}}/Seite",
+      "bodyweight": "+{{unit}}",
+      "assisted": "Hilfe {{unit}}"
+    }
+  },
+  "superset": {
+    "badge": "Supersatz {{letter}} · {{position}}/{{size}}",
+    "link_next": "Mit nächster Übung als Supersatz",
+    "unlink": "Aus Supersatz lösen"
+  },
+  "filters": {
+    "title": "Filter",
+    "title_active": "Filter, {{count}} aktiv",
+    "active": "Aktive Filter",
+    "remove": "Filter „{{label}}“ entfernen",
+    "remove_item": "„{{label}}“ entfernen",
+    "change": "{{label}} – Filter ändern",
+    "reset": "Zurücksetzen",
+    "sorted_by": "Sortiert: {{name}}",
+    "records_only": "Nur mit Rekord",
+    "show_workouts": {
+      "one": "{{count}} Training anzeigen",
+      "other": "{{count}} Trainings anzeigen"
+    },
+    "show_exercises": {
+      "one": "{{count}} Übung anzeigen",
+      "other": "{{count}} Übungen anzeigen"
+    }
+  },
+  "catalog": {
+    "offer": "Keine Lust, alles selbst anzulegen? Übernimm {{count}} gängige Übungen samt Muskelgruppen.",
+    "import": "Standardübungen übernehmen",
+    "add_missing": "Fehlende Standardübungen ergänzen",
+    "imported": "{{count}} Übungen hinzugefügt",
+    "imported_updated": "{{count}} Übungen hinzugefügt, {{updated}} um beteiligte Muskelgruppen ergänzt"
+  },
+  "legend": {
+    "title": "Tipps & Abkürzungen",
+    "sets": {
+      "title": "Sätze",
+      "number": "Arbeitssätze, fortlaufend nummeriert. Tippe auf die Nummer, um den Satztyp zu ändern.",
+      "warmup": "Aufwärmsatz – zählt nicht für Volumen, Rekorde und Progression.",
+      "drop": "Drop-Satz – direkt anschließend mit weniger Gewicht.",
+      "failure": "Bis zum Versagen – so viele Wiederholungen wie möglich.",
+      "effort": "RIR (Reps in Reserve): wie viele Wiederholungen noch möglich gewesen wären – 0 = Muskelversagen. Wird nach dem Erledigen eines Satzes abgefragt; antippen zum Ändern. Alternativ als RPE (= 10 − RIR) einstellbar."
+    },
+    "values": {
+      "title": "Werte",
+      "reps": "Wiederholungen, z. B. in der Spalte „Wdh.“.",
+      "previous": "„Vorher“: derselbe Satz im letzten Training dieses Plans. Antippen übernimmt Gewicht und Wiederholungen.",
+      "bodyweight": "Zusatzgewicht bei Körpergewichtsübungen.",
+      "assisted": "Unterstützung bei unterstützten Übungen – weniger ist besser.",
+      "per_side": "Gewicht pro Seite bzw. Hand, z. B. bei Kurzhanteln.",
+      "where": "Die Belastungsart (Zusatzlast, Körpergewicht, unterstützt, pro Seite) legst du je Übung fest: im Menü der Übung unter „Übung bearbeiten“ oder in der Übungsbibliothek."
+    },
+    "symbols": {
+      "title": "Symbole",
+      "record": "Neuer persönlicher Rekord.",
+      "progression": "Übung gesteigert gegenüber dem letzten Training – gemessen am geschätzten 1RM (aus Gewicht, Wdh. und RIR), sodass auch mehr Gewicht bei weniger Wdh. zählt. Bei Körpergewicht: Zusatzgewicht bzw. Wdh., bei Unterstützung: weniger Unterstützung.",
+      "superset": "Supersatz: Übungen im Wechsel. Die Pause startet nach der letzten Übung der Runde."
+    },
+    "tip": {
+      "title": "Tipp",
+      "text": "Tippe auf die Satznummer, um den Satztyp zu ändern (z. B. Aufwärmsatz), und auf einen gestrichelten „Vorher“-Wert, um ihn zu übernehmen.",
+      "dismiss": "Verstanden",
+      "more": "Alle Tipps & Abkürzungen",
+      "show_again": "Hinweis wieder anzeigen"
+    }
+  },
+  "exercise_edit": {
+    "menu": "Übung bearbeiten",
+    "hint_workout": "Änderungen gelten für diese Übung überall – in allen Plänen und Trainings. Um sie nur hier zu ändern, wähle „Nur für dieses Training anpassen“.",
+    "hint_plan": "Änderungen gelten für diese Übung überall – in allen Plänen und Trainings."
+  },
+  "progress": {
+    "title": "Fortschritt",
+    "summary": "Kennzahlen im Zeitraum",
+    "filters": {
+      "period": "Zeitraum",
+      "sort": "Sortierung",
+      "exercise": "Übung",
+      "all": "Alle",
+      "search_list": "Liste durchsuchen",
+      "records_only": "Nur Übungen mit Rekord"
+    },
+    "periods": {
+      "4w": "Letzte 4 Wochen",
+      "3m": "Letzte 3 Monate",
+      "12m": "Letzte 12 Monate",
+      "year": "Dieses Jahr",
+      "all": "Gesamter Zeitraum",
+      "1w": "Letzte Woche",
+      "2w": "Letzte 2 Wochen",
+      "6m": "Letzte 6 Monate"
+    },
+    "sorts": {
+      "improvement": "Steigerung",
+      "recent": "Zuletzt trainiert",
+      "name": "Name"
+    },
+    "stats": {
+      "workouts": "Trainings",
+      "sets": "Arbeitssätze",
+      "records": "Neue Rekorde"
+    },
+    "last": "zuletzt {{date}}",
+    "to": "auf",
+    "change": "Veränderung im Zeitraum:",
+    "no_comparison": "noch kein Vergleich",
+    "records": {
+      "one": "{{count}} Rekord",
+      "other": "{{count}} Rekorde"
+    },
+    "empty": {
+      "title": "Keine Trainings im Zeitraum",
+      "description": "Ändere Zeitraum oder Filter, um Fortschritte zu sehen."
+    },
+    "charts": {
+      "timeline": "Verlauf im Zeitraum",
+      "groups": "Arbeitssätze pro Woche je Muskelgruppe",
+      "groups_hint_week": "Erledigte Arbeitssätze der letzten 7 Tage.",
+      "groups_hint": "Durchschnitt pro Woche über {{weeks}} Wochen ({{period}}).",
+      "groups_hint_targets": "Der Strich markiert dein Wochenziel.",
+      "groups_sr": "{{sets}} Arbeitssätze pro Woche",
+      "groups_target_sr": "{{sets}} von {{target}} Arbeitssätzen pro Woche",
+      "week_of": "Woche ab {{date}}",
+      "metrics": {
+        "workouts": "Trainings",
+        "workingSets": "Arbeitssätze",
+        "volume": "Volumen"
+      }
+    }
+  },
+  "effort": {
+    "question": {
+      "rir": "RIR: Wie viele Wdh. noch drin?",
+      "rpe": "RPE: Wie anstrengend?"
+    },
+    "context": "Satz {{number}}, {{exercise}}",
+    "skip": "Überspringen",
+    "change": "{{effort}} bei Satz {{number}} ändern",
+    "none": "Keine Angabe",
+    "menu": {
+      "rir": "RIR (Wdh. in Reserve)",
+      "rpe": "RPE (Anstrengung)"
+    },
+    "add": {
+      "rir": "RIR für Satz {{number}} eintragen",
+      "rpe": "RPE für Satz {{number}} eintragen"
+    }
+  },
+  "performance": {
+    "label": "Gesteigert gegenüber dem letzten Training ({{metric}})",
+    "label_percent": "Gesteigert gegenüber dem letzten Training ({{metric}}): {{change}}",
+    "metric": {
+      "e1rm": "geschätztes 1RM",
+      "weight": "Gewicht",
+      "assistance": "weniger Unterstützung",
+      "reps": "Wiederholungen"
+    }
+  },
+  "exercise_search": {
+    "workout": "Übungen und Notizen durchsuchen",
+    "plan": "Übungen durchsuchen",
+    "none": "Keine Übung passt zu „{{query}}“.",
+    "results": {
+      "one": "{{count}} Übung gefunden",
+      "other": "{{count}} Übungen gefunden"
+    }
+  },
+  "set_order": {
+    "title": "Sätze anordnen – {{exercise}}",
+    "action": "Sätze anordnen",
+    "working": "Satz {{number}}"
+  },
+  "reorder": {
+    "title": "Reihenfolge ändern",
+    "action": "Reihenfolge ändern",
+    "hint": "Ziehe die Einträge an die gewünschte Stelle – oder wähle einen aus und verschiebe ihn mit den Pfeilen.",
+    "apply": "Übernehmen",
+    "list": "Reihenfolge",
+    "superset": "Supersatz {{letter}}"
+  }
+}

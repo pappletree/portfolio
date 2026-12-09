@@ -1,0 +1,1 @@
+import"./chunk-7CGTOI24.js";var e=[{path:"",title:"nav.archive",loadComponent:()=>import("./chunk-6334CGUN.js").then(t=>t.ArchivePageComponent)},{path:":id",title:"archive.detail_title",data:{back:"/archive",heading:!0},loadComponent:()=>import("./chunk-B3CQCEJP.js").then(t=>t.VideoDetailPageComponent)}];export{e as ARCHIVE_ROUTES};

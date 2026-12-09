@@ -1,0 +1,1003 @@
+{
+  "app": {
+    "name": "Gym Tracker"
+  },
+  "app_update": {
+    "ready": "A new version of the app is ready.",
+    "apply": "Update now",
+    "broken": "The app needs to reload to keep working.",
+    "reload": "Reload"
+  },
+  "nav": {
+    "home": "Home",
+    "plans": "Plans",
+    "history": "History",
+    "exercises": "Exercises",
+    "settings": "Settings",
+    "back": "Back",
+    "main": "Main navigation",
+    "skip_to_content": "Skip to content",
+    "settings_short": "Settings"
+  },
+  "demo": {
+    "notice": "Demo with sample data. Everything you change stays in this browser only."
+  },
+  "access": {
+    "locked": {
+      "title": "Sign-in required",
+      "reason": {
+        "notSignedIn": "Sign in to use Gym Tracker.",
+        "expired": "Your sign-in has expired. Sign in again to continue.",
+        "signedOut": "You have signed out.",
+        "clockChanged": "The clock of this device was set back. Sign in again to continue."
+      },
+      "data_kept": "Your data on this device is kept.",
+      "pending": {
+        "one": "{{count}} change will be uploaded after you sign in.",
+        "other": "{{count}} changes will be uploaded after you sign in."
+      },
+      "sign_in": "Sign in",
+      "offline": "You are offline. You can sign in as soon as there is a connection again."
+    },
+    "grace": {
+      "title": "Finish your running workout",
+      "description": "You can still finish your running workout until {{until}}.",
+      "continue": "Continue workout",
+      "notice": "Your sign-in has expired. Finish your workout by {{until}} or sign in again."
+    },
+    "legacy_data": {
+      "title": "Keep the existing data?",
+      "message": "This device holds workout data from before you signed in. Should it be added to your account and synced? You are only asked once; other accounts on this device will not receive this data.",
+      "accept": "Add to my account",
+      "reject": "Don't add",
+      "moved": "The data was added to your account."
+    }
+  },
+  "actions": {
+    "add": "Add",
+    "archive": "Archive",
+    "back": "Back",
+    "cancel": "Cancel",
+    "close": "Close",
+    "delete": "Delete",
+    "done": "Done",
+    "edit": "Edit",
+    "more": "More actions",
+    "remove": "Remove",
+    "rename": "Rename",
+    "restore": "Restore",
+    "resume": "Resume",
+    "save": "Save",
+    "start": "Start",
+    "undo": "Undo",
+    "redo": "Redo"
+  },
+  "common": {
+    "duration_hm": "{{hours}} h {{minutes}} min",
+    "duration_m": "{{minutes}} min",
+    "exercises": "Exercises",
+    "loading": "Loading…",
+    "reps": "Reps",
+    "reps_short": "reps",
+    "sets": "Sets",
+    "unknown_exercise": "Unknown exercise",
+    "weight_unit": "Weight ({{unit}})"
+  },
+  "unsaved": {
+    "title": "Unsaved changes",
+    "message": "You have changes that are not saved yet. Do you want to discard them?",
+    "discard": "Discard",
+    "keep_editing": "Keep editing"
+  },
+  "errors": {
+    "NOT_FOUND": "The entry could not be found.",
+    "ACTIVE_SESSION_EXISTS": "A workout of this plan is already running.",
+    "PLAN_HAS_ACTIVE_SESSION": "This plan is being trained right now and cannot be deleted. Finish the workout first.",
+    "SESSION_NOT_ACTIVE": "This workout has already been completed.",
+    "INVALID_BACKUP": "The file is not a valid Gym Tracker backup.",
+    "STORAGE_FAILURE": "The data could not be saved. Please try again.",
+    "UNKNOWN": "Something went wrong.",
+    "load": "The data could not be loaded.",
+    "save": "Saving failed.",
+    "delete": "Deleting failed.",
+    "export": "Export failed.",
+    "import": "Import failed.",
+    "start_workout": "The workout could not be started.",
+    "complete_workout": "The workout could not be completed.",
+    "OFFLINE": "This requires an internet connection.",
+    "update_plan": "The workout was saved, but the plan could not be updated.",
+    "SESSION_NOT_COMPLETED": "Only completed workouts can be edited afterwards.",
+    "INVALID_SESSION_TIME": "The date or duration of the workout is invalid.",
+    "USERNAME_TAKEN": "This username is already taken.",
+    "INVALID_USERNAME": "The username is invalid: 3–32 letters, digits, dots, underscores or hyphens.",
+    "INVALID_PASSWORD": "The password needs at least 12 characters (at most 72 bytes).",
+    "OWN_ACCOUNT": "You cannot disable your own account.",
+    "FORBIDDEN": "Only administrators may do this."
+  },
+  "notifications": {
+    "permission_unsupported": "Notifications are not supported on this device or browser.",
+    "permission_granted": "Notifications are enabled.",
+    "permission_denied": "Notifications were declined.",
+    "permission_pending": "Notification permission was not confirmed.",
+    "timer_finished_title": "Rest is over",
+    "timer_finished_body": "{{label}} has finished – keep going!"
+  },
+  "home": {
+    "quick_start": "Start a workout",
+    "recent": "Recent workouts",
+    "show_all": "Show all",
+    "running": "Running",
+    "last_performed": "Last done {{when}}",
+    "never_performed": "Not trained yet",
+    "no_plans": {
+      "title": "No workout plans yet",
+      "description": "Create your first plan with exercises and sets."
+    },
+    "setup": {
+      "title": "Ready in three steps",
+      "progress": "{{done}} of {{total}}",
+      "muscle_group": "Add a muscle group",
+      "exercise": "Add an exercise",
+      "plan": "Create a workout plan",
+      "done": "done"
+    },
+    "stats": {
+      "title": "Statistics",
+      "last": "Last workout",
+      "period": "Statistics period",
+      "periods": {
+        "week": "This week",
+        "month": "This month"
+      },
+      "workouts": {
+        "one": "workout",
+        "other": "workouts"
+      },
+      "compare": {
+        "week": "Last week: {{count}}",
+        "month": "Last month ({{month}}): {{count}}",
+        "year": "Previous year ({{year}}): {{count}}"
+      }
+    },
+    "next": "Up next",
+    "goal": {
+      "title": "Weekly goal",
+      "progress": {
+        "one": "{{done}} of {{count}} workout",
+        "other": "{{done}} of {{count}} workouts"
+      },
+      "streak": {
+        "one": "Goal reached {{count}} week in a row",
+        "other": "Goal reached {{count}} weeks in a row"
+      },
+      "no_streak": "Reach your goal to start a streak."
+    },
+    "muscle_sets": {
+      "title": "Sets per muscle group",
+      "hint": "Completed working sets this week compared with your weekly target.",
+      "hint_no_targets": "Completed working sets this week. Set a weekly target per muscle group to see your progress here.",
+      "set_targets": "Set weekly targets",
+      "no_target": "no target",
+      "progress_sr": "{{sets}} of {{target}} sets",
+      "reached_sr": "{{sets}} of {{target}} sets, target reached"
+    }
+  },
+  "plans": {
+    "new": "New plan",
+    "create": "Create plan",
+    "archived": "Archived",
+    "exercise_count": {
+      "one": "{{count}} exercise",
+      "other": "{{count}} exercises"
+    },
+    "set_count": {
+      "one": "{{count}} set",
+      "other": "{{count}} sets"
+    },
+    "timer_count": {
+      "one": "{{count}} timer",
+      "other": "{{count}} timers"
+    },
+    "archived_toast": "“{{name}}” archived",
+    "restored_toast": "“{{name}}” restored",
+    "deleted_toast": "Plan deleted",
+    "delete": {
+      "title": "Delete plan?",
+      "message": "“{{name}}” will be deleted permanently. Completed workouts stay in your history."
+    },
+    "empty": {
+      "title": "No workout plans yet",
+      "description": "A plan groups exercises with their sets and rest timers."
+    },
+    "rotation_hint": "The order decides which plan is suggested next on the home page."
+  },
+  "editor": {
+    "create_title": "New plan",
+    "edit_title": "Edit plan",
+    "name": "Plan name",
+    "name_placeholder": "e.g. Upper body A",
+    "name_required": "Please enter a name.",
+    "exercises": "Exercises",
+    "add_exercise": "Add exercise",
+    "add_set": "Add set",
+    "no_sets": "No sets yet",
+    "remove_exercise": "Remove exercise",
+    "remove_set": "Remove set {{number}} ({{exercise}})",
+    "weight_of_set": "Weight set {{number}} ({{exercise}})",
+    "reps_of_set": "Reps set {{number}} ({{exercise}})",
+    "last": "Last",
+    "timers_hint": "Available to pick during the workout.",
+    "timer_auto_start": "Start automatically after each set",
+    "timer_auto_start_hint": "Applies from the next workout with this plan; you can still switch it off during the workout.",
+    "timer_auto_start_timer": "Timer",
+    "archived_hint": "This plan is archived and does not appear in the start selection.",
+    "not_found": "Plan not found",
+    "saved_toast": "Plan saved",
+    "no_exercises": {
+      "title": "No exercises yet",
+      "description": "Add exercises and define their sets."
+    },
+    "progression": {
+      "title": "Progression",
+      "set": "Set up progression",
+      "remove": "Remove progression",
+      "hint": "Once you reach the maximum in every set, more weight is suggested when you finish the workout.",
+      "rep_min": "Reps min",
+      "rep_max": "Reps max",
+      "increment": "Increment ({{unit}})",
+      "range_invalid": "The maximum must be at least the minimum.",
+      "of_exercise": "{{field}} ({{exercise}})"
+    },
+    "disable": {
+      "disable": "Disable exercise",
+      "enable": "Enable exercise",
+      "badge": "Disabled",
+      "hint": "Collapsed and skipped in workouts until you enable it again."
+    }
+  },
+  "picker": {
+    "exercise": "Exercise",
+    "search": "Search exercises",
+    "no_results": "No matching exercise",
+    "create_exercise": "Create new exercise",
+    "muscle_group_filter": "Filter by muscle group",
+    "all_groups": "All muscle groups",
+    "selected": "Selected",
+    "none_selected": "No exercise selected yet"
+  },
+  "timers": {
+    "title": "Rest timers",
+    "add": "Add timer",
+    "edit": "Edit timer",
+    "delete": "Delete timer",
+    "none": "No rest timers yet",
+    "none_in_workout": "No rest timer",
+    "presets": "Quick pick",
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "label": "Label (optional)",
+    "label_placeholder": "e.g. Between sets",
+    "duration_required": "The duration must be greater than 0.",
+    "select": "Choose rest timer",
+    "remaining": "Remaining: {{time}}",
+    "start": "Start timer",
+    "pause": "Pause timer",
+    "reset": "Reset timer",
+    "options": "Timer options",
+    "auto_start_on": "Start automatically after each set",
+    "auto_start_off": "Turn off automatic start",
+    "notifications_on": "Notify when finished",
+    "notifications_off": "Turn off notifications",
+    "finished": "Rest is over",
+    "auto": "Auto start"
+  },
+  "workout": {
+    "title": "Workout",
+    "banner": {
+      "elapsed": "Running for {{time}}",
+      "rest": "Rest {{time}}",
+      "more": {
+        "one": "+{{count}} more",
+        "other": "+{{count}} more"
+      }
+    },
+    "started_at": "Started at {{time}}",
+    "duration": "Duration",
+    "rest_time": "Total rest",
+    "active_time": "Active training time",
+    "rest_time_hint": "Rest counts while the rest timer runs. Active training time = duration − rest.",
+    "progress": "Progress",
+    "sets_done": "{{done}} of {{total}} sets",
+    "switch_session": "Switch running workout",
+    "exercises": "Exercises",
+    "no_exercises": "This workout has no exercises yet.",
+    "previous": "Previous",
+    "previous_from": "From {{date}}",
+    "apply_previous": "Use previous values: {{weight}} × {{reps}}",
+    "check_set": "Mark set {{number}} as done ({{exercise}})",
+    "uncheck_set": "Mark set {{number}} as open again ({{exercise}})",
+    "done": "Done",
+    "show_notes": "Show notes",
+    "hide_notes": "Hide notes",
+    "previous_notes": "Notes from {{date}}",
+    "previous_notes_available": "earlier notes available",
+    "exercise_notes": "Exercise notes",
+    "exercise_notes_placeholder": "e.g. seat height, grip, feel",
+    "rename": "Adjust for this workout only",
+    "rename_hint": "Applies to this workout only. The plan and the exercise catalog stay unchanged.",
+    "renamed_hint": "adjusted for this workout only",
+    "edit_sets": "Delete sets",
+    "notes": "Workout notes",
+    "notes_placeholder": "How did it go today?",
+    "finish": "Finish",
+    "finish_title": "Finish workout",
+    "finish_confirm": "Complete workout",
+    "finished_toast": "Workout saved – great job!",
+    "volume": "Volume",
+    "open_sets_hint": {
+      "one": "{{count}} set is not done yet.",
+      "other": "{{count}} sets are not done yet."
+    },
+    "remove_exercise": {
+      "action": "Remove from workout",
+      "title": "Remove exercise?",
+      "message": "“{{name}}” already has completed sets. Remove it anyway?"
+    },
+    "discard": {
+      "action": "Discard workout",
+      "title": "Discard workout?",
+      "message": "All entries of this workout will be deleted.",
+      "accept": "Discard"
+    },
+    "none": {
+      "title": "No running workout",
+      "description": "Start a workout from one of your plans.",
+      "action": "Go to plans"
+    },
+    "show_history": "Show history",
+    "plan_update": {
+      "apply": "Update plan “{{name}}” for the next workout",
+      "hint": "Takes over the values you achieved. If you hit the top of the rep range everywhere, the weight goes up.",
+      "progressed": "{{sign}}{{weight}}",
+      "set": "Set {{number}}"
+    },
+    "previous_hint": "From {{date}} – tap to take over",
+    "effort_advice": {
+      "increase": "Last time avg. {{effort}} – room to grow, add weight.",
+      "keep": "Last time avg. {{effort}} – right in the target range.",
+      "limit": "Last time avg. {{effort}} – at the limit, keep the weight."
+    },
+    "expand": "Expand exercise",
+    "collapse": "Collapse exercise",
+    "disable": {
+      "disable": "Disable exercise",
+      "enable": "Enable exercise",
+      "badge": "Disabled",
+      "hint": "Disabled: the exercise is skipped in this workout and its sets do not count as open.",
+      "plan_off": "The exercise is disabled in the plan “{{plan}}” as well.",
+      "plan_on": "The exercise is active again in the plan “{{plan}}” as well."
+    }
+  },
+  "history": {
+    "detail_title": "Workout",
+    "unknown_plan": "Unknown plan",
+    "sets_done": "{{done}}/{{total}} sets",
+    "all_plans": "All plans",
+    "filter_plan": "Plan",
+    "workout_count": {
+      "one": "{{count}} workout",
+      "other": "{{count}} workouts"
+    },
+    "no_matches": "No workouts match the filters.",
+    "summary": "Summary",
+    "skipped": "not done",
+    "repeat": "Start plan again",
+    "deleted_toast": "Workout deleted",
+    "not_found": "Workout not found",
+    "empty": {
+      "title": "No workouts yet",
+      "description": "Completed workouts will appear here."
+    },
+    "delete": {
+      "action": "Delete workout",
+      "title": "Delete workout?",
+      "message": "The workout will be removed from your history permanently."
+    },
+    "calendar": {
+      "days": {
+        "one": "{{count}} training day",
+        "other": "{{count}} training days"
+      },
+      "title": "Training days in {{month}}"
+    },
+    "search": "Search",
+    "search_placeholder": "Title, notes or exercise",
+    "compared_to": "Change compared with the workout on {{date}}",
+    "tabs": {
+      "label": "History section",
+      "workouts": "Workouts",
+      "progress": "Progress"
+    }
+  },
+  "session_edit": {
+    "title": "Edit workout",
+    "action": "Edit workout",
+    "hint": "Changes only affect this workout. The plan stays as it is – adjust it in the plan editor if needed.",
+    "timing": "Date and duration",
+    "date": "Date",
+    "start_time": "Start",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "ends_at": "Ends: {{date}}, {{time}}",
+    "error_date": "Please enter a date and start time.",
+    "error_duration": "The duration must be between 1 minute and 24 hours.",
+    "error_future": "The workout cannot end in the future.",
+    "discard": "Discard changes",
+    "saved_toast": "Workout saved"
+  },
+  "library": {
+    "search": "Search exercises",
+    "muscle_group": "Muscle group",
+    "select_muscle_group": "Choose muscle group",
+    "muscle_group_new": "New muscle group",
+    "muscle_group_placeholder": "e.g. Legs",
+    "group_empty": "No exercises in this group yet.",
+    "no_results": "No results.",
+    "assign_group": "Assign muscle group",
+    "archived": "Archived exercises",
+    "archived_toast": "“{{name}}” archived",
+    "restored_toast": "Exercise restored",
+    "exercise": {
+      "single": "Exercise",
+      "name": "Name",
+      "name_placeholder": "e.g. Squat",
+      "secondary": "Other involved muscle groups",
+      "secondary_hint": "Only muscles that clearly work too (e.g. glutes in the leg press). Their sets count half in weekly targets and statistics.",
+      "description": "Description",
+      "description_placeholder": "Optional: technique, machine settings …",
+      "create": "Create exercise",
+      "add_to": "Add exercise to"
+    },
+    "exercise_dialog": {
+      "create": "New exercise",
+      "edit": "Edit exercise"
+    },
+    "group_dialog": {
+      "create": "New muscle group",
+      "edit": "Edit muscle group",
+      "name": "Name",
+      "target": "Weekly target (working sets)",
+      "target_placeholder": "No target",
+      "target_hint": "Optional. 10–20 working sets per week and muscle group are a common recommendation. Progress is shown on the home page."
+    },
+    "orphaned": {
+      "title": "Without muscle group",
+      "hint": "These exercises no longer belong to a muscle group and can only be selected after assigning one."
+    },
+    "delete_exercise": {
+      "title": "Delete exercise?",
+      "message": "“{{name}}” will be deleted and removed from all plans. Past workouts are kept.",
+      "done": "Exercise deleted"
+    },
+    "reassign": {
+      "action": "Reassign exercises",
+      "title": "Reassign exercises – {{name}}",
+      "hint": "Assign the exercises to finer muscle groups, e.g. leg press → quads. Exercises of the standard catalog come preselected; groups marked “New:” are created when applying.",
+      "target": "Muscle group for {{exercise}}",
+      "new_group": "New: {{name}}",
+      "changed": "{{count}} changed",
+      "done": "Exercises reassigned: {{count}}",
+      "done_empty": "Exercises reassigned: {{count}}. “{{name}}” is empty now."
+    },
+    "delete_group": {
+      "title": "Delete muscle group?",
+      "message": "“{{name}}” will be deleted.",
+      "message_with_exercises": {
+        "one": "“{{name}}” contains 1 exercise. It is kept and can be assigned to another group afterwards.",
+        "other": "“{{name}}” contains {{count}} exercises. They are kept and can be assigned to another group afterwards."
+      },
+      "done": "Muscle group deleted"
+    },
+    "empty": {
+      "title": "Build your exercise library",
+      "description": "Add {{count}} common exercises with their muscle groups in one tap – or create your own, starting with a muscle group."
+    },
+    "history": "History",
+    "weekly_target": {
+      "one": "Target: {{count}} set per week",
+      "other": "Target: {{count}} sets per week"
+    },
+    "targets": {
+      "title": "Weekly targets",
+      "hint": "How many completed working sets per week do you want per muscle group? 10–20 is a common recommendation. Leave empty for no target. Progress is shown on the home page.",
+      "summary": "Weekly targets: {{count}} of {{total}} muscle groups",
+      "action": "Set weekly targets",
+      "none": "No weekly target",
+      "saved": "Weekly targets saved."
+    }
+  },
+  "release_notes": {
+    "title": "What’s new?",
+    "done": "Got it",
+    "empty": "No updates yet."
+  },
+  "settings": {
+    "account": {
+      "title": "Account",
+      "signed_in_as": "Signed in as {{username}}",
+      "trial": "Trial access until {{date}}",
+      "active": "Usable without a connection until {{date}} – every use with a connection extends the sign-in.",
+      "sign_out": "Sign out",
+      "sign_out_confirm": {
+        "title": "Sign out?",
+        "message": "Your data on this device is kept. Changes not uploaded yet will be synced after your next sign-in."
+      }
+    },
+    "users": {
+      "title": "Users",
+      "hint": "As administrator you create accounts here. Hand over the name and the start password in person.",
+      "loading": "Loading users …",
+      "load_failed": "The users could not be loaded. Check the connection.",
+      "reload": "Reload",
+      "you": "you",
+      "admin": "Administrator",
+      "status": {
+        "active": "Active",
+        "disabled": "Disabled",
+        "trial_until": "Trial until {{date}}",
+        "trial_not_started": "Trial, 7 days from the first sign-in"
+      },
+      "add": "Add user",
+      "activate": "Activate permanently",
+      "enable": "Activate again",
+      "disable": "Disable",
+      "change_password": "New password",
+      "username": "Username",
+      "username_hint": "3–32 characters: letters, digits, dot, underscore or hyphen.",
+      "start_password": "Start password",
+      "new_password": "New password",
+      "password_hint": "At least {{min}} characters.",
+      "active_label": "Activate permanently",
+      "active_hint": "Off: a trial for 7 days from the first sign-in.",
+      "create_dialog": {
+        "title": "Add user"
+      },
+      "password_dialog": {
+        "title": "New password for {{username}}",
+        "hint": "All sign-ins of this account are ended."
+      },
+      "disable_confirm": {
+        "title": "Disable {{username}}?",
+        "message": "All sign-ins end right away and signing in is no longer possible. The data is kept; you can activate the account again."
+      },
+      "created": "{{username}} was created.",
+      "activated": "{{username}} is activated.",
+      "disabled": "{{username}} is disabled.",
+      "password_changed": "The password of {{username}} was changed."
+    },
+    "appearance": {
+      "title": "Appearance",
+      "mode": "Mode",
+      "modes": {
+        "light": "Light",
+        "dark": "Dark",
+        "auto": "System"
+      },
+      "color": "Accent color",
+      "colors": {
+        "blue": "Blue",
+        "indigo": "Indigo",
+        "teal": "Teal",
+        "green": "Green",
+        "amber": "Amber",
+        "orange": "Orange",
+        "red": "Red",
+        "pink": "Pink"
+      },
+      "font_size": "Font size",
+      "sizes": {
+        "small": "Small",
+        "normal": "Normal",
+        "large": "Large"
+      },
+      "contrast": "High contrast",
+      "contrast_hint": "Stronger text and borders for better readability."
+    },
+    "language": {
+      "title": "Language"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "timer": "Rest timer",
+      "timer_hint": "Get notified when a rest period is over.",
+      "blocked": "Notifications are blocked in the browser. You can allow them in the site settings."
+    },
+    "data": {
+      "title": "Data",
+      "hint": "Your data is stored on this device only. Create a backup regularly.",
+      "export": "Export backup",
+      "import": "Import backup",
+      "clear": "Delete all data",
+      "export_done": "Backup created",
+      "import_done": "Backup imported",
+      "clear_done": "All data deleted",
+      "import_confirm": {
+        "title": "Import backup?",
+        "message": "All existing data will be replaced with the contents of the file.",
+        "accept": "Import"
+      },
+      "clear_confirm": {
+        "title": "Delete all data?",
+        "message": "Plans, exercises and your complete history will be deleted irreversibly.",
+        "accept": "Delete everything"
+      },
+      "hint_sync": "Your data is stored on this device and synchronized with your account."
+    },
+    "about": {
+      "title": "App",
+      "offline": "Gym Tracker works completely offline. Install the app for quick access from your home screen.",
+      "install": "Install app",
+      "installed": "The app is installed on this device.",
+      "install_done": "App installed – you will find it on your home screen.",
+      "install_hint": "Your browser does not offer an install dialog here. Open the browser menu and choose “Install app” or “Add to Home screen”.",
+      "install_hint_ios": "In Safari, tap the Share button and then “Add to Home Screen”.",
+      "whats_new": "What’s new?",
+      "copyright": "© Patrick Abfalter. Use requires your own access."
+    },
+    "sync": {
+      "title": "Sync",
+      "now": "Sync now",
+      "last": "Last {{when}}",
+      "never": "Not synced yet",
+      "pending": "{{count}} pending",
+      "phase": {
+        "disabled": "Off",
+        "idle": "Up to date",
+        "syncing": "Syncing …",
+        "offline": "Offline – changes will be sent later",
+        "error": "Sync failed"
+      }
+    },
+    "training": {
+      "title": "Workout",
+      "wake_lock": "Keep screen on",
+      "wake_lock_hint": "Prevents the screen from turning off during a workout.",
+      "wake_lock_unsupported": "Your browser does not support this feature.",
+      "unit": "Weight unit",
+      "unit_hint": "Weights are always stored in kg – switching only converts values, records and charts for display.",
+      "weekly_goal": "Weekly goal",
+      "weekly_goal_hint": "Workouts per week (Monday to Sunday).",
+      "no_goal": "No goal",
+      "goal_per_week": "{{count}}× per week",
+      "effort": "Effort per set",
+      "effort_hint": "RIR = reps you could still have done (0 = failure). RPE is the same as 10 − RIR. Logged with one tap after completing a set.",
+      "effort_options": {
+        "off": "Off",
+        "rir": "RIR",
+        "rpe": "RPE"
+      }
+    }
+  },
+  "primeng": {
+    "accept": "Yes",
+    "reject": "No",
+    "emptyMessage": "No entries",
+    "emptyFilterMessage": "No results",
+    "emptySearchMessage": "No results",
+    "emptySelectionMessage": "Nothing selected",
+    "searchMessage": "{0} results available",
+    "selectionMessage": "{0} items selected",
+    "aria": {
+      "close": "Close",
+      "previous": "Previous",
+      "next": "Next",
+      "navigation": "Navigation",
+      "trueLabel": "Yes",
+      "falseLabel": "No",
+      "nullLabel": "Not selected",
+      "firstPageLabel": "First page",
+      "lastPageLabel": "Last page",
+      "nextPageLabel": "Next page",
+      "prevPageLabel": "Previous page",
+      "previousPageLabel": "Previous page",
+      "pageLabel": "Page {page}",
+      "rowsPerPageLabel": "Rows per page",
+      "jumpToPageDropdownLabel": "Jump to page",
+      "moveTop": "Move to top",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "moveBottom": "Move to bottom"
+    },
+    "chooseYear": "Choose year",
+    "chooseMonth": "Choose month",
+    "prevYear": "Previous year",
+    "nextYear": "Next year",
+    "prevDecade": "Previous decade",
+    "nextDecade": "Next decade"
+  },
+  "chart": {
+    "empty": "No data yet",
+    "table": "Data as table",
+    "date": "Date",
+    "summary": "{{label}} over {{count}} workouts: from {{first}} to {{last}}, best {{best}}",
+    "period": "Period",
+    "bar_summary": "{{label}} in {{count}} intervals: {{total}} in total, most {{best}} ({{bestLabel}})",
+    "range": "Shown period",
+    "range_start": "Start of the shown period",
+    "range_end": "End of the shown period",
+    "presets": {
+      "3m": "3 months",
+      "6m": "6 months",
+      "1y": "1 year",
+      "all": "All"
+    }
+  },
+  "exercise_detail": {
+    "secondary": "Also trains {{groups}} (counts half there)",
+    "variant_of": "Renamed in workouts only – a variant of “{{name}}”, evaluated separately",
+    "title": "Exercise",
+    "progress": "Progress",
+    "history": "History",
+    "records": "Personal bests",
+    "metrics": {
+      "e1rm": "Estimated 1RM",
+      "weight": "Max weight",
+      "volume": "Volume",
+      "reps": "Max reps",
+      "totalReps": "Total reps",
+      "assistance": "Assistance",
+      "effort_rir": "Avg. RIR",
+      "effort_rpe": "Avg. RPE"
+    },
+    "empty": {
+      "title": "No data yet",
+      "description": "As soon as you complete sets of this exercise in a workout, your progress shows up here."
+    },
+    "not_found": "Exercise not found",
+    "record_session": "You set a new personal record in this workout.",
+    "records_by_metric": {
+      "e1rm": "Best 1RM (estimated)",
+      "weight": "Max weight",
+      "volume": "Best volume",
+      "reps": "Max reps in a set",
+      "totalReps": "Max reps in a workout",
+      "assistance": "Least assistance"
+    },
+    "delta_hint": "Change per set compared with the previous workout",
+    "delta_sr": "Compared with the previous workout:",
+    "compare_group": "Compare with all {{group}} exercises",
+    "compare_all": "Compare with all exercises",
+    "filter_year": "Year",
+    "filter_month": "Month",
+    "filter_records": "Only workouts with a record",
+    "all_years": "All years",
+    "all_months": "All months",
+    "no_matches": "No workouts match the filters."
+  },
+  "records": {
+    "badge": "PR",
+    "count": {
+      "one": "{{count}} new record",
+      "other": "{{count}} new records"
+    },
+    "label": "New record: {{kinds}}",
+    "kinds": {
+      "weight": "weight",
+      "e1rm": "estimated 1RM",
+      "reps": "reps",
+      "assistance": "less assistance"
+    },
+    "column": "Personal record"
+  },
+  "set_types": {
+    "title": "Set type",
+    "normal": "Normal set",
+    "warmup": "Warm-up set",
+    "drop": "Drop set",
+    "failure": "To failure",
+    "short": {
+      "warmup": "W",
+      "drop": "D",
+      "failure": "F"
+    },
+    "menu": "Set {{number}} ({{exercise}}): {{type}} – change set type"
+  },
+  "load": {
+    "title": "Load type",
+    "types": {
+      "weighted": "External load",
+      "bodyweight": "Body weight",
+      "assisted": "Assisted"
+    },
+    "hints": {
+      "weighted": "Barbell, dumbbell, machine or cable.",
+      "bodyweight": "Only the added weight is logged (0 = none). Mainly reps are counted.",
+      "assisted": "The assistance is logged, e.g. on an assisted pull-up machine. Less is better."
+    },
+    "per_side": "Weight per side or hand (e.g. dumbbells)",
+    "column": {
+      "weighted": "{{unit}}",
+      "per_side": "{{unit}}/side",
+      "bodyweight": "+{{unit}}",
+      "assisted": "Assist {{unit}}"
+    }
+  },
+  "superset": {
+    "badge": "Superset {{letter}} · {{position}}/{{size}}",
+    "link_next": "Superset with next exercise",
+    "unlink": "Remove from superset"
+  },
+  "filters": {
+    "title": "Filters",
+    "title_active": "Filters, {{count}} active",
+    "active": "Active filters",
+    "remove": "Remove filter “{{label}}”",
+    "remove_item": "Remove “{{label}}”",
+    "change": "{{label}} – change filters",
+    "reset": "Reset",
+    "sorted_by": "Sorted by: {{name}}",
+    "records_only": "Only with a record",
+    "show_workouts": {
+      "one": "Show {{count}} workout",
+      "other": "Show {{count}} workouts"
+    },
+    "show_exercises": {
+      "one": "Show {{count}} exercise",
+      "other": "Show {{count}} exercises"
+    }
+  },
+  "catalog": {
+    "offer": "Don't want to set everything up yourself? Add {{count}} common exercises with their muscle groups.",
+    "import": "Add standard exercises",
+    "add_missing": "Add missing standard exercises",
+    "imported": "{{count}} exercises added",
+    "imported_updated": "{{count}} exercises added, {{updated}} completed with involved muscle groups"
+  },
+  "legend": {
+    "title": "Tips & abbreviations",
+    "sets": {
+      "title": "Sets",
+      "number": "Working sets, numbered consecutively. Tap the number to change the set type.",
+      "warmup": "Warm-up set – does not count towards volume, records and progression.",
+      "drop": "Drop set – right after, with less weight.",
+      "failure": "To failure – as many reps as possible.",
+      "effort": "RIR (reps in reserve): how many more reps would have been possible – 0 = failure. Asked for after completing a set; tap to change. Can be switched to RPE (= 10 − RIR)."
+    },
+    "values": {
+      "title": "Values",
+      "reps": "Repetitions, e.g. in the “Reps” column.",
+      "previous": "“Previous”: the same set in the last workout of this plan. Tap to take over weight and reps.",
+      "bodyweight": "Added weight for body-weight exercises.",
+      "assisted": "Assistance for assisted exercises – less is better.",
+      "per_side": "Weight per side or hand, e.g. with dumbbells.",
+      "where": "The load type (external load, body weight, assisted, per side) is set per exercise: in the exercise menu under “Edit exercise” or in the exercise library."
+    },
+    "symbols": {
+      "title": "Symbols",
+      "record": "New personal record.",
+      "progression": "Exercise improved over the last workout – measured by the estimated 1RM (from weight, reps and RIR), so more weight at fewer reps counts too. Body-weight exercises: added weight or reps; assisted ones: less assistance.",
+      "superset": "Superset: exercises in alternation. The rest starts after the last exercise of the round."
+    },
+    "tip": {
+      "title": "Tip",
+      "text": "Tap the set number to change the set type (e.g. warm-up), and tap a dashed “previous” value to take it over.",
+      "dismiss": "Got it",
+      "more": "All tips & abbreviations",
+      "show_again": "Show tip again"
+    }
+  },
+  "exercise_edit": {
+    "menu": "Edit exercise",
+    "hint_workout": "Changes apply to this exercise everywhere – in all plans and workouts. To change it here only, choose “Adjust for this workout only”.",
+    "hint_plan": "Changes apply to this exercise everywhere – in all plans and workouts."
+  },
+  "progress": {
+    "title": "Progress",
+    "summary": "Key figures of the period",
+    "filters": {
+      "period": "Period",
+      "sort": "Sort by",
+      "exercise": "Exercise",
+      "all": "All",
+      "search_list": "Search list",
+      "records_only": "Only exercises with a record"
+    },
+    "periods": {
+      "4w": "Last 4 weeks",
+      "3m": "Last 3 months",
+      "12m": "Last 12 months",
+      "year": "This year",
+      "all": "All time",
+      "1w": "Last week",
+      "2w": "Last 2 weeks",
+      "6m": "Last 6 months"
+    },
+    "sorts": {
+      "improvement": "Improvement",
+      "recent": "Recently trained",
+      "name": "Name"
+    },
+    "stats": {
+      "workouts": "Workouts",
+      "sets": "Working sets",
+      "records": "New records"
+    },
+    "last": "last {{date}}",
+    "to": "to",
+    "change": "Change in the period:",
+    "no_comparison": "no comparison yet",
+    "records": {
+      "one": "{{count}} record",
+      "other": "{{count}} records"
+    },
+    "empty": {
+      "title": "No workouts in this period",
+      "description": "Change the period or filters to see your progress."
+    },
+    "charts": {
+      "timeline": "Over the period",
+      "groups": "Working sets per week by muscle group",
+      "groups_hint_week": "Completed working sets in the last 7 days.",
+      "groups_hint": "Average per week over {{weeks}} weeks ({{period}}).",
+      "groups_hint_targets": "The line marks your weekly target.",
+      "groups_sr": "{{sets}} working sets per week",
+      "groups_target_sr": "{{sets}} of {{target}} working sets per week",
+      "week_of": "Week of {{date}}",
+      "metrics": {
+        "workouts": "Workouts",
+        "workingSets": "Working sets",
+        "volume": "Volume"
+      }
+    }
+  },
+  "effort": {
+    "question": {
+      "rir": "RIR: Reps left in the tank?",
+      "rpe": "RPE: How hard was it?"
+    },
+    "context": "set {{number}}, {{exercise}}",
+    "skip": "Skip",
+    "change": "Change {{effort}} of set {{number}}",
+    "none": "Not recorded",
+    "menu": {
+      "rir": "RIR (reps in reserve)",
+      "rpe": "RPE (effort)"
+    },
+    "add": {
+      "rir": "Enter RIR for set {{number}}",
+      "rpe": "Enter RPE for set {{number}}"
+    }
+  },
+  "performance": {
+    "label": "Better than last time ({{metric}})",
+    "label_percent": "Better than last time ({{metric}}): {{change}}",
+    "metric": {
+      "e1rm": "estimated 1RM",
+      "weight": "weight",
+      "assistance": "less assistance",
+      "reps": "reps"
+    }
+  },
+  "exercise_search": {
+    "workout": "Search exercises and notes",
+    "plan": "Search exercises",
+    "none": "No exercise matches “{{query}}”.",
+    "results": {
+      "one": "{{count}} exercise found",
+      "other": "{{count}} exercises found"
+    }
+  },
+  "set_order": {
+    "title": "Order sets – {{exercise}}",
+    "action": "Order sets",
+    "working": "Set {{number}}"
+  },
+  "reorder": {
+    "title": "Change order",
+    "action": "Change order",
+    "hint": "Drag the entries to where you want them – or select one and move it with the arrows.",
+    "apply": "Apply",
+    "list": "Order",
+    "superset": "Superset {{letter}}"
+  }
+}

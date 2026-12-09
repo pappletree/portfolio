@@ -1,0 +1,9 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Redirect</title>
+<script>
+  // GitHub Pages has no fallback for app routes: a reload on /portfolio/<app>/<route> lands
+  // here. Send the visitor to the start of that app.
+  var match = /^\/portfolio\/([^/]+)\//.exec(location.pathname);
+  location.replace(match ? '/portfolio/' + match[1] + '/' : '/portfolio/');
+</script>

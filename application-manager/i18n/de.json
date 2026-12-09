@@ -1,0 +1,1563 @@
+{
+  "common": {
+    "ok": "OK",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "discard": "Verwerfen",
+    "delete": "Löschen",
+    "rename": "Umbenennen",
+    "export": "Exportieren",
+    "close": "Schließen",
+    "undo": "Rückgängig",
+    "title": "Titel",
+    "subtitle": "Untertitel",
+    "description": "Beschreibung",
+    "location": "Ort",
+    "time_period": "Zeitraum",
+    "move_up": "{{name}} nach oben verschieben",
+    "move_down": "{{name}} nach unten verschieben",
+    "remove_named": "{{name}} entfernen",
+    "create": "Anlegen",
+    "edit": "Bearbeiten",
+    "yes": "Ja",
+    "no": "Nein",
+    "add": "Hinzufügen"
+  },
+  "form_errors": {
+    "required": "Pflichtfeld",
+    "email": "Bitte eine gültige E-Mail-Adresse eingeben"
+  },
+  "notifications": {
+    "success": "Erledigt",
+    "info": "Hinweis",
+    "warn": "Achtung",
+    "error": "Fehler"
+  },
+  "confirm": {
+    "header": "Bestätigung"
+  },
+  "errors": {
+    "NOT_FOUND": "Der Eintrag wurde nicht gefunden. Vielleicht wurde er inzwischen gelöscht.",
+    "INVALID_FILE": "Die Datei hat nicht das erwartete Format.",
+    "WRONG_DOCUMENT_TYPE": "Die Datei enthält ein anderes Dokument als diese Ansicht.",
+    "UNSUPPORTED_FILE_TYPE": "Dieser Dateityp wird nicht unterstützt.",
+    "FILE_READ_FAILED": "Die Datei konnte nicht gelesen werden.",
+    "CONTACT_DATA_REQUIRED": "Bitte zuerst unter „Meine Daten“ einen Absender anlegen oder auswählen.",
+    "UNKNOWN": "Etwas ist schiefgelaufen: {{message}}",
+    "FOLDER_TAKEN": "In diesem Ordner liegt schon eine andere Bewerbung.",
+    "FOLDER_CONFLICT": "Im Zielordner gibt es schon Dateien mit denselben Namen: {{message}}",
+    "FOLDER_MISSING": "Diese Bewerbung hat noch keinen Ordner. Gleiche zuerst den Bewerbungsordner ab.",
+    "SIGN_IN_FAILED": "E-Mail, Passwort oder Code stimmen nicht.",
+    "EMAIL_NOT_VERIFIED": "Bitte bestätige zuerst deine E-Mail-Adresse über den Link in der Mail.",
+    "ACCOUNT_EXISTS": "Zu dieser E-Mail-Adresse gibt es schon ein Konto.",
+    "SERVER_UNREACHABLE": "Der Server ist gerade nicht erreichbar. Die App arbeitet offline weiter.",
+    "DOCUMENT_TOO_LARGE": "Das Dokument ist zu groß (höchstens 15 MB).",
+    "PLAN_REQUIRED": "Das geht nur mit dem Abo.",
+    "AI_UNAVAILABLE": "Für KI-Aufgaben ist gerade kein Anbieter eingerichtet.",
+    "INVALID_API_KEY": "Das ist kein Anthropic-API-Schlüssel (er beginnt mit sk-ant-).",
+    "PASSKEY_FAILED": "Die Anmeldung mit Passkey hat nicht geklappt (abgebrochen, unbekannt, oder diese Adresse hat kein HTTPS).",
+    "PDF_WITHOUT_DATA": "Aus diesem PDF lässt sich nichts einlesen. Das geht nur mit PDFs, die du mit dieser App heruntergeladen hast, und erst ab dieser Version.",
+    "AI_NO_RESULT": "Die KI hat kein verwertbares Ergebnis geliefert. Versuche es noch einmal.",
+    "POSTING_NOT_READABLE": "Aus dieser Datei lässt sich kein Text lesen, etwa aus einem Bild oder einem eingescannten PDF. Kopiere den Text der Anzeige dann von Hand hinein.",
+    "STORAGE_FULL": "Der Speicher für Dokumente ist voll. Lösche Dokumente, wechsle zu Plus oder verbinde einen Bewerbungsordner, dann landen neue Dokumente dort.",
+    "DOCUMENT_KIND_EXISTS": "Eine Dokumentart mit diesem Namen gibt es schon."
+  },
+  "shell": {
+    "app_name": "Application Manager",
+    "skip_to_content": "Zum Inhalt springen",
+    "preview_toggle": "PDF-Vorschau ein- oder ausblenden",
+    "nav": {
+      "label": "Bereiche",
+      "cv": "Lebenslauf",
+      "master_data": "Meine Daten",
+      "settings": "Einstellungen",
+      "applications": "Bewerbungen",
+      "status": "Status"
+    },
+    "back": "Zurück",
+    "more_actions": "Weitere Aktionen",
+    "preview_open": "PDF-Vorschau öffnen",
+    "preview": "PDF-Vorschau"
+  },
+  "settings": {
+    "appearance": {
+      "title": "Darstellung",
+      "mode": "Farbschema",
+      "modes": {
+        "system": "System",
+        "light": "Hell",
+        "dark": "Dunkel"
+      },
+      "mode_hint": "„System“ folgt deinem Gerät: Schaltet es abends in den Nachtmodus, wird auch die App dunkel.",
+      "preview_dimmed": "Seiten im dunklen Modus abdunkeln",
+      "preview_dimmed_hint": "Die weißen Seiten der PDF-Vorschau und des Lebenslauf-Editors werden dunkel dargestellt; Fotos behalten ihre Farben. Das heruntergeladene PDF bleibt, wie es ist.",
+      "dark_schedule": "Abends automatisch dunkel",
+      "dark_schedule_hint": "Zwischen den beiden Uhrzeiten ist die App dunkel, egal welches Farbschema oben gewählt ist.",
+      "dark_from": "Dunkel ab",
+      "dark_to": "Hell ab"
+    },
+    "language": {
+      "title": "Sprache",
+      "hint": "Gilt für die Oberfläche. Die Sprache der Briefe stellst du je Bewerbung im Tab „Stelle“ ein."
+    },
+    "shortcuts": {
+      "title": "Tastenkürzel",
+      "new": "Neue Bewerbung, auf der Seite „Bewerbungen“",
+      "search": "Cursor in die Suche setzen",
+      "pdf": "Das geöffnete Dokument als PDF herunterladen (der Browser speichert die Seite nicht als HTML)",
+      "undo": "Letzte Änderung zurücknehmen, wenn der Cursor in keinem Feld steht"
+    },
+    "help": {
+      "title": "Hilfe",
+      "hint": "Das Tutorial zeigt dir die wichtigsten Bereiche der App in wenigen Schritten. Du kannst es jederzeit schließen.",
+      "start": "Tutorial starten"
+    },
+    "install": {
+      "title": "App installieren",
+      "hint": "Installiert startet der Application Manager wie eine eigene App: im eigenen Fenster, mit eigenem Symbol und auch ohne Internet.",
+      "action": "App installieren",
+      "installed": "Die App ist installiert. Sie startet im eigenen Fenster, auch ohne Internet.",
+      "ios": "Auf iPhone und iPad: In Safari auf „Teilen“ tippen, dann auf „Zum Home-Bildschirm“.",
+      "browser_menu": "Dein Browser bietet die Installation gerade nicht direkt an. In Chrome, Edge und Vivaldi findest du sie im Browsermenü unter „App installieren“ oder „Installieren“. Firefox kann keine Apps installieren.",
+      "done": "Die App ist installiert."
+    }
+  },
+  "applications": {
+    "new": "Neue Bewerbung",
+    "import": "Bewerbung importieren",
+    "search": "Bewerbungen durchsuchen",
+    "sort": {
+      "label": "Sortierung",
+      "updated_desc": "Zuletzt geändert zuerst",
+      "updated_asc": "Älteste zuerst",
+      "title": "Nach Stelle"
+    },
+    "no_text": "Noch kein Brief",
+    "favorite": "{{title}} als Favorit markieren",
+    "start": {
+      "title": "So legst du los",
+      "text": "Drei Schritte bis zur ersten fertigen Bewerbung. Die Reihenfolge ist ein Vorschlag, alles bleibt später änderbar.",
+      "done": "Erledigt",
+      "sender": {
+        "title": "Absender anlegen",
+        "text": "Name, Anschrift und Kontakt stehen im Kopf jedes Dokuments. Ohne Absender gibt es kein PDF.",
+        "action": "Zu Meine Daten"
+      },
+      "application": {
+        "title": "Bewerbung anlegen",
+        "text": "Eine pro Unternehmen, mit Anschreiben und Motivationsschreiben. Beim Schreiben siehst du daneben das fertige PDF."
+      },
+      "cv": {
+        "title": "Lebenslauf ausfüllen",
+        "text": "Einer für alle Bewerbungen. Er kommt mit, wenn du alle Dokumente als PDF herunterlädst.",
+        "action": "Zum Lebenslauf"
+      }
+    },
+    "new_dialog": {
+      "header": "Neue Bewerbung"
+    },
+    "rename_dialog": {
+      "header": "Bewerbung umbenennen"
+    },
+    "copy_suffix": "Kopie",
+    "renamed": "Bewerbung umbenannt in „{{title}}“.",
+    "duplicated": "Bewerbung „{{title}}“ angelegt.",
+    "deleted": "Bewerbung gelöscht.",
+    "restored": "Bewerbung „{{title}}“ wiederhergestellt.",
+    "imported": "Bewerbung „{{title}}“ importiert.",
+    "confirm_delete": "Bewerbung „{{title}}“ mit Anschreiben und Motivationsschreiben löschen? Du kannst das direkt danach rückgängig machen.",
+    "changed": "Geändert: {{time}}",
+    "confirm_delete_header": "Bewerbung löschen?",
+    "no_results": "Keine Bewerbung passt zu „{{search}}“.",
+    "clear_search": "Suche zurücksetzen",
+    "page_size": "Bewerbungen pro Seite",
+    "page_size_all": "Alle",
+    "pages": "Seiten der Bewerbungsliste",
+    "new_dial": "Bewerbung anlegen",
+    "filter": {
+      "label": "Filter",
+      "status": "Status",
+      "applied_from": "Beworben ab",
+      "applied_to": "Beworben bis",
+      "activeOnly": "Nur laufende",
+      "unsolicitedOnly": "Nur Initiativbewerbungen",
+      "recruiterOnly": "Nur über Personalvermittlung",
+      "favoritesOnly": "Nur Favoriten",
+      "reset": "Filter zurücksetzen"
+    },
+    "no_filter_results": "Keine Bewerbung passt zu Suche und Filter.",
+    "clear_filter": "Suche und Filter zurücksetzen",
+    "duplicate_dialog": {
+      "header": "Bewerbung duplizieren",
+      "hint": "Die Briefe werden übernommen. Der Status beginnt wieder bei „Entwurf“; für ein anderes Unternehmen bleiben Anschrift und Anrede leer."
+    },
+    "applied_on": "Beworben am {{date}}",
+    "cv_hint": {
+      "text": "Dein Lebenslauf enthält bisher nur Name und Kontakt. Er kommt mit, sobald er Inhalte hat.",
+      "close": "Hinweis schließen"
+    },
+    "on_day": "am {{date}}",
+    "set_status": "Status setzen …",
+    "status_dialog": {
+      "header": "Status von „{{title}}“",
+      "day_hint": "Der Tag wird im Tab „Status“ der Bewerbung festgehalten.",
+      "confirm": "Status setzen"
+    },
+    "status_set": "Status von „{{title}}“ gesetzt."
+  },
+  "status": {
+    "title": "Bewerbungsstatus",
+    "hint": "Halte hier fest, wie jede Bewerbung steht. Änderungen werden gespeichert, sobald du ein Feld verlässt; über das Unternehmen öffnest du die Bewerbung.",
+    "empty": "Noch keine Bewerbungen.",
+    "table_label": "Bewerbungsstatus aller Bewerbungen",
+    "columns_label": "Spalten",
+    "columns_selected": "{0} Spalten",
+    "export_csv": "Als CSV-Datei",
+    "export_ods": "Als ODS-Tabelle (LibreOffice, Excel)",
+    "exported": "„{{fileName}}“ heruntergeladen.",
+    "file_name": "Bewerbungen",
+    "columns": {
+      "company": "Unternehmen",
+      "job": "Stelle",
+      "status": "Status",
+      "unsolicited": "Initiativ",
+      "recruiter": "Personalvermittlung",
+      "location": "Arbeitsort",
+      "appliedOn": "Beworben am",
+      "confirmedOn": "Bestätigt am",
+      "invitedOn": "Eingeladen am",
+      "lastContactOn": "Letzter Kontakt",
+      "source": "Gefunden über",
+      "postingUrl": "Stellenanzeige",
+      "salary": "Gehalt oder Tarif",
+      "notes": "Notizen",
+      "feedback": "Feedback",
+      "reapply": "Erneut bewerben",
+      "offeredOn": "Zusage am",
+      "rejectedOn": "Absage am"
+    },
+    "cell_labels": {
+      "status": "Status, {{company}}",
+      "appliedOn": "Beworben am, {{company}}",
+      "confirmedOn": "Bestätigt am, {{company}}",
+      "invitedOn": "Eingeladen am, {{company}}",
+      "lastContactOn": "Letzter Kontakt, {{company}}",
+      "unsolicited": "Initiativbewerbung, {{company}}",
+      "location": "Arbeitsort, {{company}}",
+      "source": "Gefunden über, {{company}}",
+      "recruiter": "Personalvermittlung, {{company}}",
+      "salary": "Gehalt oder Tarif, {{company}}",
+      "postingUrl": "Link zur Stellenanzeige, {{company}}",
+      "notes": "Notizen, {{company}}",
+      "feedback": "Feedback, {{company}}",
+      "reapply": "Erneut bewerben, {{company}}",
+      "offeredOn": "Zusage am, {{company}}",
+      "rejectedOn": "Absage am, {{company}}",
+      "custom": "{{column}}, {{company}}"
+    },
+    "search": "Unternehmen oder Stelle suchen",
+    "status_filter": "Nach Status filtern",
+    "all_statuses": "Alle Status",
+    "statuses_selected": "{0} Status",
+    "no_match": "Keine Bewerbung passt zur Suche oder zum Filter.",
+    "pages": "Seiten der Statustabelle",
+    "page_size": "Bewerbungen pro Seite",
+    "export": "Exportieren",
+    "select_page": "Alle Bewerbungen dieser Seite auswählen",
+    "select_row": "{{company}} auswählen",
+    "selection": {
+      "label": "Aktionen für die Auswahl",
+      "count": "Ausgewählt: {{count}}",
+      "set_status": "Status setzen",
+      "clear": "Auswahl aufheben",
+      "status_set": "Status auf „{{status}}“ gesetzt (Bewerbungen: {{count}}).",
+      "status_undone": "Status zurückgesetzt.",
+      "confirm_delete_header": "Ausgewählte Bewerbungen löschen?",
+      "confirm_delete": "Diese Bewerbungen mit ihren Briefen löschen (Anzahl: {{count}})? Du kannst das direkt danach rückgängig machen.",
+      "deleted": "Bewerbungen gelöscht (Anzahl: {{count}}).",
+      "restored": "Bewerbungen wiederhergestellt (Anzahl: {{count}}).",
+      "named": "{{title}}",
+      "more": "und {{count}} weitere"
+    },
+    "empty_link": "Zu den Bewerbungen",
+    "layouts": {
+      "label": "Tabellen-Vorlage",
+      "standard": "Standard",
+      "actions": "Aktionen für die Tabellen-Vorlage",
+      "new": "Neue Vorlage …",
+      "edit_columns": "Spalten bearbeiten …",
+      "columns_button": "Spalten bearbeiten",
+      "rename": "Vorlage umbenennen …",
+      "remove": "Vorlage löschen",
+      "new_header": "Neue Tabellen-Vorlage",
+      "rename_header": "Vorlage umbenennen",
+      "name": "Name der Vorlage",
+      "new_hint": "Die neue Vorlage beginnt mit den Spalten, die du gerade siehst. Danach kannst du Spalten hinzufügen, entfernen und verschieben. Deine Einträge bleiben bei den Bewerbungen: Beim Wechsel der Vorlage geht nichts verloren.",
+      "created": "Vorlage „{{title}}“ angelegt.",
+      "confirm_remove_header": "Vorlage löschen?",
+      "confirm_remove": "„{{title}}“ wird gelöscht. Die Einträge in den Bewerbungen und deine eigenen Felder bleiben erhalten.",
+      "removed": "Vorlage gelöscht.",
+      "standard_hint": "Die Vorlage „Standard“ ist fest. Um Spalten zu verschieben, umzubenennen oder eigene Felder anzulegen, lege über die drei Punkte eine eigene Vorlage an."
+    },
+    "setup": {
+      "header": "Spalten von „{{title}}“",
+      "columns_title": "Spalten dieser Vorlage",
+      "columns_hint": "Unternehmen und Stelle stehen immer vorn. Ziehe eine Spalte am Griff an eine andere Stelle. In der Tabelle geht das auch direkt: Spaltentitel ziehen.",
+      "no_columns": "Diese Vorlage hat noch keine Spalten.",
+      "column_title": "Titel der Spalte {{position}}",
+      "drag": "{{name}} verschieben",
+      "remove_column": "{{name}} aus der Vorlage nehmen",
+      "add_column": "Spalte hinzufügen",
+      "fields_title": "Eigene Felder",
+      "fields_hint": "Eigene Felder gelten für alle Vorlagen. Jede Bewerbung hat in jedem Feld genau einen Eintrag.",
+      "no_fields": "Noch keine eigenen Felder.",
+      "new_field": "Neues Feld",
+      "edit_field_header": "Feld bearbeiten",
+      "edit_field": "{{name}} bearbeiten",
+      "remove_field": "{{name}} löschen",
+      "field_name": "Name des Feldes",
+      "field_type": "Art des Feldes",
+      "field_type_fixed": "Die Art lässt sich später nicht mehr ändern.",
+      "field_options": "Auswahlmöglichkeiten",
+      "field_options_hint": "Eine Möglichkeit pro Zeile.",
+      "add_field": "Feld anlegen",
+      "types": {
+        "text": "Kurzer Text",
+        "long": "Langer Text",
+        "day": "Datum",
+        "check": "Ja oder Nein",
+        "link": "Link",
+        "choice": "Auswahlliste",
+        "status": "Status",
+        "reapply": "Auswahlliste"
+      },
+      "confirm_remove_field_header": "Feld löschen?",
+      "confirm_remove_field": "„{{title}}“ verschwindet aus allen Vorlagen, und seine Einträge in {{count}} Bewerbung(en) werden gelöscht. Das lässt sich nicht rückgängig machen. Möchtest du die Einträge behalten, wähle stattdessen „Spalte ausblenden“.",
+      "field_removed": "Feld „{{title}}“ gelöscht.",
+      "done": "Fertig",
+      "new_field_entry": "Neues Feld …"
+    },
+    "import": {
+      "action": "CSV importieren",
+      "header": "Tabelle importieren",
+      "hint": "„{{fileName}}“ hat {{rows}} Zeilen. Ordne jede Spalte der Datei einem Feld zu. Passt keines, lege mit „Neues Feld anlegen“ eines an. Die Werte werden passend umgewandelt, zum Beispiel „24.12.2026“ in ein Datum.",
+      "column": "Spalte der Datei",
+      "example": "z. B. {{value}}",
+      "no_example": "leer",
+      "target": "Ziel für „{{column}}“",
+      "skip": "Nicht übernehmen",
+      "company": "Unternehmen",
+      "job": "Stelle",
+      "invalid": "Werte, die nicht zu diesem Feld passen und ausgelassen werden: {{count}}",
+      "needs_company": "Ordne die Spalte mit dem Unternehmen zu. Daran erkennt die App, zu welcher Bewerbung eine Zeile gehört.",
+      "summary": "Was passiert",
+      "updates": "Bewerbungen werden aktualisiert: {{count}}",
+      "unchanged": "Zeilen ohne neue Angaben: {{count}}",
+      "additions": "Zeilen ohne passende Bewerbung: {{count}}",
+      "unnamed": "Zeilen ohne Unternehmen werden ausgelassen: {{count}}",
+      "create_missing": "Dafür neue Bewerbungen anlegen (ohne Texte)",
+      "match_hint": "Eine Zeile gehört zu einer Bewerbung, wenn Unternehmen und Stelle übereinstimmen. Leere Zellen überschreiben nichts.",
+      "confirm": "Importieren",
+      "done": "Import abgeschlossen (aktualisiert: {{updated}}, neu angelegt: {{created}}).",
+      "undone": "Import rückgängig gemacht.",
+      "new_field": "Neues Feld anlegen",
+      "new_type": "Art des neuen Feldes für „{{column}}“"
+    },
+    "reorder_hint": "Spalte verschieben: ziehen oder Alt mit Pfeiltaste links oder rechts",
+    "column_menu": {
+      "label": "Aktionen für die Spalte {{column}}",
+      "title_label": "Titel der Spalte",
+      "rename": "Umbenennen",
+      "edit-field": "Feld bearbeiten …",
+      "remove": "Spalte ausblenden",
+      "delete-field": "Feld mit Einträgen löschen …",
+      "confirm_remove_header": "Spalte ausblenden?",
+      "confirm_remove": "„{{title}}“ hat Einträge in {{count}} Bewerbung(en). Sie bleiben erhalten: Die Spalte verschwindet nur aus dieser Vorlage, und über „Spalte hinzufügen“ holst du sie mit allen Einträgen zurück, auch in eine andere Vorlage.",
+      "confirm_remove_accept": "Ausblenden",
+      "removed": "Spalte „{{title}}“ ausgeblendet. Die Einträge bleiben erhalten."
+    }
+  },
+  "application": {
+    "title": "Bewerbung",
+    "not_found": "Diese Bewerbung gibt es nicht mehr.",
+    "back_to_list": "Zu allen Bewerbungen",
+    "tabs": {
+      "job": "Stelle",
+      "cover_letter": "Anschreiben",
+      "motivation_letter": "Motivationsschreiben",
+      "motivation_letter_short": "Motivation",
+      "started": "mit Text",
+      "tracking": "Status",
+      "cv": "Lebenslauf",
+      "foreign": "nennt eine andere Bewerbung",
+      "letters": "Weitere Schreiben",
+      "letters_short": "Weitere",
+      "documents": "Dokumente"
+    },
+    "actions": {
+      "label": "Aktionen für {{title}}",
+      "duplicate": "Duplizieren",
+      "import_pdf": "Aus PDF einlesen …"
+    },
+    "job": {
+      "title": "Stelle",
+      "position": "Stellenbezeichnung"
+    },
+    "language": {
+      "label": "Sprache der Dokumente",
+      "hint": "Gilt für Anschreiben und Motivationsschreiben: Anrede, Betreff-Vorschlag, Grußformel, Kopfzeile und Dateiname. Den Text selbst schreibst du in dieser Sprache.",
+      "de": "Deutsch",
+      "en": "Englisch"
+    },
+    "company": {
+      "title": "Unternehmen",
+      "name": "Unternehmen",
+      "contact": "Ansprechperson",
+      "contact_hint": "Zum Beispiel „Frau Dr. Müller“ oder „Ms Smith“. Ohne Empfänger entsteht daraus die Anrede, wenn sie mit „Frau“, „Herr“, „Ms“, „Mrs“ oder „Mr“ beginnt.",
+      "street": "Straße und Hausnummer",
+      "city": "PLZ und Ort",
+      "hint": "Die Adresse steht nur im Anschreiben."
+    },
+    "tracking": {
+      "title": "Bewerbungsstatus",
+      "status": "Status",
+      "unsolicited": "Initiativbewerbung",
+      "applied_on": "Beworben am",
+      "confirmed_on": "Eingang bestätigt am",
+      "invited_on": "Eingeladen am",
+      "last_contact_on": "Letzter Kontakt am",
+      "origin": "Herkunft",
+      "source": "Gefunden über",
+      "source_hint": "Über wen oder was hast du die Stelle gefunden?",
+      "posting_url": "Link zur Stellenanzeige",
+      "location": "Arbeitsort",
+      "recruiter": "Personalvermittlung",
+      "salary": "Gehaltsvorstellung oder Tarif",
+      "notes_title": "Notizen und Feedback",
+      "notes": "Notizen",
+      "feedback": "Feedback des Unternehmens",
+      "reapply": "Erneut bewerben",
+      "statuses": {
+        "draft": "Entwurf",
+        "applied": "Beworben",
+        "confirmed": "Eingang bestätigt",
+        "interview": "Im Gespräch",
+        "offer": "Angebot",
+        "rejected": "Absage",
+        "no-response": "Keine Antwort",
+        "withdrawn": "Zurückgezogen"
+      },
+      "reapply_choices": {
+        "open": "Offen",
+        "yes": "Ja",
+        "maybe": "Vielleicht",
+        "no": "Nein"
+      },
+      "posting_url_hint": "Wo steht die Stellenanzeige im Netz?",
+      "location_hint": "Wo würdest du arbeiten? Ein Ort, mehrere Orte oder von zu Hause.",
+      "recruiter_hint": "Hat eine Personalvermittlung die Stelle ausgeschrieben? Dann trage hier ihren Namen ein.",
+      "salary_hint": "Welches Gehalt hast du genannt, oder nach welchem Tarif wird bezahlt?",
+      "feedback_hint": "Was hat das Unternehmen geantwortet, etwa den Grund einer Absage?",
+      "reapply_hint": "Würdest du dich bei diesem Unternehmen noch einmal bewerben?",
+      "offered_on": "Zusage am",
+      "rejected_on": "Absage am",
+      "own_title": "Eigene Felder",
+      "own_hint": "Felder, die du in der Status-Tabelle angelegt hast. Die Einträge sind dieselben wie dort."
+    },
+    "cv": {
+      "title": "Lebenslauf dieser Bewerbung",
+      "variant": "Vorlage",
+      "variant_hint": "Die Bewerbung druckt diesen Lebenslauf, wie er ist. Änderungen an ihm gelten für alle Bewerbungen, die ihn nutzen.",
+      "adapt": "Für diese Bewerbung anpassen",
+      "adapt_hint": "Anpassen legt eine eigene Fassung nur für diese Bewerbung an; die Vorlage bleibt, wie sie ist.",
+      "edit_variant": "Vorlage bearbeiten",
+      "own": "Diese Bewerbung hat eine eigene Fassung des Lebenslaufs, kopiert aus „{{title}}“ am {{date}}.",
+      "source_changed": "„{{title}}“ wurde seither geändert. Die eigene Fassung hat diese Änderungen nicht.",
+      "edit_own": "Eigene Fassung bearbeiten",
+      "drop_own": "Eigene Fassung verwerfen",
+      "confirm_drop_header": "Eigene Fassung verwerfen?",
+      "confirm_drop": "Die Bewerbung druckt dann wieder die Vorlage. Was du nur für diese Bewerbung geändert hast, geht verloren; „Rückgängig“ holt es zurück.",
+      "dropped": "Eigene Fassung verworfen. Die Bewerbung druckt wieder die Vorlage.",
+      "no_template": "Es gibt noch keine Lebenslauf-Vorlage. Eine Vorlage ist ein Lebenslauf, den alle deine Bewerbungen nutzen können.",
+      "create_template": "Vorlage erstellen",
+      "create_own": "Lebenslauf nur für diese Bewerbung",
+      "no_template_hint": "Einen Lebenslauf nur für diese Bewerbung kannst du später jederzeit als Vorlage speichern.",
+      "save_as_template": "Als Vorlage speichern",
+      "save_as_template_hint": "Die Vorlage ist eine Kopie dieser Fassung. Andere Bewerbungen können sie danach wählen.",
+      "prints": "Diese Bewerbung druckt die Vorlage „{{title}}“."
+    },
+    "pdf_import": {
+      "confirm_header": "Daten aus dem PDF übernehmen?",
+      "confirm": "Diese Teile der Bewerbung werden durch die Daten aus dem PDF ersetzt. Mit „Rückgängig“ kannst du das zurücknehmen.",
+      "parts": {
+        "cover-letter": "Anschreiben mit Stelle, Unternehmen, Anschrift und Empfängern",
+        "motivation-letter": "Motivationsschreiben",
+        "cv": "Lebenslauf, als eigene Fassung dieser Bewerbung"
+      },
+      "accept": "Übernehmen",
+      "done": "Daten aus dem PDF übernommen.",
+      "missing": {
+        "cover-letter": "Dieses PDF enthält kein Anschreiben.",
+        "motivation-letter": "Dieses PDF enthält kein Motivationsschreiben.",
+        "cv": "Dieses PDF enthält keinen Lebenslauf."
+      }
+    },
+    "posting_file": {
+      "label": "Stellenanzeige als Datei",
+      "hint": "Stellenanzeigen verschwinden oft aus dem Netz. Verknüpfe hier die gespeicherte Anzeige, zum Beispiel als PDF: ein hochgeladenes Dokument oder eine Datei aus dem Ordner dieser Bewerbung.",
+      "none_available": "Hier kannst du die gespeicherte Stellenanzeige verknüpfen. Melde dich an, um sie hochzuladen, oder lege die Datei in den Ordner dieser Bewerbung im verbundenen Bewerbungsordner.",
+      "choose": "Datei verknüpfen",
+      "upload": "Hochladen und verknüpfen",
+      "open": "Öffnen",
+      "unlink": "Verknüpfung lösen",
+      "sources": {
+        "document": "{{name}} (hochgeladen)",
+        "folder": "{{name}} (im Ordner)"
+      },
+      "missing": "„{{name}}“ wurde nicht gefunden. Liegt die Datei noch im Ordner der Bewerbung?"
+    },
+    "sender": {
+      "title": "Absender",
+      "choice": "Absender",
+      "adapt": "Für diese Bewerbung anpassen",
+      "create_own": "Absender für diese Bewerbung eintragen",
+      "adapt_hint": "Die Vorlagen pflegst du unter „Meine Daten“. Eine angepasste Kopie gilt nur für diese Bewerbung; die Vorlage bleibt, wie sie ist.",
+      "own": "Eigener Absender dieser Bewerbung, kopiert von „{{title}}“ am {{date}}. Änderungen hier gelten nur für diese Bewerbung.",
+      "own_new": "Eigener Absender dieser Bewerbung. Änderungen hier gelten nur für diese Bewerbung.",
+      "source_changed": "„{{title}}“ wurde seit der Kopie geändert. Diese Bewerbung behält ihre Kopie.",
+      "drop_own": "Wieder die Vorlage verwenden",
+      "drop_new": "Eigenen Absender entfernen",
+      "drop_confirm": "Kopie verwerfen",
+      "confirm_drop_header": "Eigenen Absender verwerfen?",
+      "confirm_drop": "Die Änderungen am Absender dieser Bewerbung gehen verloren. Sie druckt dann wieder die Vorlage.",
+      "dropped": "Die Bewerbung verwendet wieder die Vorlage."
+    },
+    "tidy": {
+      "action": "Text aufräumen",
+      "join_action": "Text aufräumen und Zeilen zusammenführen",
+      "done": "Text aufgeräumt.",
+      "nothing": "Am Text gab es nichts aufzuräumen."
+    },
+    "invitations": {
+      "title": "Einladungen",
+      "empty": "Noch keine Einladung. Trag hier Vorstellungsgespräche und andere Termine mit dem Unternehmen ein.",
+      "add": "Einladung hinzufügen",
+      "at": "Datum und Uhrzeit",
+      "place": "Ort",
+      "other": "Anderer Ort",
+      "other_hint": "Zum Beispiel eine Adresse oder ein Raum; höchstens {{max}} Zeichen.",
+      "no_date": "Termin offen",
+      "remove": "Einladung {{when}} löschen",
+      "confirm_remove_header": "Einladung löschen?",
+      "confirm_remove": "Die Einladung „{{when}}“ wirklich löschen?",
+      "places": {
+        "company": "Firmenstandort",
+        "company_in": "Firmenstandort {{city}}",
+        "online": "Online",
+        "other": "Anderer Ort"
+      }
+    }
+  },
+  "preview": {
+    "title": "PDF-Vorschau",
+    "retry": "Erneut versuchen",
+    "close": "Vorschau schließen",
+    "zoom_in": "Vergrößern",
+    "zoom_out": "Verkleinern",
+    "rendering": "Vorschau wird erstellt",
+    "empty": "Das Dokument ist noch leer. Sobald du Inhalte einträgst, erscheint hier das PDF.",
+    "failed": "Die Vorschau konnte nicht erstellt werden.",
+    "page": "Seite {{page}} von {{pages}}",
+    "pages": "Seiten des Dokuments",
+    "share": "PDF teilen",
+    "download": "PDF herunterladen",
+    "resize": "Breite der Vorschau ändern",
+    "zoom_level": "{{zoom}} % der Breite der Vorschau",
+    "zoom_of_width": "der Breite der Vorschau",
+    "controls": "Steuerung der Vorschau"
+  },
+  "documents": {
+    "toolbar": "Bearbeiten",
+    "required_fields": "Bitte alle Pflichtfelder ausfüllen.",
+    "pdf_created": "„{{file}}“ wurde erstellt.",
+    "sender": {
+      "active": "Absender: {{title}}.",
+      "missing": "Noch kein Absender angelegt.",
+      "link": "Unter „Meine Daten“ anlegen"
+    },
+    "actions": {
+      "undo": "Rückgängig",
+      "redo": "Wiederherstellen",
+      "pdf": "PDF herunterladen"
+    },
+    "download": {
+      "cover_letter": "Anschreiben als PDF",
+      "motivation_letter": "Motivationsschreiben als PDF",
+      "cv": "Lebenslauf als PDF",
+      "all": "Alle Dokumente als einzelne PDFs",
+      "combined": "Alle Dokumente in einer PDF",
+      "extra_letter": "Dieses Schreiben als PDF"
+    },
+    "save_state": {
+      "saved": "Gespeichert",
+      "pending": "Speichert …",
+      "saving": "Speichert …",
+      "failed": "Nicht gespeichert"
+    },
+    "nothing_to_download": "Es gibt noch kein Dokument mit Inhalt.",
+    "pdfs_created": "{{count}} PDFs erstellt: {{documents}}.",
+    "kind": {
+      "cover-letter": "Anschreiben",
+      "motivation-letter": "Motivationsschreiben",
+      "cv": "Lebenslauf"
+    },
+    "required_in": {
+      "job": "Im Tab „Stelle“ fehlt noch eine Angabe. Das Feld ist markiert.",
+      "cover-letter": "Im Anschreiben fehlt noch eine Angabe. Das Feld ist markiert.",
+      "motivation-letter": "Im Motivationsschreiben fehlt noch eine Angabe. Das Feld ist markiert.",
+      "tracking": "Im Tab „Status“ fehlt noch eine Angabe. Das Feld ist markiert."
+    },
+    "combined_created": "„{{file}}“ wurde erstellt: {{documents}}.",
+    "required_field": "„{{field}}“ fehlt noch.",
+    "doubts": {
+      "header": "Wirklich so herunterladen?",
+      "message": "Bevor das Dokument rausgeht:",
+      "accept": "Trotzdem herunterladen",
+      "company": {
+        "cover-letter": "Das Anschreiben nennt noch „{{name}}“, das Unternehmen einer anderen Bewerbung.",
+        "motivation-letter": "Das Motivationsschreiben nennt noch „{{name}}“, das Unternehmen einer anderen Bewerbung."
+      },
+      "job": {
+        "cover-letter": "Das Anschreiben nennt noch „{{name}}“, die Stelle einer anderen Bewerbung.",
+        "motivation-letter": "Das Motivationsschreiben nennt noch „{{name}}“, die Stelle einer anderen Bewerbung."
+      },
+      "address": "Die Anschrift des Unternehmens hat keine Straße oder keinen Ort."
+    },
+    "mark_applied": "Als beworben markieren",
+    "marked_applied": "Status auf „Beworben“ gesetzt, mit heutigem Datum."
+  },
+  "contact_data": {
+    "section_title": "Absender",
+    "hint": "Name und Kontaktdaten stehen auf jedem Dokument. Jede Bewerbung wählt ihren Absender selbst und kann ihn anpassen; neue Bewerbungen bekommen den Standard.",
+    "active": "Standard",
+    "use": "Als Standard",
+    "use_named": "„{{title}}“ als Standard für neue Bewerbungen",
+    "actions": "Aktionen für {{title}}",
+    "new": "Neuer Absender",
+    "empty": "Noch kein Absender angelegt.",
+    "import": "Absender importieren",
+    "activated": "„{{title}}“ ist jetzt der Standard für neue Bewerbungen.",
+    "saved": "Absender „{{title}}“ gespeichert.",
+    "overwritten": "Absender „{{title}}“ gespeichert.",
+    "deleted": "Absender gelöscht.",
+    "imported": "Absender „{{title}}“ importiert.",
+    "confirm_delete": "Absender „{{title}}“ wirklich löschen?",
+    "confirm_delete_header": "Absender löschen?",
+    "chosen_first": "„{{title}}“ ist jetzt der Standard-Absender für neue Bewerbungen.",
+    "choose_other": "Anderen wählen"
+  },
+  "assistant": {
+    "from_posting": "Aus Stellenanzeige anlegen",
+    "draft": "Anschreiben vom Assistenten entwerfen",
+    "documents": "PDFs in den Bewerbungsordner schreiben",
+    "started": "Der Assistent arbeitet daran. Du kannst weiterarbeiten.",
+    "failed": "Der Assistent konnte das nicht erledigen: {{error}}",
+    "done": {
+      "prepare": "Bewerbung für {{company}} angelegt, mit Ausschreibung und Entwurf des Anschreibens. Hinweise zum Entwurf liegen im Ordner.",
+      "draft": "Entwurf des Anschreibens fertig. Hinweise zum Entwurf liegen im Bewerbungsordner.",
+      "documents": "{{count}} PDFs in den Bewerbungsordner geschrieben."
+    },
+    "posting_dialog": {
+      "header": "Bewerbung aus Stellenanzeige",
+      "hint": "Füge den Link zur Stellenanzeige ein oder ihren Text. Der Assistent legt im Bewerbungsordner einen Ordner mit Ausschreibung an, füllt Stelle und Unternehmen aus und entwirft das Anschreiben. Lies den Entwurf danach in Ruhe durch.",
+      "posting": "Link oder Text der Stellenanzeige",
+      "start": "Assistent starten"
+    }
+  },
+  "folder": {
+    "section_title": "Bewerbungsordner",
+    "hint": "Verbinde den Ordner, in dem deine Bewerbungen liegen. Jede Bewerbung kommt als „application-manager.json“ in einen Unterordner ihres Unternehmens, Lebenslauf, Absender, Foto und Unterschrift als „stammdaten.json“ in den Ordner selbst. So können andere Werkzeuge damit arbeiten, und was sie dort ändern, übernimmt die App. Die neuere Seite gewinnt.",
+    "unsupported": "Dieser Browser kann keine Ordner verbinden. Nutze dafür Chrome, Edge, Vivaldi oder einen anderen Chromium-Browser.",
+    "connect": "Ordner verbinden",
+    "access_needed": "Verbunden mit „{{name}}“. Der Browser fragt nach einem Neustart wieder nach dem Zugriff.",
+    "grant_access": "Zugriff erlauben",
+    "connected": "Verbunden mit „{{name}}“. Änderungen werden automatisch abgeglichen.",
+    "last_sync": "Zuletzt abgeglichen am {{time}}.",
+    "sync": "Jetzt abgleichen",
+    "change": "Anderen Ordner wählen",
+    "disconnect": "Trennen",
+    "synced": "Ordner abgeglichen: {{imported}} übernommen, {{written}} geschrieben.",
+    "indicator": {
+      "synced": "Bewerbungsordner abgeglichen.",
+      "synced_short": "Abgeglichen",
+      "syncing": "Bewerbungsordner wird abgeglichen …",
+      "syncing_short": "Abgleich …",
+      "failed": "Der letzte Abgleich mit dem Bewerbungsordner ist fehlgeschlagen.",
+      "failed_short": "Fehler",
+      "access": "Der Browser braucht wieder Zugriff auf den Bewerbungsordner.",
+      "access_short": "Zugriff",
+      "off": "",
+      "off_short": "",
+      "last": "Zuletzt {{time}}."
+    },
+    "failed": "Der letzte Abgleich ist fehlgeschlagen. Prüfe, ob der Ordner noch da ist, und gleiche erneut ab.",
+    "location": {
+      "label": "Ordner der Bewerbung im Bewerbungsordner",
+      "none": "Noch nicht abgeglichen"
+    },
+    "move": {
+      "header": "Ordner der Bewerbung ändern",
+      "new": "Neuer Ordner (Unternehmen/Stelle)",
+      "existing": "Vorhandener Ordner",
+      "choose": "Ordner wählen",
+      "confirm": "Verschieben",
+      "open": "In anderen Ordner verschieben …",
+      "done": "Bewerbung verschoben nach „{{path}}“.",
+      "current_label": "Liegt jetzt in:",
+      "target_label": "Neuer Ort:"
+    }
+  },
+  "backup": {
+    "section_title": "Vollständige Sicherung",
+    "hint": "Sichert alle Bewerbungen, den Lebenslauf, die Absender, die Unterschrift und das Bewerbungsbild in einer Datei. Vor dem Import siehst du, was dazukommt und was ersetzt wird.",
+    "export": "Sicherung exportieren",
+    "import": "Sicherung importieren",
+    "imported": "Sicherung importiert (neue Bewerbungen: {{applications}}, neue Absender: {{contactData}}).",
+    "import_undone": "Import zurückgenommen.",
+    "nothing_new": "Die Sicherung enthält nichts, was nicht schon vorhanden ist.",
+    "confirm": {
+      "header": "Sicherung importieren?",
+      "message": "„{{file}}“ ändert Folgendes:",
+      "accept": "Importieren",
+      "replaces_cv": "Der Lebenslauf wird ersetzt.",
+      "adds_cv": "Der Lebenslauf wird übernommen.",
+      "replaces_photo": "Das Bewerbungsbild wird ersetzt.",
+      "adds_photo": "Das Bewerbungsbild wird übernommen.",
+      "replaces_signature": "Die Unterschrift wird ersetzt.",
+      "adds_signature": "Die Unterschrift wird übernommen.",
+      "adds_applications": "Neue Bewerbungen: {{count}}",
+      "adds_contact_data": "Neue Absender: {{count}}",
+      "skips": "Schon vorhanden und übersprungen: {{count}}",
+      "adds_status_table": "Eigene Felder und Vorlagen der Statustabelle werden übernommen.",
+      "adds_document_kinds": "Eigene Dokumentarten werden übernommen."
+    }
+  },
+  "letter": {
+    "change_salutation": "Anrede ändern",
+    "salutation": "Anrede",
+    "recipients": {
+      "title": "Empfänger und Anrede",
+      "empty": "Ohne Empfänger wird die Ansprechperson oder „Sehr geehrte Damen und Herren“ verwendet.",
+      "add": "Empfänger hinzufügen",
+      "remove": "Empfänger {{n}} entfernen",
+      "gender": "Anrede",
+      "gender_f": "Frau",
+      "gender_m": "Herr",
+      "name": "Nachname",
+      "recipient_n": "Empfänger {{n}}",
+      "confirm_remove_header": "Empfänger löschen?",
+      "confirm_remove": "Empfänger „{{name}}“ wirklich löschen?"
+    },
+    "custom_salutation": {
+      "label": "Eigene Anrede (optional)",
+      "hint": "Zum Beispiel „Liebes Recruiting-Team,“. Ersetzt die Anrede, die aus den Empfängern entsteht."
+    },
+    "body": {
+      "title": "Text",
+      "hint": "Absätze mit einer Leerzeile trennen."
+    },
+    "closing": {
+      "label": "Grußformel"
+    },
+    "signature": {
+      "alt": "Deine Unterschrift",
+      "missing": "Ohne Unterschrift.",
+      "add": "Unter „Meine Daten“ hinzufügen"
+    },
+    "salutation_done": "Fertig",
+    "foreign_company": "Der Text nennt „{{name}}“ ({{count}}×), das Unternehmen einer anderen Bewerbung.",
+    "foreign_company_show": "Im Text zeigen",
+    "foreign_job": "Der Text nennt „{{name}}“ ({{count}}×), die Stelle einer anderen Bewerbung."
+  },
+  "cover_letter": {
+    "address": {
+      "title": "Anschrift",
+      "change": "Anschrift ändern",
+      "done": "Fertig",
+      "empty": "Noch keine Anschrift."
+    },
+    "body": {
+      "label": "Inhalt des Anschreibens"
+    },
+    "subject": {
+      "title": "Betreff",
+      "label": "Betreff",
+      "hint": "Leer lassen für „{{subject}}“."
+    }
+  },
+  "motivation_letter": {
+    "heading": {
+      "title": "Überschrift",
+      "label": "Überschrift",
+      "hint": "Zum Beispiel „Was mich an dieser Stelle begeistert“."
+    },
+    "body": {
+      "label": "Inhalt des Motivationsschreibens"
+    }
+  },
+  "cv": {
+    "type_label": "Lebenslauf",
+    "kind": {
+      "header": "Name & Beruf",
+      "photo": "Bewerbungsbild",
+      "contact": "Kontakt",
+      "rule": "Trennlinie",
+      "text": "Text",
+      "timeline": "Zeitleiste",
+      "skills": "Fähigkeiten",
+      "levels": "Liste mit Stufen",
+      "list": "Liste"
+    },
+    "add": {
+      "label": "Block hinzufügen",
+      "kind": {
+        "header": "Name & Beruf hinzufügen",
+        "photo": "Bewerbungsbild hinzufügen",
+        "contact": "Kontakt hinzufügen",
+        "rule": "Trennlinie hinzufügen",
+        "text": "Text hinzufügen",
+        "timeline": "Zeitleiste hinzufügen",
+        "skills": "Fähigkeiten hinzufügen",
+        "levels": "Liste mit Stufen hinzufügen",
+        "list": "Liste hinzufügen"
+      }
+    },
+    "block": {
+      "tools": "Werkzeuge des Blocks",
+      "move": "Block verschieben",
+      "edit": "Im Formular bearbeiten",
+      "more": "Einstellungen des Blocks",
+      "hidden": "Ausgeblendet",
+      "width_edge": "Breite ändern",
+      "empty": "{{kind}}, noch leer",
+      "edit_named": "{{kind}} bearbeiten",
+      "select_hint": "Klicke auf einen Block des Lebenslaufs, um ihn zu bearbeiten."
+    },
+    "format": {
+      "label": "Formatierung",
+      "bold": "Fett",
+      "italic": "Kursiv",
+      "underline": "Unterstrichen",
+      "bold_letter": "F",
+      "italic_letter": "K",
+      "underline_letter": "U"
+    },
+    "field": {
+      "heading": "Überschrift",
+      "text": "Text",
+      "item": "Punkt",
+      "category": "Kategorie",
+      "skills": "Fähigkeiten",
+      "label": "Bezeichnung",
+      "level": "Stufe",
+      "level_n": "Stufe {{n}} von 5"
+    },
+    "fixed": {
+      "no_sender": "Name und Beruf kommen aus deinem Absender.",
+      "no_photo": "Noch kein Bewerbungsbild hinterlegt.",
+      "no_contact": "Die Kontaktdaten kommen aus deinem Absender.",
+      "master_data": "Unter „Meine Daten“ eintragen"
+    },
+    "entry": {
+      "add": "Eintrag hinzufügen",
+      "add_category": "Kategorie hinzufügen",
+      "add_item": "Punkt hinzufügen",
+      "move": "{{name}} verschieben (ziehen oder Pfeiltasten)"
+    },
+    "menu": {
+      "width": "Breite",
+      "third": "Ein Drittel der Seite",
+      "half": "Die halbe Seite",
+      "two_thirds": "Zwei Drittel der Seite",
+      "full": "Ganz",
+      "position": "Position",
+      "align": {
+        "left": "Links",
+        "center": "Mitte",
+        "right": "Rechts"
+      },
+      "font_size": "Schriftgröße",
+      "smaller": "Kleiner",
+      "larger": "Größer",
+      "reset_size": "{{size}} %, auf 100 % zurücksetzen",
+      "text_align": "Ausrichtung",
+      "distribute": "Spalten gleichmäßig verteilen",
+      "row_up": "Eine Zeile nach oben",
+      "row_down": "Eine Zeile nach unten",
+      "own_row": "In eigene Zeile setzen",
+      "tint": "Spalte farbig hinterlegen",
+      "untint": "Spalte nicht mehr hinterlegen",
+      "hide": "Ausblenden",
+      "show": "Einblenden",
+      "remove": "Block entfernen"
+    },
+    "look": {
+      "label": "Aussehen",
+      "reset_size": "{{size}} pt, auf 11 pt zurücksetzen",
+      "arrangement": "Anordnung",
+      "template": {
+        "classic": "Klassisch",
+        "sidebar": "Seitenleiste",
+        "two-columns": "Zweispaltig"
+      }
+    },
+    "form": {
+      "label": "Block bearbeiten",
+      "items": "Punkte",
+      "done": "Fertig"
+    },
+    "timeline": {
+      "entry_n": "Eintrag {{n}}",
+      "item_n": "Punkt {{n}}"
+    },
+    "skills": {
+      "category_n": "Kategorie {{n}}"
+    },
+    "import": {
+      "label": "Lebenslauf importieren",
+      "confirm": "Der Lebenslauf wird durch die Datei ersetzt. Mit „Rückgängig“ kannst du das zurücknehmen.",
+      "accept": "Ersetzen",
+      "done": "Lebenslauf importiert.",
+      "confirm_header": "Lebenslauf ersetzen?"
+    },
+    "remove": {
+      "block": {
+        "header": "Block entfernen?",
+        "message": "{{name}} wirklich entfernen?"
+      },
+      "entry": {
+        "header": "Eintrag löschen?",
+        "message": "Eintrag „{{name}}“ wirklich löschen?"
+      },
+      "category": {
+        "header": "Kategorie löschen?",
+        "message": "Kategorie „{{name}}“ wirklich löschen?"
+      },
+      "point": {
+        "header": "Punkt löschen?",
+        "message": "Punkt „{{name}}“ wirklich löschen?"
+      }
+    },
+    "context": {
+      "copy": "Kopieren",
+      "cut": "Ausschneiden"
+    },
+    "zoom": {
+      "readable": "Lesegröße",
+      "whole_page": "Ganze Seite zeigen"
+    },
+    "variants": {
+      "label": "Vorlage",
+      "standard": "Standard",
+      "actions": "Aktionen für die Vorlage",
+      "hint": "Vorlagen sind Lebensläufe für alle Bewerbungen. Jede Bewerbung wählt eine und kann sie für sich anpassen.",
+      "add": "Neue Vorlage als Kopie",
+      "add_header": "Neue Vorlage",
+      "add_hint": "Die neue Vorlage beginnt als Kopie von „{{title}}“.",
+      "title": "Name der Vorlage",
+      "title_hint": "Zum Beispiel „Führung“ oder „Teilzeit“.",
+      "rename_header": "Vorlage umbenennen",
+      "added": "Vorlage „{{title}}“ angelegt.",
+      "deleted": "Vorlage „{{title}}“ gelöscht.",
+      "confirm_delete_header": "Vorlage löschen?",
+      "confirm_delete": "Vorlage „{{title}}“ löschen? Bewerbungen, die sie nutzen, drucken danach den Standard-Lebenslauf.",
+      "standard_hint": "„Standard“ bleibt immer bestehen und behält ihren Namen.",
+      "page_title": "Lebenslauf · {{title}}"
+    },
+    "own": {
+      "title": "Lebenslauf · {{application}}",
+      "missing": "Diese Bewerbung hat keine eigene Fassung des Lebenslaufs.",
+      "back": "Zurück zur Bewerbung"
+    },
+    "list": {
+      "label": "Blöcke des Lebenslaufs",
+      "up": "„{{kind}}“ nach oben",
+      "down": "„{{kind}}“ nach unten",
+      "page_view": "Als Seite zeigen",
+      "list_view": "Als Liste zeigen"
+    }
+  },
+  "master_data": {
+    "usage_cleared": "Kein Absender ist mehr Standard.",
+    "confirm_discard": "Es gibt ungespeicherte Änderungen am Absender. Trotzdem verwerfen?",
+    "form": {
+      "new_title": "Neuer Absender",
+      "edit_title": "Absender bearbeiten",
+      "title": "Bezeichnung",
+      "title_hint": "Zum Beispiel „Privat“. Nur für dich, erscheint nicht im PDF.",
+      "name": "Vollständiger Name",
+      "job_title": "Berufsbezeichnung",
+      "job_title_hint": "Erscheint im Lebenslauf unter dem Namen.",
+      "street": "Straße und Hausnummer",
+      "city": "PLZ und Ort",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "urls": "Links",
+      "url_n": "Link {{n}}",
+      "add_url": "Link hinzufügen",
+      "confirm_remove_url_header": "Link löschen?",
+      "confirm_remove_url": "Link „{{name}}“ wirklich löschen?"
+    },
+    "confirm_discard_header": "Änderungen verwerfen?"
+  },
+  "media": {
+    "updated": "Stand {{date}}"
+  },
+  "photo": {
+    "title": "Bewerbungsbild",
+    "replace_short": "Ersetzen",
+    "actions": "Weitere Aktionen für das Bewerbungsbild",
+    "none": "Noch kein Bewerbungsbild hochgeladen.",
+    "upload": "Bild hochladen",
+    "replace": "Bild ersetzen",
+    "alt": "Dein Bewerbungsbild",
+    "default_title": "Bewerbungsbild",
+    "uploaded": "Bewerbungsbild gespeichert.",
+    "deleted": "Bewerbungsbild gelöscht.",
+    "confirm_delete": "Bewerbungsbild wirklich löschen?",
+    "confirm_delete_shown": "Bewerbungsbild wirklich löschen? Es wird im Lebenslauf gezeigt.",
+    "confirm_delete_header": "Bewerbungsbild löschen?",
+    "export": "Bild herunterladen",
+    "delete": "Bild löschen"
+  },
+  "signature": {
+    "title": "Unterschrift",
+    "redraw_short": "Neu zeichnen",
+    "actions": "Weitere Aktionen für die Unterschrift",
+    "none": "Noch keine Unterschrift. Sie erscheint auf Anschreiben und Motivationsschreiben.",
+    "draw": "Unterschrift zeichnen",
+    "redraw": "Unterschrift neu zeichnen",
+    "import": "PNG oder PDF importieren",
+    "export": "Als PNG herunterladen",
+    "alt": "Unterschrift „{{title}}“",
+    "default_title": "Unterschrift",
+    "saved": "Unterschrift „{{title}}“ gespeichert.",
+    "imported": "Unterschrift „{{title}}“ importiert.",
+    "deleted": "Unterschrift gelöscht.",
+    "confirm_delete": "Unterschrift „{{title}}“ wirklich löschen?",
+    "dialog": {
+      "header": "Unterschrift zeichnen",
+      "title_label": "Name der Unterschrift",
+      "title_hint": "Zum Beispiel „Formal“. Nur für dich, erscheint nicht im PDF."
+    },
+    "pad": {
+      "label": "Zeichenfläche für die Unterschrift",
+      "hint": "Mit Maus, Stift oder Finger unterschreiben. Ohne Zeigegerät kannst du eine Unterschrift als PNG oder PDF importieren.",
+      "clear": "Leeren",
+      "save": "Unterschrift übernehmen"
+    },
+    "confirm_delete_header": "Unterschrift löschen?",
+    "delete": "Unterschrift löschen"
+  },
+  "primeng": {
+    "accept": "Ja",
+    "reject": "Nein",
+    "emptyMessage": "Keine Einträge",
+    "emptyFilterMessage": "Keine Treffer",
+    "aria": {
+      "close": "Schließen",
+      "expand": "Aufklappen",
+      "collapse": "Zuklappen",
+      "trueLabel": "An",
+      "falseLabel": "Aus",
+      "previous": "Zurückblättern",
+      "next": "Weiterblättern",
+      "firstPageLabel": "Erste Seite",
+      "prevPageLabel": "Vorherige Seite",
+      "nextPageLabel": "Nächste Seite",
+      "lastPageLabel": "Letzte Seite",
+      "pageLabel": "Seite {page}",
+      "maximizeLabel": "Maximieren",
+      "minimizeLabel": "Verkleinern"
+    }
+  },
+  "migration": {
+    "done": "Daten der bisherigen Version übernommen: {{profiles}} Profile, {{contactData}} Absender, {{images}} Bilder.",
+    "applications": "Profile in Bewerbungen umgewandelt: {{applications}} Bewerbungen. Lebenslauf: {{cv}}.",
+    "skipped_cvs": "{{count}} weitere Lebensläufe wurden nicht übernommen. Sie bleiben in der Datenbank und in Sicherungen erhalten."
+  },
+  "name_dialog": {
+    "duplicate": "Diese Stelle gibt es bei diesem Unternehmen schon.",
+    "template": "Briefe übernehmen aus",
+    "template_hint": "Optional: Anschreiben und Motivationsschreiben einer bestehenden Bewerbung als Ausgangspunkt.",
+    "needs_name": "Stelle oder Unternehmen eingeben."
+  },
+  "duplicates": {
+    "title": "Doppelte Bewerbungen",
+    "hint": "Bewerbungen auf dieselbe Stelle bei einem gleich oder ähnlich geschriebenen Unternehmen, z. B. Kopien oder Tippfehler. Beim Zusammenführen bleibt eine Bewerbung und übernimmt, was du von der anderen wählst; deren Dateien wandern in ihren Ordner, die andere wird gelöscht.",
+    "none": "Keine doppelten Bewerbungen gefunden.",
+    "merge": "Zusammenführen",
+    "merge_pair": "{{first}} und {{second}} zusammenführen",
+    "manual": "Zwei andere Bewerbungen zusammenführen",
+    "keep": "Bleibt",
+    "take_from": "Wird übernommen und gelöscht",
+    "merged": "Bewerbungen zusammengeführt zu „{{title}}“.",
+    "dialog": {
+      "header": "Bewerbungen zusammenführen",
+      "stays": "Bleibt",
+      "goes": "Wird übernommen und gelöscht",
+      "swap": "Seiten tauschen",
+      "fields": "Was gilt?",
+      "same": "Die Angaben beider Bewerbungen sind gleich.",
+      "files": "Dateien der zweiten Bewerbung",
+      "file_move": "wird übernommen",
+      "empty": "(leer)",
+      "file_same": "gleiche Datei ist schon da – die Kopie entfällt",
+      "file_rename": "anderer Inhalt – wird als „… (2)“ übernommen",
+      "whole_letter": "Ganzen Text anzeigen"
+    },
+    "fields": {
+      "posting": {
+        "job": "Stellenbezeichnung",
+        "companyName": "Unternehmen",
+        "contactPerson": "Ansprechperson",
+        "companyStreet": "Straße",
+        "companyCity": "PLZ und Ort",
+        "recipients": "Empfänger",
+        "language": "Sprache"
+      },
+      "coverLetter": "Anschreiben",
+      "motivationLetter": "Motivationsschreiben",
+      "tracking": {
+        "status": "Status",
+        "unsolicited": "Initiativ",
+        "recruiter": "Personalvermittlung",
+        "location": "Arbeitsort",
+        "appliedOn": "Beworben am",
+        "confirmedOn": "Bestätigt am",
+        "invitedOn": "Eingeladen am",
+        "lastContactOn": "Letzter Kontakt",
+        "source": "Gefunden über",
+        "postingUrl": "Stellenanzeige",
+        "salary": "Gehalt oder Tarif",
+        "notes": "Notizen",
+        "feedback": "Feedback",
+        "reapply": "Erneut bewerben",
+        "offeredOn": "Zusage am",
+        "rejectedOn": "Absage am"
+      }
+    }
+  },
+  "admin": {
+    "title": "Admin",
+    "hint": "Werkzeuge für den eigenen Gebrauch. Diesen Bereich gibt es nur im lokalen Build; im öffentlichen Produkt ist er nicht enthalten."
+  },
+  "account": {
+    "title": "Konto und Synchronisierung",
+    "hint": "Mit einem Konto liegen deine Daten auf dem Server und sind auf allen deinen Geräten gleich. Die App funktioniert weiter offline; Änderungen gehen raus, sobald wieder Netz da ist. Ohne Konto bleibt alles auf diesem Gerät.",
+    "name": "Name",
+    "email": "E-Mail-Adresse",
+    "password": "Passwort",
+    "sign_in": "Anmelden",
+    "sign_up": "Konto anlegen",
+    "magic_link": "Link per Mail senden",
+    "to_sign_up": "Noch kein Konto? Konto anlegen",
+    "to_sign_in": "Schon ein Konto? Anmelden",
+    "code": "Code aus der Authenticator-App",
+    "verify": "Bestätigen",
+    "signed_in": "Angemeldet als {{email}}.",
+    "syncing": "Wird synchronisiert …",
+    "offline": "Server gerade nicht erreichbar; Änderungen werden später übertragen.",
+    "last_sync": "Zuletzt synchronisiert am {{time}}.",
+    "sync": "Jetzt synchronisieren",
+    "sign_out": "Abmelden",
+    "check_mail": "Wir haben eine Mail an {{email}} geschickt. Folge dem Link darin.",
+    "conflicts": "{{count}} Änderung(en) dieses Geräts waren älter als die auf dem Server und wurden als Kopie aufbewahrt.",
+    "conflict_copies": "{{count}} ältere Fassung(en) dieses Geräts sind als Kopie aufbewahrt. Sie entstehen, wenn dieselbe Bewerbung auf zwei Geräten geändert wurde; es gilt die neuere Fassung.",
+    "passkey_sign_in": "Mit Passkey anmelden",
+    "passkeys": "Passkeys",
+    "passkeys_hint": "Mit einem Passkey meldest du dich per Fingerabdruck, Gesicht oder Geräte-PIN an, ohne Passwort.",
+    "passkey_add": "Passkey hinzufügen",
+    "passkey_default_name": "Passkey",
+    "passkey_delete": "Passkey „{{name}}“ löschen",
+    "passkeys_none": "Noch keine Passkeys.",
+    "passkey_added": "Passkey hinzugefügt.",
+    "signed_in_short": "Angemeldet.",
+    "export_title": "Daten exportieren",
+    "conflicts_clear": "Kopien verwerfen",
+    "conflicts_clear_header": "Ältere Fassungen verwerfen?",
+    "conflicts_clear_confirm": "{{count}} ältere Fassung(en) dieses Geräts werden gelöscht. Deine Bewerbungen bleiben, wie sie sind: Es sind nur Kopien von Ständen, die auf einem anderen Gerät inzwischen geändert wurden.",
+    "conflicts_cleared": "Ältere Fassungen verworfen."
+  },
+  "agent": {
+    "title": "KI-Agent",
+    "hint": "Verbinde deinen eigenen KI-Agenten (z. B. Claude) über MCP mit deinen Daten. Er kann alles lesen, aber nichts selbst ändern: Seine Vorschläge erscheinen hier und werden erst übernommen, wenn du sie annimmst.",
+    "suggestions": "Vorschläge",
+    "no_suggestions": "Keine offenen Vorschläge.",
+    "missing": "Diese Bewerbung gibt es auf diesem Gerät nicht (mehr).",
+    "no_change": "Der Vorschlag entspricht schon dem aktuellen Stand.",
+    "accept": "Übernehmen",
+    "reject": "Ablehnen",
+    "accepted": "Vorschlag übernommen.",
+    "refresh": "Vorschläge neu laden",
+    "tokens": "Zugangsschlüssel",
+    "token": "Neuer Zugangsschlüssel",
+    "token_once": "Kopiere den Schlüssel jetzt und trage ihn in deinem Agenten ein. Er wird nicht noch einmal angezeigt.",
+    "copy": "Kopieren",
+    "done": "Fertig",
+    "last_used": "zuletzt genutzt am {{time}}",
+    "never_used": "noch nie genutzt",
+    "revoke": "Schlüssel „{{name}}“ löschen",
+    "token_name": "Name des Schlüssels",
+    "token_name_placeholder": "z. B. Claude Code am Mac",
+    "create": "Schlüssel anlegen",
+    "section": {
+      "meta": "Titel",
+      "posting": "Stellenanzeige",
+      "coverLetter": "Anschreiben",
+      "motivationLetter": "Motivationsschreiben",
+      "tracking": "Status und Verlauf",
+      "data": "Lebenslauf"
+    },
+    "connections": "Verbundene Apps",
+    "connections_none": "Noch keine App über OAuth verbunden. Füge in claude.ai oder Claude Desktop einen eigenen Konnektor mit dieser Adresse hinzu:",
+    "connected_since": "seit {{date}}",
+    "disconnect": "„{{name}}“ trennen",
+    "before": "Bisheriger Inhalt",
+    "connector_url": "Adresse für den Konnektor",
+    "copy_url": "Adresse kopieren",
+    "copied": "Kopiert"
+  },
+  "billing": {
+    "title": "Abo",
+    "free": "Du nutzt den kostenlosen Plan: bis zu {{max}} Bewerbungen auf dem Server, ohne eigenen KI-Agenten; Dokumente nur im Bewerbungsordner auf deinem Gerät.",
+    "canceled": "Dein Abo ist beendet.",
+    "manage": "Abo verwalten",
+    "limited": "{{count}} neue Bewerbung(en) bleiben nur auf diesem Gerät, bis du mehr Platz hast (Abo oder Bewerbungen löschen).",
+    "paid": "Dein Abo „{{plan}}“ ist aktiv.",
+    "paid_until": "Dein Abo „{{plan}}“ ist aktiv; nächste Abrechnung am {{date}}.",
+    "storage": "Speicher für Dokumente auf dem Server",
+    "storage_none": "Im kostenlosen Plan liegen Dokumente nicht auf dem Server. Verbinde einen Bewerbungsordner, dann kommen sie dorthin.",
+    "plans": {
+      "standard": {
+        "name": "Standard",
+        "text": "unbegrenzt viele Bewerbungen, eigener KI-Agent, {{space}} für Dokumente auf dem Server.",
+        "monthly": "Standard monatlich",
+        "yearly": "Standard jährlich"
+      },
+      "plus": {
+        "name": "Plus",
+        "text": "alles aus Standard und {{space}} für Dokumente auf dem Server.",
+        "monthly": "Plus monatlich",
+        "yearly": "Plus jährlich"
+      }
+    },
+    "change": {
+      "plus": "Zu Plus wechseln",
+      "standard": "Zu Standard wechseln",
+      "plus_header": "Zu Plus wechseln?",
+      "plus_confirm": "Plus gilt ab sofort, im selben Abrechnungszeitraum wie bisher. Den Unterschied für den Rest des Zeitraums berechnet der Zahlungsanbieter gleich anteilig.",
+      "standard_header": "Zu Standard wechseln?",
+      "standard_confirm": "Standard gilt ab sofort, und der Zahlungsanbieter schreibt den Unterschied anteilig gut. Standard hat weniger Platz für Dokumente: Liegen schon mehr auf dem Server, bleiben sie lesbar, aber neue lassen sich erst wieder hochladen, wenn Platz ist.",
+      "plus_done": "Dein Abo ist jetzt Plus.",
+      "standard_done": "Dein Abo ist jetzt Standard."
+    }
+  },
+  "stored_documents": {
+    "title": "Dokumente",
+    "hint": "Ausschreibung, versendete Unterlagen, Antworten des Unternehmens: Hochgeladene Dokumente liegen auf dem Server und sind auf allen deinen Geräten da. Wie viel Platz du hast, hängt von deinem Abo ab.",
+    "empty": "Noch keine Dokumente.",
+    "upload": "Dokument hochladen",
+    "download": "„{{name}}“ herunterladen",
+    "delete": "„{{name}}“ löschen",
+    "offline": "Dokumente brauchen eine Verbindung zum Server.",
+    "uploaded": "„{{name}}“ hochgeladen.",
+    "export": "Alles als ZIP exportieren",
+    "export_hint": "Alle Bewerbungen in Ordnern nach Unternehmen und Stelle, mit ihren Dokumenten und allen Daten als JSON.",
+    "confirm_delete": "„{{name}}“ endgültig löschen? Das lässt sich nicht rückgängig machen.",
+    "confirm_delete_header": "Dokument löschen",
+    "hint_folder": "Neue Dokumente kommen in den Ordner dieser Bewerbung auf deinem Gerät und belegen keinen Platz auf dem Server.",
+    "in_folder": "Im Bewerbungsordner",
+    "on_server": "Auf dem Server",
+    "open": "„{{name}}“ öffnen",
+    "add_to_folder": "Dokument hinzufügen",
+    "saved": "„{{name}}“ im Ordner der Bewerbung gespeichert.",
+    "confirm_delete_folder": "„{{name}}“ aus dem Ordner der Bewerbung löschen? Die Datei ist dann auch auf deinem Gerät weg.",
+    "no_space": "Mit dem kostenlosen Plan liegen Dokumente nicht auf dem Server. Verbinde unter Einstellungen einen Bewerbungsordner, dann kommen sie dorthin, oder schließe ein Abo ab.",
+    "nowhere": "Dokumente brauchen einen Ort: Verbinde unter Einstellungen einen Bewerbungsordner auf deinem Gerät oder melde dich an."
+  },
+  "ai": {
+    "title": "KI im Server",
+    "provider": {
+      "subscription": "KI-Aufgaben laufen über dein Claude-Abo (nur in diesem lokalen Build).",
+      "user-key": "KI-Aufgaben laufen mit deinem eigenen API-Schlüssel; Anthropic rechnet direkt mit dir ab.",
+      "platform": "KI-Aufgaben laufen über den Zugang der Plattform.",
+      "none": "Für KI-Aufgaben ist kein Anbieter eingerichtet. Du kannst deinen eigenen Agenten verbinden (siehe KI-Agent)."
+    },
+    "key_hint": "Hinterlege deinen eigenen Anthropic-API-Schlüssel. Er wird verschlüsselt gespeichert und nie wieder angezeigt.",
+    "key": "Anthropic-API-Schlüssel",
+    "save_key": "Schlüssel speichern",
+    "key_stored": "Eigener Schlüssel hinterlegt (…{{last4}}).",
+    "delete_key": "Schlüssel löschen",
+    "draft": "Anschreiben mit KI vorbereiten",
+    "draft_ready": "Der Entwurf ist fertig.",
+    "drafting": "Die KI schreibt den Entwurf … Das dauert etwa eine Minute.",
+    "suggestion": {
+      "header": "Vorschlag der KI",
+      "pending": "Für diese Bewerbung liegt ein Vorschlag vor.",
+      "pending_many": "Für diese Bewerbung liegen {{count}} Vorschläge vor.",
+      "show": "Ansehen",
+      "notes": "Hinweise",
+      "before": "Bisheriger Inhalt",
+      "empty": "(leer)",
+      "accept": "Übernehmen",
+      "reject": "Verwerfen",
+      "later": "Später entscheiden",
+      "accepted": "Übernommen. Mit „Rückgängig“ holst du den bisherigen Text zurück.",
+      "rejected": "Vorschlag verworfen."
+    }
+  },
+  "inbox": {
+    "title": "Mail-Posteingang",
+    "check": "Jetzt prüfen",
+    "unavailable": "Der Posteingang ist nicht erreichbar: Ist die API mit ADMIN_EMAIL und MAIL_IMAP_* gestartet und bist du als Admin angemeldet?",
+    "empty": "Keine offenen Mails.",
+    "application": "Bewerbung",
+    "follow": "Status auf „{{status}}“ setzen",
+    "file": "Als Dokument ablegen",
+    "dismiss": "Verwerfen",
+    "filed": "Mail abgelegt.",
+    "checked": "{{count}} neue Mail(s) gefunden.",
+    "kind": {
+      "acknowledgement": "Eingangsbestätigung",
+      "rejection": "Absage",
+      "invitation": "Einladung",
+      "offer": "Angebot",
+      "other": "Sonstiges",
+      "unrelated": "Ohne Bezug"
+    }
+  },
+  "connect": {
+    "title": "Verbindung zulassen",
+    "loading": "Anfrage wird geladen …",
+    "missing": "Diese Verbindungsanfrage ist unbekannt oder abgelaufen. Starte das Verbinden in der App, die zugreifen möchte, noch einmal.",
+    "sign_in_first": "„{{client}}“ möchte sich mit deinen Bewerbungen verbinden. Melde dich zuerst an.",
+    "consent_title": "Zugriff erlauben?",
+    "consent": "„{{client}}“ möchte als {{email}} auf deine Bewerbungen zugreifen. Die App kann dann:",
+    "can_read": "Bewerbungen, Lebenslauf und Absenderdaten lesen,",
+    "can_create": "neue Bewerbungen als Entwurf anlegen,",
+    "can_suggest": "Änderungen vorschlagen, die du in den Einstellungen annimmst oder ablehnst.",
+    "back_to": "Danach geht es zurück zu {{host}}. Du kannst die Verbindung jederzeit unter Einstellungen → KI-Agent trennen.",
+    "allow": "Erlauben",
+    "deny": "Ablehnen"
+  },
+  "accent": {
+    "label": "Akzentfarbe",
+    "button": "Farbe",
+    "own_color": "Eigene Farbe",
+    "shared": "Gilt für Anschreiben, Motivationsschreiben und Lebenslauf.",
+    "names": {
+      "0": "Grün (Standard)",
+      "1": "Blau",
+      "2": "Marineblau",
+      "3": "Violett",
+      "4": "Weinrot",
+      "5": "Orange",
+      "6": "Olivgrün",
+      "7": "Schiefergrau"
+    },
+    "hint_own": "Gilt für Anschreiben, Motivationsschreiben und Lebenslauf dieser Bewerbung.",
+    "hint_shared": "Die Farbe gehört zur Vorlage „{{title}}“: Sie ändert sich für alle drei Dokumente jeder Bewerbung, die diese Vorlage nutzt.",
+    "hint_template": "Gilt auch für die Briefe der Bewerbungen, die diese Vorlage nutzen.",
+    "template_changed": "Farbe der Vorlage „{{title}}“ geändert. Sie gilt für alle Bewerbungen, die diese Vorlage nutzen.",
+    "only_here": "Nur für diese Bewerbung ändern"
+  },
+  "tutorial": {
+    "progress": "Schritt {{step}} von {{count}}",
+    "steps_label": "Schritte des Tutorials",
+    "step_n": "Schritt {{step}}: {{title}}",
+    "back": "Zurück",
+    "next": "Weiter",
+    "finish": "Fertig",
+    "close": "Tutorial schließen",
+    "steps": {
+      "welcome": {
+        "title": "Willkommen bei Application Manager",
+        "text": "Hier schreibst du deine Bewerbungen und behältst im Blick, wie jede steht. Diese Tour zeigt dir die Bereiche der App. Solange du noch keine Bewerbung hast, siehst du dabei drei Beispiele; sie verschwinden, wenn du die Tour schließt. Neu starten kannst du sie in den Einstellungen."
+      },
+      "master_data": {
+        "title": "Zuerst: wer du bist",
+        "text": "Unter „Meine Daten“ legst du deinen Absender an: Name, Anschrift und Kontakt. Er steht im Kopf jedes Dokuments; ohne ihn entsteht kein PDF. Auch dein Bewerbungsbild und deine Unterschrift kommen hierher."
+      },
+      "cv": {
+        "title": "Dein Lebenslauf",
+        "text": "Den Lebenslauf bearbeitest du direkt auf der Seite: Klicke in einen Text und schreibe. Blöcke kannst du hinzufügen, verschieben und nebeneinanderstellen. Er gilt für alle Bewerbungen; für eine einzelne kannst du ihn später anpassen."
+      },
+      "application": {
+        "title": "Eine Bewerbung anlegen",
+        "text": "Das ist die Liste deiner Bewerbungen. „Neue Bewerbung“ (am Handy das runde Plus) fragt nach Unternehmen und Stelle. In der Bewerbung schreibst du Anschreiben und Motivationsschreiben; die Anrede entsteht aus den Empfängern. Gespeichert wird von selbst."
+      },
+      "pdf": {
+        "title": "Vom Text zum PDF",
+        "text": "Aus jedem Dokument entsteht ein fertiges PDF. Auf einem breiten Bildschirm steht es neben dem Text, wenn die PDF-Vorschau eingeschaltet ist; am Handy öffnest du sie über „PDF-Vorschau öffnen“. „PDF herunterladen“ gibt dir ein Dokument oder alle auf einmal. Nennt ein kopierter Brief noch ein anderes Unternehmen, warnt dich die App vorher."
+      },
+      "status": {
+        "title": "Den Überblick behalten",
+        "text": "Die Seite „Status“ zeigt alle Bewerbungen als Tabelle. Status, Termine und Notizen änderst du direkt in der Zeile; gespeichert wird, sobald du das Feld verlässt. Ein Klick auf einen Spaltentitel sortiert, und mit den Kästchen links änderst du mehrere Bewerbungen auf einmal."
+      },
+      "status_table": {
+        "title": "Deine eigene Tabelle",
+        "text": "Über die drei Punkte rechts neben der Vorlage legst du eine eigene Vorlage an. Darin fügst du Spalten hinzu, auch eigene Felder wie „Priorität“, und ziehst Spaltentitel an eine andere Stelle; das Menü am Spaltentitel benennt um oder blendet aus. Ein Eintrag gehört immer zur Bewerbung: Beim Wechsel der Vorlage oder Ausblenden einer Spalte geht nichts verloren."
+      },
+      "status_import": {
+        "title": "Eine vorhandene Tabelle übernehmen",
+        "text": "Führst du deine Bewerbungen bisher in einer Tabellenkalkulation? Speichere sie als CSV und wähle oben „CSV importieren“. Du ordnest jede Spalte der Datei einem Feld zu; Datum und Status werden passend umgewandelt. Zeilen werden über Unternehmen und Stelle erkannt, und für unbekannte Zeilen legt die App auf Wunsch neue Bewerbungen an."
+      },
+      "account": {
+        "title": "Auf mehreren Geräten",
+        "text": "Ohne Konto bleibt alles auf diesem Gerät. Mit einem Konto unter „Konto und Synchronisierung“ sind deine Daten auf Rechner und Handy gleich. Die App funktioniert weiter ohne Netz; Änderungen werden übertragen, sobald wieder eine Verbindung da ist."
+      },
+      "folder": {
+        "title": "Der Bewerbungsordner",
+        "text": "Hier verbindest du einen Ordner deines Rechners. Die App legt darin für jede Bewerbung einen Unterordner nach Unternehmen und Stelle an und hält ihn aktuell. Lege verschickte PDFs und Antworten dazu, dann liegt alles zu einer Bewerbung an einem Ort. Das geht in Chrome, Edge und verwandten Browsern am Rechner."
+      },
+      "backup": {
+        "title": "Die Sicherung",
+        "text": "„Sicherung exportieren“ speichert alles in einer Datei: Bewerbungen, Lebenslauf, Absender, Bild und Unterschrift. Bewahre sie an einem sicheren Ort auf. Beim Import siehst du vorher, was dazukommt und was ersetzt wird; schon Vorhandenes wird übersprungen."
+      },
+      "duplicates": {
+        "title": "Doppelte Bewerbungen",
+        "text": "Gibt es zwei Bewerbungen auf dieselbe Stelle beim selben oder ähnlich geschriebenen Unternehmen, etwa nach einem Import oder durch einen Tippfehler, listet die App sie hier. „Zusammenführen“ zeigt die Unterschiede, und du wählst für jeden Teil, was gilt. Eine Bewerbung bleibt, die andere wird gelöscht."
+      },
+      "appearance": {
+        "title": "Hell, dunkel und Hilfe",
+        "text": "Unter „Darstellung“ wählst du das Farbschema. „System“ folgt deinem Gerät und wird abends mit ihm dunkel; dann werden auch die weißen Seiten der Vorschau abgedunkelt, wenn du das möchtest. Ganz unten unter „Hilfe“ startest du diese Tour neu. Viel Erfolg mit deinen Bewerbungen!"
+      },
+      "letters": {
+        "title": "Weitere Schreiben",
+        "text": "Braucht eine Bewerbung mehr als Anschreiben und Motivationsschreiben, etwa ein Kurzprofil? Im Reiter „Weitere Schreiben“ einer Bewerbung legst du beliebig viele an. Empfänger, Anrede, Grußformel und Unterschrift stehen fest; den Text schreibst du frei, auf Wunsch mit Überschriften und Aufzählungen."
+      },
+      "coach": {
+        "title": "Schreibhilfe der KI",
+        "text": "Die KI hilft dir beim Anschreiben in zwei Schritten; hier siehst du es an einem Beispiel. Du fügst die Stellenanzeige ein, die KI gleicht sie mit deinem Lebenslauf ab und gibt dir Stichpunkte: Stärken, Lücken und Tipps. Dazu notierst du eigene Stichpunkte. Erst auf Wunsch entsteht daraus ein Entwurf. Oben auf der Seite steht, ob die KI für dich aktiv ist und was dafür nötig ist."
+      }
+    }
+  },
+  "extra_letters": {
+    "label": "Schreiben",
+    "actions": "Aktionen für die weiteren Schreiben",
+    "add": "Neues Schreiben",
+    "add_header": "Neues Schreiben",
+    "rename_header": "Schreiben umbenennen",
+    "name": "Name des Schreibens",
+    "name_hint": "Steht oben rechts auf der Seite und im Dateinamen, zum Beispiel „Kurzprofil“.",
+    "empty_title": "Noch kein weiteres Schreiben",
+    "empty": "Neben Anschreiben und Motivationsschreiben kannst du hier beliebige weitere Schreiben anlegen. Empfänger, Anrede, Grußformel und Unterschrift sind wie bei jedem Brief; den Text schreibst du frei.",
+    "heading_title": "Überschrift",
+    "heading": "Überschrift (optional)",
+    "heading_hint": "Steht über der Anrede. Leer lassen, wenn das Schreiben keine braucht.",
+    "confirm_delete_header": "Schreiben löschen?",
+    "confirm_delete": "„{{title}}“ wird gelöscht. Mit „Rückgängig“ kannst du das zurücknehmen.",
+    "address_hint": "Der Empfänger gilt für alle Schreiben der Bewerbung; du änderst ihn im Reiter „Stelle“ oder im Anschreiben.",
+    "body": "Text des Schreibens",
+    "body_edit": "Text des Schreibens bearbeiten",
+    "body_hint": "Absätze mit einer Leerzeile trennen. Markdown wird dargestellt, sobald du das Feld verlässt: # Überschrift, - Aufzählung, **fett**, *kursiv*."
+  },
+  "coach": {
+    "title": "Schreibhilfe für das Anschreiben",
+    "subtitle": "Erst Impulse aus Stellenanzeige und Lebenslauf, dann auf Wunsch ein Entwurf.",
+    "posting": "Stellenanzeige",
+    "posting_hint": "Füge den Text der Anzeige ein oder übernimm ihn aus der verknüpften Datei. Die KI gleicht ihn mit dem Lebenslauf dieser Bewerbung ab und schreibt noch keinen Brief.",
+    "analyze": "Analysieren",
+    "analyze_again": "Neu analysieren",
+    "analyzing": "Die KI liest Anzeige und Lebenslauf … Das dauert etwa eine halbe Minute.",
+    "analysis_ready": "Die Analyse ist fertig.",
+    "overview": "Überblick der Analyse",
+    "strengths": "Stärken",
+    "gaps": "Lücken",
+    "distinction": "Alleinstellung",
+    "none": "Nichts gefunden.",
+    "criteria_title": "Was dein Anschreiben beantworten sollte",
+    "criteria_hint": "Notiere zu jedem Punkt deine eigenen Stichpunkte. Sie sind die Grundlage für den Entwurf und haben Vorrang vor allem, was die KI annimmt.",
+    "answer": "Deine Stichpunkte",
+    "criteria": {
+      "value": {
+        "title": "Mehrwert für das Unternehmen",
+        "question": "Welches konkrete Problem löst du für den Arbeitgeber?"
+      },
+      "skills": {
+        "title": "Kompetenzen und Belege",
+        "question": "Welche passenden Fähigkeiten und Erfahrungen bringst du mit, und womit belegst du sie?"
+      },
+      "motivation": {
+        "title": "Motivation und Bezug",
+        "question": "Warum genau diese Stelle und genau dieses Unternehmen?"
+      },
+      "culture": {
+        "title": "Kulturelle Passung",
+        "question": "Welche Arbeitsweise oder Haltung passt zum Team und zum Unternehmen?"
+      },
+      "opening": {
+        "title": "Einstieg und Rahmenbedingungen",
+        "question": "Womit steigst du ein, und welche Angaben gehören hinein (Eintrittstermin, Gehaltsvorstellung, nächster Schritt)?"
+      }
+    },
+    "draft": "Anschreiben-Entwurf erstellen",
+    "draft_hint": "Wenn du so weit bist, erstellt die KI einen Entwurf. Er kommt als Vorschlag, den du übernimmst oder verwirfst; dein Text wird nicht von selbst geändert. Mit eigenen Stichpunkten wird er persönlicher.",
+    "draft_hint_answers": "Die KI erstellt den Entwurf aus Anzeige, Lebenslauf, Analyse und deinen Stichpunkten; deine Stichpunkte haben Vorrang. Er kommt als Vorschlag, den du übernimmst oder verwirfst.",
+    "answer_for": "Deine Stichpunkte: {{title}}",
+    "example": {
+      "title": "Schreibhilfe der KI (Beispiel)",
+      "hint": "So sieht die Schreibhilfe im Reiter „Anschreiben“ einer Bewerbung aus. Anzeige, Analyse und Stichpunkte hier sind erfunden und werden nicht gespeichert.",
+      "active": "Die KI ist für dich aktiv. Du findest die Schreibhilfe im Reiter „Anschreiben“ jeder Bewerbung, direkt über dem Brief.",
+      "inactive": "Die KI ist für dich aktuell nicht aktiviert.",
+      "needed": "Die App funktioniert vollständig ohne KI. Möchtest du die Schreibhilfe nutzen, brauchst du:",
+      "need_account": "ein Konto, mit dem du angemeldet bist (Einstellungen → „Konto und Synchronisierung“), und",
+      "need_provider": "einen KI-Zugang: das Abo oder, wo angeboten, deinen eigenen Anthropic-API-Schlüssel (Einstellungen → „KI im Server“).",
+      "to_settings": "Zu den Einstellungen",
+      "only": "Das ist nur ein Beispiel. In einer echten Bewerbung startet dieser Knopf die KI."
+    },
+    "posting_text": "Text der Stellenanzeige",
+    "use_file": "Text aus der Datei übernehmen",
+    "use_file_replace_header": "Text ersetzen?",
+    "use_file_replace": "Im Feld steht schon Text. Soll er durch den Text aus „{{name}}“ ersetzt werden?",
+    "use_file_replace_accept": "Ersetzen",
+    "used_file": "Text aus „{{name}}“ übernommen.",
+    "count": "{{count}} Punkte",
+    "hint": "Tipp"
+  },
+  "app_update": {
+    "ready": "Eine neue Version ist bereit.",
+    "reload": "Neu laden",
+    "broken": "Diese Version der App ist unvollständig im Speicher. Neu laden behebt das."
+  },
+  "storage": {
+    "used": "{{used}} von {{limit}} belegt",
+    "used_unlimited": "{{used}} belegt"
+  },
+  "document_kinds": {
+    "label": "Art",
+    "create": "Neue Art …",
+    "name": "Name der Art",
+    "kind_of": "Art von „{{name}}“",
+    "builtin": {
+      "posting": "Stellenanzeige",
+      "cover-letter": "Anschreiben",
+      "motivation-letter": "Motivationsschreiben",
+      "cv": "Lebenslauf",
+      "other": "Sonstiges"
+    },
+    "uploaded_here": "Zu dieser Seite hochgeladen:",
+    "title": "Dokumentarten",
+    "hint": "Eigene Arten, etwa für weitere Schreiben wie eine Projektliste. Die festen Arten (Stellenanzeige, Anschreiben, Motivationsschreiben, Lebenslauf, Sonstiges) gibt es immer.",
+    "empty": "Noch keine eigene Art.",
+    "rename": "„{{title}}“ umbenennen",
+    "delete": "„{{title}}“ löschen",
+    "confirm_delete_header": "Dokumentart löschen?",
+    "confirm_delete": "„{{title}}“ löschen? Dokumente dieser Art gelten dann als „Sonstiges“.",
+    "added": "Dokumentart „{{title}}“ angelegt."
+  },
+  "demo": {
+    "notice": "Demo mit Beispieldaten. Alles, was du änderst, bleibt nur in diesem Browser."
+  }
+}

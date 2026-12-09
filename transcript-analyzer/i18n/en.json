@@ -1,0 +1,903 @@
+{
+  "app": {
+    "name": "Transcript Analyzer"
+  },
+  "nav": {
+    "overview": "Overview",
+    "archive": "Archive",
+    "playlists": "Playlists",
+    "settings": "Settings",
+    "back": "Back",
+    "back_to": "Back: {{page}}",
+    "main": "Main navigation",
+    "skip_to_content": "Skip to content"
+  },
+  "actions": {
+    "add": "Add",
+    "cancel": "Cancel",
+    "close": "Close",
+    "delete": "Delete",
+    "remove": "Remove",
+    "save": "Save",
+    "undo": "Undo"
+  },
+  "common": {
+    "tag_required": "Please enter a tag.",
+    "loading": "Loading …",
+    "opens_new_tab": "(opens in a new tab)"
+  },
+  "empty": {
+    "note": "Empty",
+    "no_match": "No match",
+    "missing": "Missing",
+    "never": "Never",
+    "failed": "Error"
+  },
+  "errors": {
+    "NOT_FOUND": "The entry was not found.",
+    "FILE_NOT_FOUND": "The file was not found on the server.",
+    "NO_SUMMARY": "The video has no summary yet.",
+    "INVALID_PLAYLIST_URL": "This is not a valid YouTube playlist URL.",
+    "DUPLICATE_PLAYLIST": "This playlist is already monitored.",
+    "FOLDER_UNAVAILABLE": "The app cannot reach the folder. If it was moved or renamed, choose it again in the settings.",
+    "EXPORT_FAILED": "The note could not be saved.",
+    "INVALID_CREDENTIALS": "Wrong user name or password.",
+    "TOO_MANY_ATTEMPTS": "Too many failed attempts. Please try again in 15 minutes.",
+    "AUTH_NOT_CONFIGURED": "The login is not set up on the server yet (APP_USERNAME and APP_PASSWORD_HASH).",
+    "UNAUTHENTICATED": "Please sign in again.",
+    "OFFLINE": "The app cannot be reached. Check the connection.",
+    "SERVER_FAILURE": "Something went wrong in the app. Try again later.",
+    "load": "The data could not be loaded.",
+    "load_hint_admin": {
+      "server": "The container logs say what exactly went wrong.",
+      "offline": "Check that the container is running."
+    },
+    "reload": "Load again",
+    "save": "Saving failed.",
+    "delete": "Deleting failed.",
+    "export": "Export failed.",
+    "API_KEY_MISSING": "Without your API key the app cannot summarize anything. Enter it in the settings under “AI”.",
+    "WORKER_BUSY": "The app is processing videos right now. Try again when it is done.",
+    "FORBIDDEN": "Only the admin may do that.",
+    "INVALID_USERNAME": "The name needs 2 to 32 characters: lower case letters, digits, - and _.",
+    "PASSWORD_TOO_SHORT": "The password needs at least 10 characters.",
+    "USER_EXISTS": "This user exists already.",
+    "CANNOT_DELETE_ADMIN": "The admin cannot be removed.",
+    "PROCESSING_PAUSED": "Processing is paused. Resume it in the overview.",
+    "YOUTUBE_UNREACHABLE": "YouTube did not answer. Without the list of its videos the app cannot add the playlist for new videos only. Try again in a moment.",
+    "QUOTA_EXHAUSTED": "The quota at the AI provider is still used up. Try again later.",
+    "API_KEY_INVALID": "The AI provider rejects your API key. Check it in the settings under “AI”.",
+    "OUTSIDE_WINDOW": "It is outside your time window right now. The check starts once it opens.",
+    "load_server": "The app could not load the data just now.",
+    "LAST_SUMMARY": "The last summary of a video stays. Delete the video instead."
+  },
+  "app_update": {
+    "ready": "A new version of the app is ready.",
+    "apply": "Update now",
+    "broken": "The app needs to reload to keep working.",
+    "reload": "Reload"
+  },
+  "login": {
+    "title": "Sign in",
+    "heading": "Sign in",
+    "intro": "Sign in to see your playlists and summaries. The admin of this app sets up your account.",
+    "username": "User name",
+    "password": "Password",
+    "submit": "Sign in",
+    "required": "Please enter user name and password.",
+    "admin_hint": "No account or forgot your password? Ask the admin of this app.",
+    "show_password": "Show password",
+    "hide_password": "Hide password"
+  },
+  "worker": {
+    "stage": "Step {{step}} of {{total}}: {{stage}}",
+    "stages": {
+      "download": "Downloading audio",
+      "transcribe": "Transcribing audio",
+      "summarize": "Writing the summary"
+    },
+    "check_now": "Check now",
+    "check_started": "The check has started.",
+    "line": {
+      "processing": "Processing · step {{step}}/{{total}}",
+      "checking": "Checking the playlists",
+      "idle": "Next check {{time}}",
+      "ready": "Ready",
+      "paused": "Paused, API key missing",
+      "unreachable": "App unreachable",
+      "open": "Open the overview",
+      "overdue": "Check overdue",
+      "busy": "Working for others",
+      "stopped": "Processing paused",
+      "window": "Waiting for the time window",
+      "window_at": "Time window opens {{time}}",
+      "attention": {
+        "one": "1 failed video needs you",
+        "other": "{{count}} failed videos need you"
+      },
+      "open_count": {
+        "one": "{{count}} needs you",
+        "other": "{{count}} need you"
+      },
+      "offline": "No connection",
+      "quota": {
+        "one": "1 video waits for the AI quota",
+        "other": "{{count}} videos wait for the AI quota"
+      }
+    },
+    "toggle": {
+      "pause_short": "Pause processing",
+      "resume_short": "Resume processing",
+      "pause_word": "Pause all"
+    },
+    "paused_on": "Processing is paused.",
+    "paused_off": "Processing resumed.",
+    "pause_confirm": {
+      "title": "Pause processing?",
+      "message": "New videos are neither checked nor summarized until you resume processing. A video being processed right now is still finished. Waiting videos are left for later."
+    },
+    "line_short": {
+      "processing": "Step {{step}}/{{total}}",
+      "checking": "Checking",
+      "idle": "Check {{time}}",
+      "ready": "Ready",
+      "paused": "Key missing",
+      "unreachable": "Unreachable",
+      "overdue": "Overdue",
+      "busy": "Busy",
+      "stopped": "Paused",
+      "window": "Window",
+      "window_at": "from {{time}}",
+      "attention": "{{count}} failed",
+      "offline": "Offline",
+      "quota": "Quota"
+    }
+  },
+  "health": {
+    "title": "State of processing",
+    "now": "Now",
+    "next": "Next",
+    "verdict": {
+      "ok": "All good",
+      "working": "Working",
+      "attention": "Needs you",
+      "broken": "Broken",
+      "unknown": "Unclear",
+      "setup": "Setup",
+      "offline": "No connection",
+      "waiting": "Waiting for the quota",
+      "paused": "Paused"
+    },
+    "reason": {
+      "unreachable": "The app cannot be reached. Try again later.",
+      "unreachable_admin": "The app cannot be reached. Check that the container is running.",
+      "processing": "Processing “{{title}}”.",
+      "checking": "Checking the playlists for new videos …",
+      "other_user": "The app is working for someone else right now. Your check follows after that.",
+      "api_key": "Without your API key no playlists are checked and nothing is summarized.",
+      "no_playlists": "There is no playlist yet, so nothing to check.",
+      "paused": "Processing is paused. Nothing is checked and nothing is summarized.",
+      "overdue": "The scheduled check did not start. Start it by hand.",
+      "overdue_admin": "The scheduled check did not start. Start it by hand. If that does not help, restart the container.",
+      "interrupted": "The last check was interrupted, e.g. by a restart. The next check picks up its open videos.",
+      "failed": {
+        "one": "{{count}} video of the last check failed.",
+        "other": "{{count}} videos of the last check failed."
+      },
+      "no_summary": {
+        "one": "{{count}} video has no summary.",
+        "other": "{{count}} videos have no summary."
+      },
+      "outside_window": "Outside your time window. Checks and summaries wait until it opens.",
+      "scheduled": "Nothing is open.",
+      "ready": "Nothing is open.",
+      "details_unknown": "Could not load whether any videos are open.",
+      "setup": {
+        "one": "One more step, then the app fetches the first videos.",
+        "other": "{{count}} more steps, then the app fetches the first videos."
+      },
+      "quota": {
+        "one": "Your provider’s AI quota is used up. 1 video is waiting for its summary.",
+        "other": "Your provider’s AI quota is used up. {{count}} videos are waiting for their summary."
+      },
+      "offline": "This device is offline. The state loads once it has a network again."
+    },
+    "next_at": "Check {{time}}",
+    "next_overdue": "Check overdue since {{time}}",
+    "next_paused": "Paused until your API key is saved.",
+    "next_resume": "Carries on only after you resume.",
+    "next_no_playlists": "As soon as a playlist is added.",
+    "next_after_work": "Starts when the current work is done.",
+    "next_unknown": "No check scheduled.",
+    "next_window": "From {{time}}, when your time window opens.",
+    "next_window_unknown": "As soon as your time window opens.",
+    "change_window": "Change time window",
+    "also_open": {
+      "one": "1 failed video is also waiting for you.",
+      "other": "{{count}} failed videos are also waiting for you."
+    },
+    "known_open": {
+      "one": "1 failed video is waiting for you.",
+      "other": "{{count}} failed videos are waiting for you."
+    },
+    "summarize_missing": "Create all missing summaries",
+    "show_failures": "Show failures",
+    "quota_checked": "Still used up, checked at {{time}}.",
+    "quota_check_again": "Check again",
+    "also_quota": {
+      "one": "Also, 1 video is waiting for the AI quota.",
+      "other": "Also, {{count}} videos are waiting for the AI quota."
+    }
+  },
+  "archive": {
+    "detail_title": "Video",
+    "search": "Search titles, summaries or transcripts",
+    "count": {
+      "one": "{{count}} video",
+      "other": "{{count}} videos"
+    },
+    "no_results": "No videos match the search.",
+    "reset_search": "Reset search",
+    "toc": {
+      "title": {
+        "one": "Contents · {{count}} section",
+        "other": "Contents · {{count}} sections"
+      }
+    },
+    "exported": "Exported",
+    "tags": "Tags",
+    "tags_hint": "The AI adds tags when processing, besides the default tags. Changes also go into the exported note.",
+    "no_tags": "This video has no tags.",
+    "new_tag": "New tag",
+    "remove_tag": "Remove tag “{{tag}}”",
+    "filter": {
+      "title": "Filters",
+      "playlists": "Playlist",
+      "all_playlists": "All playlists",
+      "tags": "Tags",
+      "all_tags": "All tags",
+      "search_tags": "Search tags",
+      "no_tags": "No tags found",
+      "period": "Period",
+      "periods": {
+        "all": "Any time",
+        "week": "Last 7 days",
+        "month": "Last 30 days",
+        "year": "Last 12 months",
+        "custom": "Own dates …"
+      },
+      "from": "Processed from",
+      "to": "Processed until",
+      "clear": "Clear filters",
+      "toggle_count": "Filters ({{count}})",
+      "remove_tag": "Remove tag filter “{{tag}}”",
+      "remove_playlist": "Remove playlist filter “{{name}}”",
+      "remove_period": "Remove period filter"
+    },
+    "empty": {
+      "title": "No videos processed yet",
+      "description": "Add a playlist. New videos are then transcribed and summarized automatically.",
+      "action": "Add a playlist",
+      "waiting_title": "No summary yet",
+      "waiting_description": "The next check processes the videos of your playlists. A video takes a few minutes.",
+      "waiting_action": "Go to overview"
+    },
+    "not_found": "This video does not exist (anymore).",
+    "processed_at": "Processed on",
+    "open_youtube": "On YouTube",
+    "export": {
+      "action": "Export",
+      "again": "Export again",
+      "title": "Export summary",
+      "folder": "Folder on this device",
+      "hint": "The note gets the tags of the video.",
+      "access_hint": "When saving, the browser asks whether the app may write into the folder.",
+      "save": "Save to folder",
+      "download": "Download",
+      "share": "Send to app",
+      "hint_collision": "If the folder already has a note with this title, the video ID is added to the name.",
+      "saved_here": "Already saved in this folder as “{{file}}”. Saving replaces the summary and the tags. What you added below the summary stays.",
+      "update": "Update note",
+      "share_hint": "“Send to app” hands the note over as text, e.g. to Obsidian. You create it there."
+    },
+    "delete": {
+      "title": "Delete video?",
+      "message": "The summary and transcript of “{{title}}” are deleted. Should the app fetch the video again if it is still in a monitored playlist?",
+      "done": "The video was deleted.",
+      "keep_out": "Delete and do not fetch again",
+      "fetch_again": "Delete, fetch again at the next check",
+      "done_kept_out": "The video was deleted. The app does not fetch it again. You can bring it back under “Ignored” in the overview.",
+      "note_kept": "The note in your folder stays."
+    },
+    "view": {
+      "label": "View",
+      "summary": "Summary",
+      "transcript": "Transcript",
+      "read_all": {
+        "summary": "Read the whole summary",
+        "transcript": "Read the whole transcript"
+      },
+      "read_less": "Show less"
+    },
+    "file_missing": {
+      "summary": "The summary is missing.",
+      "transcript": "The transcript is missing.",
+      "description": "The file is no longer on the server."
+    },
+    "processing": {
+      "text": "Transcribed with",
+      "error": "Last error message",
+      "youtube": "YouTube subtitles",
+      "whisper": "Speech recognition, model {{model}}, accuracy {{beamSize}}, skip silence: {{vad}}",
+      "vad_on": "on",
+      "vad_off": "off",
+      "no_subtitles": "(no matching YouTube subtitles)",
+      "detail_level": "Detail level",
+      "unknown": "unknown (processed before the app recorded the settings)",
+      "language": "Language",
+      "languages": {
+        "de": "German",
+        "en": "English"
+      }
+    },
+    "reprocess": {
+      "action": "Process again",
+      "title": "Process the video again?",
+      "message": "“{{title}}” is transcribed and summarized again. Tags and the saved note stay, and so do summaries at other detail levels. What you change below counts for this run only.",
+      "started": "The video is being processed again.",
+      "done": "The video was processed again.",
+      "failed": "The video could not be processed again. It stays as it was.",
+      "hint": "Audio, transcript and summary"
+    },
+    "working": "Processing …",
+    "summarize": {
+      "action": "Summarize again",
+      "retry": "Summarize again",
+      "title": "Summarize again?",
+      "message": "The AI summarizes “{{title}}” again from the stored transcript. Tags and the saved note stay, and so do summaries at other detail levels. What you change below counts for this run only.",
+      "started": "The summary is being created.",
+      "done": "The summary was created.",
+      "failed": "The summary could not be started. The video stays as it was.",
+      "hint": "Only the summary, from the transcript, also at another detail level"
+    },
+    "summary_error": {
+      "quota": "The summary failed because the quota at the AI provider is used up.",
+      "failed": "Summary failed.",
+      "transcript_only": "The transcript is saved. Create the summary again once the AI is available again.",
+      "kept": "The new transcript is saved. The previous summary is still shown. Create it again once the AI is available again.",
+      "none": "No summary",
+      "none_description": "The AI could not summarize the video yet. The transcript is saved.",
+      "none_short": "No summary yet. The transcript is under “Transcript”."
+    },
+    "selection": {
+      "start": "Select",
+      "title": "Selection",
+      "all": "Select all",
+      "count": {
+        "one": "{{count}} video selected",
+        "other": "{{count}} videos selected"
+      },
+      "edit_tags": "Tags",
+      "export": "Export",
+      "nothing_to_export": "The selected videos have no summary a note could be made from.",
+      "end": "End selection",
+      "done": "End",
+      "count_short": "{{count}} selected"
+    },
+    "bulk_tags": {
+      "title": {
+        "one": "Tags of {{count}} video",
+        "other": "Tags of {{count}} videos"
+      },
+      "search": "Search tags or create one",
+      "create": "Create “{{tag}}” and assign it",
+      "some": "{{count}} of {{total}}",
+      "none": "No tags found.",
+      "done": "Close"
+    },
+    "tags_edit": "Edit",
+    "tags_done": "Done",
+    "details": {
+      "title": "Processing details",
+      "video_id": "Video ID",
+      "margin": "Processing",
+      "show": "Show details"
+    },
+    "exported_to": "Exported to {{file}}",
+    "order": {
+      "label": "Order",
+      "newest": "Newest first",
+      "oldest": "Oldest first",
+      "title": "Title A–Z"
+    },
+    "search_placeholder": "Title, summary, transcript",
+    "blocked": {
+      "busy": "Processing again and summarizing again work once the current processing is done.",
+      "key": "Processing again and summarizing again need a saved API key."
+    },
+    "pager": {
+      "label": "More videos",
+      "newer": "Newer video",
+      "older": "Older video"
+    },
+    "level": {
+      "label": "Detail level of the summary",
+      "short": "Detail level",
+      "create_other": "Create another detail level",
+      "create_other_hint": "Another summary from the transcript, e.g. more detailed",
+      "prefix": "Level",
+      "delete": "Delete level “{{level}}”",
+      "delete_hint": "The other levels stay",
+      "delete_title": "Delete level “{{level}}”?",
+      "delete_message": "The summary at level “{{level}}” is deleted. The other levels and the transcript stay.",
+      "deleted": "Level “{{level}}” was deleted."
+    },
+    "options": {
+      "detail_level": "Detail level",
+      "replaces": "A summary at the level “{{level}}” exists and is replaced.",
+      "adds": "The summary at the level “{{level}}” is added to the existing ones."
+    },
+    "search_shortcut": "Press / to search",
+    "actions": {
+      "label": "Actions for this video",
+      "edit_tags": "Edit tags",
+      "short": "Actions"
+    },
+    "text_failed": {
+      "summary": "The summary could not be loaded.",
+      "transcript": "The transcript could not be loaded."
+    }
+  },
+  "playlists": {
+    "add": {
+      "title": "Add a playlist",
+      "url": "Playlist URL",
+      "name": "Own name (optional)",
+      "url_hint": "Public YouTube playlist, e.g. https://www.youtube.com/playlist?list=…",
+      "url_required": "Please enter the playlist URL.",
+      "url_invalid": "This is not a YouTube playlist URL. A playlist URL contains “list=…”.",
+      "name_hint": "Leave empty to use the name of the playlist on YouTube.",
+      "locked": "You can add playlists once your API key is saved.",
+      "existing": "Process existing videos",
+      "existing_on": "The next check processes all videos of the playlist that are not in the archive yet. Each video uses your API key.",
+      "existing_off": "Only videos added to the playlist from now on are processed.",
+      "existing_counting": "Counting the playlist’s videos …",
+      "existing_on_count": {
+        "one": "The playlist has {{total}} videos, 1 of them is new to the archive. Each video uses your API key.",
+        "other": "The playlist has {{total}} videos, {{count}} of them are new to the archive. Each video uses your API key."
+      },
+      "existing_off_count": {
+        "one": "The 1 video already in the playlist is left out. Only new videos are processed.",
+        "other": "The {{count}} videos already in the playlist are left out. Only new videos are processed."
+      }
+    },
+    "added": {
+      "title": "“{{name}}” is monitored now.",
+      "next_all": "The next check on {{time}} processes all its videos that are not in the archive yet. Each video uses your API key.",
+      "soon_all": "The next check processes all its videos that are not in the archive yet. Each video uses your API key.",
+      "next_new": "From the next check on {{time}}, only videos newly added to the playlist come in.",
+      "soon_new": "From the next check on, only videos newly added to the playlist come in."
+    },
+    "monitored": "Monitored playlists",
+    "monitored_hint": "The app checks these playlists regularly and summarizes new videos.",
+    "video_count": {
+      "one": "{{count}} video",
+      "other": "{{count}} videos"
+    },
+    "state": {
+      "processing": "A video is being processed.",
+      "failed": {
+        "one": "{{count}} video of the last check failed.",
+        "other": "{{count}} videos of the last check failed."
+      },
+      "failed_action": "See the failed videos in the overview",
+      "failed_action_short": "See them",
+      "waiting": "New videos wait for processing.",
+      "done": "Newest: {{date}}",
+      "empty": "No videos yet.",
+      "paused": "Paused, new videos are not processed",
+      "all_paused": "Paused (all)",
+      "new": "Fetched at the next check."
+    },
+    "edit": "Edit playlist “{{name}}”",
+    "remove": {
+      "action": "Remove playlist “{{name}}”",
+      "title": "Remove playlist?",
+      "message": "“{{name}}” will no longer be monitored. Videos already processed stay in the archive.",
+      "done": "The playlist was removed.",
+      "label": "Remove playlist"
+    },
+    "original_name": "Original name: {{name}}",
+    "all_paused": {
+      "text": "Processing is paused. No new videos are processed for any playlist.",
+      "action": "Resume in the overview"
+    },
+    "rename": {
+      "label": "Name",
+      "hint": "Leave empty to use the name on YouTube.",
+      "url": "Address of the playlist",
+      "done": "Renamed to “{{name}}”.",
+      "restored": "The name on YouTube is used again: “{{name}}”."
+    },
+    "pause": "Pause playlist “{{name}}”",
+    "resume": "Resume playlist “{{name}}”",
+    "paused_on": "“{{name}}” is paused.",
+    "paused_off": "“{{name}}” resumed.",
+    "pause_short": "Pause",
+    "resume_short": "Resume",
+    "edit_short": "Edit",
+    "margin": {
+      "processing": "Running",
+      "waiting": "Waiting",
+      "done": "Active",
+      "empty": "Empty",
+      "paused": "Paused",
+      "new": "New",
+      "attention": "Needs you"
+    },
+    "empty_intro": "No playlist yet.",
+    "youtube_short": "YouTube",
+    "youtube_label": "Open playlist “{{name}}” on YouTube"
+  },
+  "settings": {
+    "saved": "Saved.",
+    "unavailable": "The settings could not be loaded. Check the connection and reload the page.",
+    "summary": {
+      "title": "Summaries",
+      "hint": "How detailed the AI summarizes new videos.",
+      "levels": {
+        "brief": {
+          "label": "Brief",
+          "description": "Short bullet points and a brief conclusion."
+        },
+        "standard": {
+          "label": "Standard",
+          "description": "All essential points, concisely worded."
+        },
+        "detailed": {
+          "label": "Detailed",
+          "description": "Nearly all of the content, only without ads and filler."
+        }
+      }
+    },
+    "tags": {
+      "title": "Default tags",
+      "hint": "Every new video gets the checked tags, and the AI suggests its own. “Remove” deletes a tag from this list.",
+      "no_tags": "With no tag checked, new videos get only the AI’s tags.",
+      "new_tag": "New tag",
+      "remove_tag": "Remove tag “{{tag}}”",
+      "added": "The tag was added.",
+      "removed": "Tag “{{tag}}” removed.",
+      "remove_short": "Remove"
+    },
+    "ai": {
+      "title": "AI",
+      "provider": "Provider",
+      "model": "Model",
+      "api_key": "API key",
+      "key_set": "Your API key is saved.",
+      "key_missing": "No API key saved yet. The AI writes the summaries and suggests tags, and for that the app needs an API key, a kind of password for your account with the AI provider. Without it the app does nothing.",
+      "enter_key": "Enter API key",
+      "replace_key": "Enter a new API key",
+      "remove_key": "Remove API key",
+      "key_hint": "The key is yours alone. The app keeps it and never shows it again.",
+      "get_key": "Create a key at {{site}}",
+      "key_required": "Enter an API key first.",
+      "key_saved": "The API key was saved.",
+      "key_removed": "The API key was removed.",
+      "test_key": "Test key",
+      "testing": "Asking {{provider}} …",
+      "remove_confirm": {
+        "title": "Remove the API key?",
+        "message": "Without a key the app checks no playlists and creates no summaries until you enter a new one."
+      },
+      "test": {
+        "ok": "The key works. {{provider}} answered.",
+        "quota": "The key works, but its quota at {{provider}} is used up. Summaries succeed again once it renews.",
+        "invalid": "{{provider}} rejects the key. Check it and enter it again.",
+        "failed": "{{provider}} did not answer. Try again later.",
+        "answer": "Message:"
+      },
+      "replace_key_action": "Replace or remove API key",
+      "insecure": "This connection is not encrypted. Enter the key only once the address starts with https://.",
+      "get_key_hint": "You sign in there and copy the key back here. What using it costs is stated by the provider.",
+      "model_hint": "The model writes the summaries and suggests the tags. The app’s configuration sets which one it is.",
+      "next_playlist": "Continue with a playlist"
+    },
+    "transcription": {
+      "title": "Transcription",
+      "subtitles": "Use YouTube subtitles",
+      "subtitles_hint": "If a video has subtitles on YouTube, the app takes them over in seconds. Without subtitles, or with this off, the app listens to the video itself. That takes a few minutes.",
+      "advanced": "Adjust speech recognition",
+      "beam_size": "Accuracy",
+      "beam": {
+        "fast": "Fast",
+        "balanced": "Balanced",
+        "accurate": "Accurate",
+        "custom": "Own value ({{value}})"
+      },
+      "beam_size_hint": "“Accurate” gets more words right but takes longer. “Fast” is quicker and mishears more often.",
+      "vad": "Skip silence",
+      "vad_hint": "Leaves out pauses and pure music. That is faster, but quiet speech under music can get lost.",
+      "advanced_hint": "Applies only when the app recognizes the text from the audio itself.",
+      "rule_title": "Which videos the app can process",
+      "rule": "The app always processes videos in German or English. For a video in another language, such as Spanish, it needs German or English subtitles from YouTube. It takes them even when “Use YouTube subtitles” is off. If there are no such subtitles, the app skips the video."
+    },
+    "check": {
+      "title": "When the app works",
+      "interval": "How often does the app check?",
+      "hint": "The app then looks for new videos in your playlists. Changing it starts the wait again.",
+      "minutes": {
+        "one": "{{count}} minute",
+        "other": "{{count}} minutes"
+      },
+      "hours": {
+        "one": "{{count}} hour",
+        "other": "{{count}} hours"
+      },
+      "hours_minutes": "{{hours}} h {{minutes}} min"
+    },
+    "export": {
+      "title": "Export",
+      "folder": "Folder on this device",
+      "folder_hint": "Ideally the folder of your notes app, such as Obsidian. Each summary becomes a Markdown file of its own there.",
+      "access_needed": "The browser needs your permission to write into the folder again.",
+      "forget_folder": "Forget folder",
+      "auto": "Export automatically",
+      "auto_hint": "Saves new summaries into the folder on its own while the app is open here, and catches up the next time you open it.",
+      "auto_hint_no_folder": "Saves new summaries into the folder on its own. Choose a folder first."
+    },
+    "appearance": {
+      "title": "Appearance",
+      "modes": {
+        "light": "Light",
+        "dark": "Dark",
+        "auto": "System"
+      },
+      "mode": "Colour scheme"
+    },
+    "language": {
+      "title": "App language",
+      "saved_de": "New summaries are now written in German.",
+      "saved_en": "New summaries are now written in English.",
+      "hint": "Applies to the app’s menus and texts, not to the summaries."
+    },
+    "account": {
+      "title": "Sign-in",
+      "signed_in_as": "Signed in as {{name}}",
+      "sign_out": "Sign out",
+      "change_password": "Change password",
+      "current_password": "Current password",
+      "new_password": "New password",
+      "password_hint": "At least 10 characters. Other devices are signed out.",
+      "password_changed": "Your password was changed.",
+      "save_password": "Save password",
+      "docs": "Guide and setup"
+    },
+    "groups": {
+      "server": {
+        "title": "Processing",
+        "hint": "This applies to you on all your devices. Finished summaries do not change because of it.",
+        "short": "Processing"
+      },
+      "device": {
+        "title": "Device",
+        "hint": "This applies only on this device.",
+        "short": "Device"
+      },
+      "users": {
+        "title": "Administration",
+        "hint": "Only you as admin see this section.",
+        "short": "Admin"
+      },
+      "account": {
+        "title": "Account",
+        "short": "Account",
+        "hint": "Sign-in and password apply on all your devices."
+      }
+    },
+    "users": {
+      "title": "Users",
+      "hint": "Everyone has their own playlists, archive and API key. Nobody sees anyone else’s data.",
+      "roles": {
+        "admin": "Admin",
+        "user": "User"
+      },
+      "set_password": "Set password",
+      "set_password_for": "Set the password of {{name}}",
+      "added_on": "Added on {{date}}",
+      "new_password_for": "New password for {{name}}",
+      "remove": "Remove user",
+      "remove_user": "Remove {{name}}",
+      "add": "Add user",
+      "name": "Name",
+      "name_hint": "2 to 32 characters, only lower case letters, digits, hyphen and underscore.",
+      "start_password": "Start password",
+      "start_password_hint": "At least 10 characters. Pass it on to the person, who can change it under “Account” afterwards.",
+      "added": "{{name}} can sign in now.",
+      "password_set": "New password set for {{name}}. {{name}} is now signed out on all devices.",
+      "removed": "{{name}} was removed with all their data.",
+      "remove_confirm": {
+        "title": "Remove user?",
+        "message": "{{name}} can no longer sign in. Their playlists, their archive with all summaries and their settings are deleted."
+      }
+    },
+    "window": {
+      "label": "Work only during these hours",
+      "hint": "New videos then wait until it starts, for example until night, and start on their own. The times are in the app’s time zone.",
+      "start": "From",
+      "end": "Until",
+      "all_day": "Start and end are the same. The window then limits nothing, and processing runs all day.",
+      "overnight": "Processing runs daily from {{start}} until {{end}} the next day.",
+      "same_day": "Processing runs daily from {{start}} to {{end}}."
+    },
+    "jump": {
+      "label": "Jump to a group"
+    },
+    "summary_language": {
+      "title": "Language of the summaries",
+      "hint": "Summaries and tags of new videos are written in this language, whatever language the video is in."
+    }
+  },
+  "primeng": {
+    "emptyMessage": "No entries",
+    "emptyFilterMessage": "No results",
+    "emptySearchMessage": "No results",
+    "emptySelectionMessage": "Nothing selected",
+    "searchMessage": "{0} results available",
+    "selectionMessage": "{0} items selected",
+    "aria": {
+      "close": "Close",
+      "previous": "Previous",
+      "next": "Next",
+      "navigation": "Navigation",
+      "trueLabel": "Yes",
+      "falseLabel": "No",
+      "nullLabel": "Not selected",
+      "firstPageLabel": "First page",
+      "lastPageLabel": "Last page",
+      "nextPageLabel": "Next page",
+      "prevPageLabel": "Previous page",
+      "previousPageLabel": "Previous page",
+      "pageLabel": "Page {page}",
+      "rowsPerPageLabel": "Rows per page",
+      "jumpToPageDropdownLabel": "Jump to page"
+    }
+  },
+  "export": {
+    "no_folder": "No folder chosen yet",
+    "choose_folder": "Choose folder …",
+    "change_folder": "Choose another folder …",
+    "allow_access": "Allow access",
+    "download_only": "This browser cannot save directly into a folder. Chrome and Edge can, over HTTPS. The note is downloaded.",
+    "saved": "Saved as “{{file}}”.",
+    "saved_many": "Saved in the folder: {{count}}",
+    "downloaded": "Downloading “{{file}}”.",
+    "access_notice": {
+      "one": "One note waits for the folder “{{folder}}”. Allow access and the app saves it.",
+      "other": "{{count}} notes wait for the folder “{{folder}}”. Allow access and the app saves them."
+    },
+    "auto": {
+      "enabled": "New summaries are saved automatically on this device.",
+      "disabled": "The automatic export is off.",
+      "done": "Saved automatically: {{count}}"
+    },
+    "tags_updated": "Tags updated in exported notes: {{count}}",
+    "shared": "The note was sent to an app.",
+    "updated": "“{{file}}” was updated.",
+    "saved_many_updated": "Saved to the folder: {{count}}, of which updated: {{updated}}",
+    "access_denied": "The app may not write into the folder “{{folder}}”. Tap again and allow access when the browser asks.",
+    "no_folder_share": "This browser cannot save directly into a folder. Chrome and Edge can, over HTTPS."
+  },
+  "checks": {
+    "title": "Last check",
+    "subtitle": "Started {{date}}",
+    "never": "The playlists have not been checked yet.",
+    "nothing_new": "The last check found no new videos.",
+    "running": "The check is running …",
+    "search": "Search new videos",
+    "count": {
+      "one": "{{count}} new video",
+      "other": "{{count}} new videos"
+    },
+    "no_results": "No new videos match the search.",
+    "short_states": {
+      "pending": "Waiting",
+      "processing": "Running",
+      "done": "Done",
+      "no_summary": "Partial",
+      "failed": "Failed",
+      "dismissed": "Ignored"
+    },
+    "states": {
+      "pending": "Waiting",
+      "processing": "Processing",
+      "done": "Done",
+      "no_summary": "Transcript only, the summary failed",
+      "failed": "Failed and skipped",
+      "no_summary_quota": "Transcript only, the quota at the AI provider is used up"
+    },
+    "parts": {
+      "done": "{{count}} done",
+      "no_summary": "{{count}} transcript only",
+      "open": "{{count}} waiting",
+      "failed": "{{count}} failed",
+      "ignored": "{{count}} ignored",
+      "running": "{{count}} running"
+    },
+    "failure": {
+      "download": "The audio could not be loaded, e.g. because the video is private or blocked.",
+      "error": "Processing failed.",
+      "language": "The video is in {{language}}. Speech recognition understands only German and English, and there are neither German nor English subtitles.",
+      "skipped": "The app does not try again by itself.",
+      "deleted": "You deleted the video and do not want it fetched again."
+    },
+    "open_youtube": "On YouTube"
+  },
+  "api_key_notice": {
+    "text": "Without your own API key the app cannot create summaries. Until you enter it, checking and adding playlists is locked.",
+    "action": "Enter API key"
+  },
+  "overview": {
+    "attention": {
+      "title": "Summary missing",
+      "hint": "The summary of these videos failed. Open a video to summarize it again.",
+      "reason": "Transcript only, summary missing"
+    },
+    "latest": {
+      "title": "New in the archive",
+      "all": "Show the whole archive"
+    },
+    "skipped": {
+      "title": "Skipped",
+      "hint": "Processing these videos failed. Checks leave them out. Try again once something changed (e.g. subtitles on YouTube), or ignore a video that cannot be processed.",
+      "retry": "Try again",
+      "retry_label": "Try “{{title}}” again",
+      "started": "The video is being processed again.",
+      "margin": "Failed",
+      "queued": "Queued. Starts after the running work.",
+      "queued_toast": "Queued. The video starts after the running work.",
+      "dismiss": "Ignore",
+      "dismiss_label": "Ignore “{{title}}”",
+      "dismissed_toast": "“{{title}}” is ignored. The app skips it until you bring it back.",
+      "dismissed_title": {
+        "one": "{{count}} ignored video",
+        "other": "{{count}} ignored videos"
+      },
+      "restore": "Bring back",
+      "restore_label": "Bring back “{{title}}”",
+      "restored_toast": "“{{title}}” is back. Try again once something has changed.",
+      "hint_ignored": "The app leaves these videos out. They are failed ones you ignored, and deleted ones it should not fetch again. Bring one back if you want it processed after all.",
+      "restored_deleted_toast": "“{{title}}” is fetched again at the next check."
+    },
+    "summarize_missing_started": {
+      "one": "1 summary is being created.",
+      "other": "{{count}} summaries are created one after the other."
+    },
+    "failures_not_shown": "The failed videos are not loaded right now. Load the page again."
+  },
+  "setup": {
+    "title": "First steps",
+    "subtitle": "Three steps to the first summary.",
+    "step": "Step {{number}}",
+    "done": "(done)",
+    "api_key": {
+      "title": "Save the API key of the AI",
+      "description": "Without your own key the app checks and summarizes nothing.",
+      "action": "Enter API key"
+    },
+    "playlist": {
+      "title": "Add a playlist",
+      "description": "A public YouTube playlist. The app checks it regularly and summarizes new videos.",
+      "action": "Add a playlist"
+    },
+    "first_summary": {
+      "title": "Wait for the first summary",
+      "description": "Once there is a playlist, the next check fetches its new videos. “Check now” under “Next” starts it right away. A video takes a few minutes.",
+      "description_waiting": "Once there is a playlist, the next check fetches its videos. A video takes a few minutes."
+    }
+  },
+  "demo": {
+    "notice": "Demo with sample data: the server is simulated in the browser; changes last until you reload."
+  }
+}

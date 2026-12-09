@@ -1,0 +1,1563 @@
+{
+  "common": {
+    "ok": "OK",
+    "cancel": "Cancel",
+    "save": "Save",
+    "discard": "Discard",
+    "delete": "Delete",
+    "rename": "Rename",
+    "export": "Export",
+    "close": "Close",
+    "undo": "Undo",
+    "title": "Title",
+    "subtitle": "Subtitle",
+    "description": "Description",
+    "location": "Location",
+    "time_period": "Period",
+    "move_up": "Move {{name}} up",
+    "move_down": "Move {{name}} down",
+    "remove_named": "Remove {{name}}",
+    "create": "Create",
+    "edit": "Edit",
+    "yes": "Yes",
+    "no": "No",
+    "add": "Add"
+  },
+  "form_errors": {
+    "required": "Required",
+    "email": "Please enter a valid email address"
+  },
+  "notifications": {
+    "success": "Done",
+    "info": "Note",
+    "warn": "Warning",
+    "error": "Error"
+  },
+  "confirm": {
+    "header": "Please confirm"
+  },
+  "errors": {
+    "NOT_FOUND": "The entry was not found. It may have been deleted in the meantime.",
+    "INVALID_FILE": "The file does not have the expected format.",
+    "WRONG_DOCUMENT_TYPE": "The file contains a different document than this view.",
+    "UNSUPPORTED_FILE_TYPE": "This file type is not supported.",
+    "FILE_READ_FAILED": "The file could not be read.",
+    "CONTACT_DATA_REQUIRED": "Please create or choose a sender under “My data” first.",
+    "UNKNOWN": "Something went wrong: {{message}}",
+    "FOLDER_TAKEN": "This folder holds another application already.",
+    "FOLDER_CONFLICT": "The target folder has files of the same names already: {{message}}",
+    "FOLDER_MISSING": "This application has no folder yet. Sync the application folder first.",
+    "SIGN_IN_FAILED": "Email, password or code do not match.",
+    "EMAIL_NOT_VERIFIED": "Please confirm your email address first, with the link in the mail.",
+    "ACCOUNT_EXISTS": "An account with this email address exists already.",
+    "SERVER_UNREACHABLE": "The server cannot be reached right now. The app keeps working offline.",
+    "DOCUMENT_TOO_LARGE": "The document is too large (15 MB at most).",
+    "PLAN_REQUIRED": "This needs the subscription.",
+    "AI_UNAVAILABLE": "No provider is set up for AI tasks right now.",
+    "INVALID_API_KEY": "This is not an Anthropic API key (it starts with sk-ant-).",
+    "PASSKEY_FAILED": "Signing in with a passkey did not work (cancelled, unknown, or this address has no HTTPS).",
+    "PDF_WITHOUT_DATA": "Nothing can be read from this PDF. That only works with PDFs you downloaded from this app, and only from this version on.",
+    "AI_NO_RESULT": "The AI gave no usable result. Please try again.",
+    "POSTING_NOT_READABLE": "No text can be read from this file, e.g. an image or a scanned PDF. Copy the text of the posting in by hand instead.",
+    "STORAGE_FULL": "The space for documents is full. Delete documents, switch to Plus, or connect an application folder; new documents then go there.",
+    "DOCUMENT_KIND_EXISTS": "There is a document kind of that name already."
+  },
+  "shell": {
+    "app_name": "Application Manager",
+    "skip_to_content": "Skip to content",
+    "preview_toggle": "Show or hide the PDF preview",
+    "nav": {
+      "label": "Sections",
+      "cv": "CV",
+      "master_data": "My data",
+      "settings": "Settings",
+      "applications": "Applications",
+      "status": "Status"
+    },
+    "back": "Back",
+    "more_actions": "More actions",
+    "preview_open": "Open PDF preview",
+    "preview": "PDF preview"
+  },
+  "settings": {
+    "appearance": {
+      "title": "Appearance",
+      "mode": "Color scheme",
+      "modes": {
+        "system": "System",
+        "light": "Light",
+        "dark": "Dark"
+      },
+      "mode_hint": "“System” follows your device: when it switches to night mode in the evening, the app turns dark as well.",
+      "preview_dimmed": "Dim pages in dark mode",
+      "preview_dimmed_hint": "The white pages of the PDF preview and of the CV editor are shown dark; photos keep their colors. The downloaded PDF stays as it is.",
+      "dark_schedule": "Dark automatically in the evening",
+      "dark_schedule_hint": "Between the two times the app is dark, whichever color scheme is chosen above.",
+      "dark_from": "Dark from",
+      "dark_to": "Light from"
+    },
+    "language": {
+      "title": "Language",
+      "hint": "Applies to the interface. The language of the letters is set per application on the “Job” tab."
+    },
+    "shortcuts": {
+      "title": "Keyboard shortcuts",
+      "new": "New application, on the “Applications” page",
+      "search": "Put the cursor into the search",
+      "pdf": "Download the open document as PDF (the browser does not save the page as HTML)",
+      "undo": "Take back the last change while the cursor is in no field"
+    },
+    "help": {
+      "title": "Help",
+      "hint": "The tutorial shows you the most important places of the app in a few steps. You can close it at any time.",
+      "start": "Start the tutorial"
+    },
+    "install": {
+      "title": "Install the app",
+      "hint": "Installed, Application Manager starts like an app of its own: in its own window, with its own icon, and also without internet.",
+      "action": "Install app",
+      "installed": "The app is installed. It starts in its own window, also without internet.",
+      "ios": "On iPhone and iPad: in Safari, tap “Share”, then “Add to Home Screen”.",
+      "browser_menu": "Your browser does not offer installing right now. In Chrome, Edge and Vivaldi you find it in the browser menu under “Install app” or “Install”. Firefox cannot install apps.",
+      "done": "The app is installed."
+    }
+  },
+  "applications": {
+    "new": "New application",
+    "import": "Import application",
+    "search": "Search applications",
+    "sort": {
+      "label": "Sort order",
+      "updated_desc": "Recently changed first",
+      "updated_asc": "Oldest first",
+      "title": "By position"
+    },
+    "no_text": "No letter yet",
+    "favorite": "Mark {{title}} as favorite",
+    "start": {
+      "title": "Getting started",
+      "text": "Three steps to your first finished application. The order is a suggestion, and everything can be changed later.",
+      "done": "Done",
+      "sender": {
+        "title": "Create your sender",
+        "text": "Your name, address and contact details head every document. Without a sender there is no PDF.",
+        "action": "Go to My data"
+      },
+      "application": {
+        "title": "Create an application",
+        "text": "One per company, with cover letter and motivation letter. While you write, the finished PDF appears next to it."
+      },
+      "cv": {
+        "title": "Fill in your CV",
+        "text": "One for all applications. It comes along when you download all documents as PDF.",
+        "action": "Go to CV"
+      }
+    },
+    "new_dialog": {
+      "header": "New application"
+    },
+    "rename_dialog": {
+      "header": "Rename application"
+    },
+    "copy_suffix": "Copy",
+    "renamed": "Application renamed to “{{title}}”.",
+    "duplicated": "Application “{{title}}” created.",
+    "deleted": "Application deleted.",
+    "restored": "Application “{{title}}” restored.",
+    "imported": "Application “{{title}}” imported.",
+    "confirm_delete": "Delete application “{{title}}” with its cover letter and motivation letter? You can undo this right afterwards.",
+    "changed": "Changed: {{time}}",
+    "confirm_delete_header": "Delete application?",
+    "no_results": "No application matches “{{search}}”.",
+    "clear_search": "Clear search",
+    "page_size": "Applications per page",
+    "page_size_all": "All",
+    "pages": "Pages of the application list",
+    "new_dial": "Create application",
+    "filter": {
+      "label": "Filter",
+      "status": "Status",
+      "applied_from": "Applied from",
+      "applied_to": "Applied until",
+      "activeOnly": "Only ongoing",
+      "unsolicitedOnly": "Only unsolicited",
+      "recruiterOnly": "Only through a recruiter",
+      "favoritesOnly": "Favorites only",
+      "reset": "Reset filter"
+    },
+    "no_filter_results": "No application matches search and filter.",
+    "clear_filter": "Reset search and filter",
+    "duplicate_dialog": {
+      "header": "Duplicate application",
+      "hint": "The letters are taken over. The status starts again at “Draft”; for another company the address and salutation stay empty."
+    },
+    "applied_on": "Applied on {{date}}",
+    "cv_hint": {
+      "text": "Your CV holds only name and contact so far. It comes along once it has content.",
+      "close": "Close hint"
+    },
+    "on_day": "on {{date}}",
+    "set_status": "Set status …",
+    "status_dialog": {
+      "header": "Status of “{{title}}”",
+      "day_hint": "The day is kept on the “Status” tab of the application.",
+      "confirm": "Set status"
+    },
+    "status_set": "Status of “{{title}}” set."
+  },
+  "status": {
+    "title": "Application status",
+    "hint": "Keep track here of how each application stands. Changes are saved when you leave a field; the company opens the application.",
+    "empty": "No applications yet.",
+    "table_label": "Status of all applications",
+    "columns_label": "Columns",
+    "columns_selected": "{0} columns",
+    "export_csv": "As CSV file",
+    "export_ods": "As ODS spreadsheet (LibreOffice, Excel)",
+    "exported": "Downloaded “{{fileName}}”.",
+    "file_name": "Applications",
+    "columns": {
+      "company": "Company",
+      "job": "Position",
+      "status": "Status",
+      "unsolicited": "Unsolicited",
+      "recruiter": "Recruitment agency",
+      "location": "Place of work",
+      "appliedOn": "Applied on",
+      "confirmedOn": "Confirmed on",
+      "invitedOn": "Invited on",
+      "lastContactOn": "Last contact",
+      "source": "Found via",
+      "postingUrl": "Job posting",
+      "salary": "Salary or pay scale",
+      "notes": "Notes",
+      "feedback": "Feedback",
+      "reapply": "Apply again",
+      "offeredOn": "Offer on",
+      "rejectedOn": "Rejected on"
+    },
+    "cell_labels": {
+      "status": "Status, {{company}}",
+      "appliedOn": "Applied on, {{company}}",
+      "confirmedOn": "Confirmed on, {{company}}",
+      "invitedOn": "Invited on, {{company}}",
+      "lastContactOn": "Last contact, {{company}}",
+      "unsolicited": "Unsolicited application, {{company}}",
+      "location": "Place of work, {{company}}",
+      "source": "Found via, {{company}}",
+      "recruiter": "Recruitment agency, {{company}}",
+      "salary": "Salary or pay scale, {{company}}",
+      "postingUrl": "Link to the job posting, {{company}}",
+      "notes": "Notes, {{company}}",
+      "feedback": "Feedback, {{company}}",
+      "reapply": "Apply again, {{company}}",
+      "offeredOn": "Offer on, {{company}}",
+      "rejectedOn": "Rejected on, {{company}}",
+      "custom": "{{column}}, {{company}}"
+    },
+    "search": "Search company or position",
+    "status_filter": "Filter by status",
+    "all_statuses": "All statuses",
+    "statuses_selected": "{0} statuses",
+    "no_match": "No application matches the search or filter.",
+    "pages": "Pages of the status table",
+    "page_size": "Applications per page",
+    "export": "Export",
+    "select_page": "Select all applications on this page",
+    "select_row": "Select {{company}}",
+    "selection": {
+      "label": "Actions for the selection",
+      "count": "Selected: {{count}}",
+      "set_status": "Set status",
+      "clear": "Clear selection",
+      "status_set": "Status set to “{{status}}” (applications: {{count}}).",
+      "status_undone": "Status put back.",
+      "confirm_delete_header": "Delete the selected applications?",
+      "confirm_delete": "Delete these applications with their letters (count: {{count}})? You can undo this right afterwards.",
+      "deleted": "Applications deleted (count: {{count}}).",
+      "restored": "Applications restored (count: {{count}}).",
+      "named": "{{title}}",
+      "more": "and {{count}} more"
+    },
+    "empty_link": "Go to the applications",
+    "layouts": {
+      "label": "Table layout",
+      "standard": "Standard",
+      "actions": "Actions for the table layout",
+      "new": "New layout …",
+      "edit_columns": "Edit columns …",
+      "columns_button": "Edit columns",
+      "rename": "Rename layout …",
+      "remove": "Delete layout",
+      "new_header": "New table layout",
+      "rename_header": "Rename layout",
+      "name": "Name of the layout",
+      "new_hint": "The new layout starts with the columns you see right now. After that you can add, remove and move columns. Your entries stay with the applications: switching the layout loses nothing.",
+      "created": "Layout “{{title}}” created.",
+      "confirm_remove_header": "Delete layout?",
+      "confirm_remove": "“{{title}}” will be deleted. The entries in your applications and your own fields are kept.",
+      "removed": "Layout deleted.",
+      "standard_hint": "The layout “Standard” is fixed. To move or rename columns or to add fields of your own, create a layout of your own with the three dots."
+    },
+    "setup": {
+      "header": "Columns of “{{title}}”",
+      "columns_title": "Columns of this layout",
+      "columns_hint": "Company and position always come first. Drag a column by its handle to another place. In the table you can do the same directly: drag a column title.",
+      "no_columns": "This layout has no columns yet.",
+      "column_title": "Title of column {{position}}",
+      "drag": "Move {{name}}",
+      "remove_column": "Take {{name}} out of the layout",
+      "add_column": "Add a column",
+      "fields_title": "Your own fields",
+      "fields_hint": "Your own fields belong to all layouts. Every application has exactly one entry in each field.",
+      "no_fields": "No fields of your own yet.",
+      "new_field": "New field",
+      "edit_field_header": "Edit field",
+      "edit_field": "Edit {{name}}",
+      "remove_field": "Delete {{name}}",
+      "field_name": "Name of the field",
+      "field_type": "Kind of field",
+      "field_type_fixed": "The kind cannot be changed later.",
+      "field_options": "Choices",
+      "field_options_hint": "One choice per line.",
+      "add_field": "Create field",
+      "types": {
+        "text": "Short text",
+        "long": "Long text",
+        "day": "Date",
+        "check": "Yes or no",
+        "link": "Link",
+        "choice": "List of choices",
+        "status": "Status",
+        "reapply": "List of choices"
+      },
+      "confirm_remove_field_header": "Delete field?",
+      "confirm_remove_field": "“{{title}}” disappears from all layouts, and its entries in {{count}} application(s) are deleted. This cannot be undone. If you want to keep the entries, choose “Hide column” instead.",
+      "field_removed": "Field “{{title}}” deleted.",
+      "done": "Done",
+      "new_field_entry": "New field …"
+    },
+    "import": {
+      "action": "Import CSV",
+      "header": "Import a table",
+      "hint": "“{{fileName}}” has {{rows}} rows. Assign each column of the file to a field. If none fits, create one with “Create a new field”. The values are converted to fit, for example “24.12.2026” into a date.",
+      "column": "Column of the file",
+      "example": "e.g. {{value}}",
+      "no_example": "empty",
+      "target": "Target for “{{column}}”",
+      "skip": "Do not import",
+      "company": "Company",
+      "job": "Position",
+      "invalid": "Values that do not fit this field and are left out: {{count}}",
+      "needs_company": "Assign the column with the company. That is how the app knows which application a row belongs to.",
+      "summary": "What happens",
+      "updates": "Applications updated: {{count}}",
+      "unchanged": "Rows without anything new: {{count}}",
+      "additions": "Rows without a matching application: {{count}}",
+      "unnamed": "Rows without a company are left out: {{count}}",
+      "create_missing": "Create new applications for them (without texts)",
+      "match_hint": "A row belongs to an application when company and position match. Empty cells overwrite nothing.",
+      "confirm": "Import",
+      "done": "Import finished (updated: {{updated}}, created: {{created}}).",
+      "undone": "Import taken back.",
+      "new_field": "Create a new field",
+      "new_type": "Kind of the new field for “{{column}}”"
+    },
+    "reorder_hint": "Move the column: drag it, or press Alt with the left or right arrow key",
+    "column_menu": {
+      "label": "Actions for the column {{column}}",
+      "title_label": "Title of the column",
+      "rename": "Rename",
+      "edit-field": "Edit field …",
+      "remove": "Hide column",
+      "delete-field": "Delete field with its entries …",
+      "confirm_remove_header": "Hide column?",
+      "confirm_remove": "“{{title}}” has entries in {{count}} application(s). They are kept: the column only disappears from this layout, and with “Spalte hinzufügen” you bring it back with all entries, also into another layout.",
+      "confirm_remove_accept": "Hide",
+      "removed": "Column “{{title}}” hidden. Its entries are kept."
+    }
+  },
+  "application": {
+    "title": "Application",
+    "not_found": "This application does not exist anymore.",
+    "back_to_list": "To all applications",
+    "tabs": {
+      "job": "Position",
+      "cover_letter": "Cover letter",
+      "motivation_letter": "Motivation letter",
+      "motivation_letter_short": "Motivation",
+      "started": "with text",
+      "tracking": "Status",
+      "cv": "CV",
+      "foreign": "names another application",
+      "letters": "Further letters",
+      "letters_short": "More",
+      "documents": "Documents"
+    },
+    "actions": {
+      "label": "Actions for {{title}}",
+      "duplicate": "Duplicate",
+      "import_pdf": "Read from a PDF …"
+    },
+    "job": {
+      "title": "Position",
+      "position": "Job title"
+    },
+    "language": {
+      "label": "Document language",
+      "hint": "Applies to the cover and motivation letter: salutation, suggested subject, closing, header and file name. You write the text itself in this language.",
+      "de": "German",
+      "en": "English"
+    },
+    "company": {
+      "title": "Company",
+      "name": "Company",
+      "contact": "Contact person",
+      "contact_hint": "For example “Frau Dr. Müller” or “Ms Smith”. Without recipients, the salutation is built from it if it starts with “Frau”, “Herr”, “Ms”, “Mrs” or “Mr”.",
+      "street": "Street and number",
+      "city": "Postcode and city",
+      "hint": "The address is printed on the cover letter only."
+    },
+    "tracking": {
+      "title": "Application status",
+      "status": "Status",
+      "unsolicited": "Unsolicited application",
+      "applied_on": "Applied on",
+      "confirmed_on": "Receipt confirmed on",
+      "invited_on": "Invited on",
+      "last_contact_on": "Last contact on",
+      "origin": "Origin",
+      "source": "Found via",
+      "source_hint": "Through whom or what did you find the job?",
+      "posting_url": "Link to the job posting",
+      "location": "Place of work",
+      "recruiter": "Recruitment agency",
+      "salary": "Salary expectation or pay scale",
+      "notes_title": "Notes and feedback",
+      "notes": "Notes",
+      "feedback": "Feedback from the company",
+      "reapply": "Apply again",
+      "statuses": {
+        "draft": "Draft",
+        "applied": "Applied",
+        "confirmed": "Receipt confirmed",
+        "interview": "In interviews",
+        "offer": "Offer",
+        "rejected": "Rejected",
+        "no-response": "No response",
+        "withdrawn": "Withdrawn"
+      },
+      "reapply_choices": {
+        "open": "Undecided",
+        "yes": "Yes",
+        "maybe": "Maybe",
+        "no": "No"
+      },
+      "posting_url_hint": "Where is the job posting on the web?",
+      "location_hint": "Where would you work? A place, several places or from home.",
+      "recruiter_hint": "Did a recruitment agency advertise the job? Then enter its name here.",
+      "salary_hint": "What salary did you state, or which pay scale applies?",
+      "feedback_hint": "What did the company answer, for example the reason for a rejection?",
+      "reapply_hint": "Would you apply to this company again?",
+      "offered_on": "Offer on",
+      "rejected_on": "Rejected on",
+      "own_title": "Your own fields",
+      "own_hint": "Fields you created in the status table. The entries are the same as there."
+    },
+    "cv": {
+      "title": "CV of this application",
+      "variant": "Template",
+      "variant_hint": "The application prints this CV as it is. Changes to it apply to every application that uses it.",
+      "adapt": "Adapt for this application",
+      "adapt_hint": "Adapting makes a version for this application only; the template stays as it is.",
+      "edit_variant": "Edit template",
+      "own": "This application has its own version of the CV, copied from “{{title}}” on {{date}}.",
+      "source_changed": "“{{title}}” was changed since. The own version does not have these changes.",
+      "edit_own": "Edit own version",
+      "drop_own": "Discard own version",
+      "confirm_drop_header": "Discard the own version?",
+      "confirm_drop": "The application then prints the template again. What you changed for this application only is lost; “Undo” brings it back.",
+      "dropped": "Own version discarded. The application prints the template again.",
+      "no_template": "There is no CV template yet. A template is a CV that all your applications can use.",
+      "create_template": "Create template",
+      "create_own": "CV for this application only",
+      "no_template_hint": "A CV for this application only can be saved as a template at any time later.",
+      "save_as_template": "Save as template",
+      "save_as_template_hint": "The template is a copy of this version. Other applications can choose it afterwards.",
+      "prints": "This application prints the template “{{title}}”."
+    },
+    "pdf_import": {
+      "confirm_header": "Take over the data from the PDF?",
+      "confirm": "These parts of the application are replaced by the data from the PDF. “Undo” takes it back.",
+      "parts": {
+        "cover-letter": "Cover letter with position, company, address and recipients",
+        "motivation-letter": "Motivation letter",
+        "cv": "CV, as this application's own version"
+      },
+      "accept": "Take over",
+      "done": "Data taken over from the PDF.",
+      "missing": {
+        "cover-letter": "This PDF holds no cover letter.",
+        "motivation-letter": "This PDF holds no motivation letter.",
+        "cv": "This PDF holds no CV."
+      }
+    },
+    "posting_file": {
+      "label": "Job posting as a file",
+      "hint": "Job postings often disappear from the web. Link the saved posting here, for example as a PDF: an uploaded document or a file from the folder of this application.",
+      "none_available": "Here you can link the saved job posting. Sign in to upload it, or put the file into the folder of this application in the connected application folder.",
+      "choose": "Link a file",
+      "upload": "Upload and link",
+      "open": "Open",
+      "unlink": "Unlink",
+      "sources": {
+        "document": "{{name}} (uploaded)",
+        "folder": "{{name}} (in the folder)"
+      },
+      "missing": "“{{name}}” was not found. Is the file still in the folder of the application?"
+    },
+    "sender": {
+      "title": "Sender",
+      "choice": "Sender",
+      "adapt": "Adapt for this application",
+      "create_own": "Enter a sender for this application",
+      "adapt_hint": "You keep the templates under “My data”. An adapted copy applies to this application only; the template stays as it is.",
+      "own": "Own sender of this application, copied from “{{title}}” on {{date}}. Changes here apply to this application only.",
+      "own_new": "Own sender of this application. Changes here apply to this application only.",
+      "source_changed": "“{{title}}” was changed since the copy. This application keeps its copy.",
+      "drop_own": "Use the template again",
+      "drop_new": "Remove own sender",
+      "drop_confirm": "Discard copy",
+      "confirm_drop_header": "Discard own sender?",
+      "confirm_drop": "The changes to the sender of this application are lost. It prints the template again.",
+      "dropped": "The application uses the template again."
+    },
+    "tidy": {
+      "action": "Tidy up text",
+      "join_action": "Tidy up text and join lines",
+      "done": "Text tidied up.",
+      "nothing": "There was nothing to tidy up."
+    },
+    "invitations": {
+      "title": "Invitations",
+      "empty": "No invitation yet. Note interviews and other meetings with the company here.",
+      "add": "Add invitation",
+      "at": "Date and time",
+      "place": "Place",
+      "other": "Other place",
+      "other_hint": "For example an address or a room; at most {{max}} characters.",
+      "no_date": "Date open",
+      "remove": "Delete invitation {{when}}",
+      "confirm_remove_header": "Delete invitation?",
+      "confirm_remove": "Really delete the invitation “{{when}}”?",
+      "places": {
+        "company": "Company site",
+        "company_in": "Company site {{city}}",
+        "online": "Online",
+        "other": "Other place"
+      }
+    }
+  },
+  "preview": {
+    "title": "PDF preview",
+    "retry": "Try again",
+    "close": "Close preview",
+    "zoom_in": "Zoom in",
+    "zoom_out": "Zoom out",
+    "rendering": "Building preview",
+    "empty": "The document is still empty. Once you add content, the PDF appears here.",
+    "failed": "The preview could not be built.",
+    "page": "Page {{page}} of {{pages}}",
+    "pages": "Document pages",
+    "share": "Share PDF",
+    "download": "Download PDF",
+    "resize": "Change the width of the preview",
+    "zoom_level": "{{zoom}}% of the preview width",
+    "zoom_of_width": "of the preview width",
+    "controls": "Preview controls"
+  },
+  "documents": {
+    "toolbar": "Editing",
+    "required_fields": "Please fill in all required fields.",
+    "pdf_created": "“{{file}}” was created.",
+    "sender": {
+      "active": "Sender: {{title}}.",
+      "missing": "No sender yet.",
+      "link": "Add one under “My data”"
+    },
+    "actions": {
+      "undo": "Undo",
+      "redo": "Redo",
+      "pdf": "Download PDF"
+    },
+    "download": {
+      "cover_letter": "Cover letter as PDF",
+      "motivation_letter": "Motivation letter as PDF",
+      "cv": "CV as PDF",
+      "all": "All documents as separate PDFs",
+      "combined": "All documents in one PDF",
+      "extra_letter": "This letter as PDF"
+    },
+    "save_state": {
+      "saved": "Saved",
+      "pending": "Saving …",
+      "saving": "Saving …",
+      "failed": "Not saved"
+    },
+    "nothing_to_download": "There is no document with content yet.",
+    "pdfs_created": "{{count}} PDFs created: {{documents}}.",
+    "kind": {
+      "cover-letter": "Cover letter",
+      "motivation-letter": "Motivation letter",
+      "cv": "CV"
+    },
+    "required_in": {
+      "job": "Something is still missing on the “Job” tab. The field is marked.",
+      "cover-letter": "Something is still missing in the cover letter. The field is marked.",
+      "motivation-letter": "Something is still missing in the motivation letter. The field is marked.",
+      "tracking": "Something is still missing on the “Status” tab. The field is marked."
+    },
+    "combined_created": "“{{file}}” was created: {{documents}}.",
+    "required_field": "“{{field}}” is still missing.",
+    "doubts": {
+      "header": "Really download it like this?",
+      "message": "Before the document goes out:",
+      "accept": "Download anyway",
+      "company": {
+        "cover-letter": "The cover letter still names “{{name}}”, the company of another application.",
+        "motivation-letter": "The motivation letter still names “{{name}}”, the company of another application."
+      },
+      "job": {
+        "cover-letter": "The cover letter still names “{{name}}”, the position of another application.",
+        "motivation-letter": "The motivation letter still names “{{name}}”, the position of another application."
+      },
+      "address": "The address of the company has no street or no city."
+    },
+    "mark_applied": "Mark as applied",
+    "marked_applied": "Status set to “Applied”, with today's date."
+  },
+  "contact_data": {
+    "section_title": "Senders",
+    "hint": "Name and contact details are printed on every document. Each application chooses its sender and may adapt it; new applications get the standard.",
+    "active": "Standard",
+    "use": "Make standard",
+    "use_named": "Make “{{title}}” the standard for new applications",
+    "actions": "Actions for {{title}}",
+    "new": "New sender",
+    "empty": "No sender created yet.",
+    "import": "Import sender",
+    "activated": "“{{title}}” is now the standard for new applications.",
+    "saved": "Sender “{{title}}” saved.",
+    "overwritten": "Sender “{{title}}” saved.",
+    "deleted": "Sender deleted.",
+    "imported": "Sender “{{title}}” imported.",
+    "confirm_delete": "Really delete the sender “{{title}}”?",
+    "confirm_delete_header": "Delete sender?",
+    "chosen_first": "“{{title}}” is now the standard sender for new applications.",
+    "choose_other": "Choose another"
+  },
+  "assistant": {
+    "from_posting": "Create from job posting",
+    "draft": "Let the assistant draft the cover letter",
+    "documents": "Write the PDFs into the application folder",
+    "started": "The assistant is working on it. You can keep working.",
+    "failed": "The assistant could not do it: {{error}}",
+    "done": {
+      "prepare": "Application for {{company}} created, with the posting and a draft of the cover letter. Notes on the draft are in its folder.",
+      "draft": "Draft of the cover letter done. Notes on the draft are in the application folder.",
+      "documents": "Wrote {{count}} PDFs into the application folder."
+    },
+    "posting_dialog": {
+      "header": "Application from a job posting",
+      "hint": "Paste the link to the job posting or its text. The assistant creates a folder with the posting in the application folder, fills in position and company and drafts the cover letter. Read the draft carefully afterwards.",
+      "posting": "Link or text of the job posting",
+      "start": "Start assistant"
+    }
+  },
+  "folder": {
+    "section_title": "Application folder",
+    "hint": "Connect the folder that holds your applications. Each application goes as “application-manager.json” into a subfolder of its company; CV, senders, photo and signature go as “stammdaten.json” into the folder itself. Other tools can then work with them, and what they change there comes into the app. The newer side wins.",
+    "unsupported": "This browser cannot connect folders. Use Chrome, Edge, Vivaldi or another Chromium-based browser.",
+    "connect": "Connect folder",
+    "access_needed": "Connected to “{{name}}”. After a restart the browser asks for access again.",
+    "grant_access": "Allow access",
+    "connected": "Connected to “{{name}}”. Changes are synced automatically.",
+    "last_sync": "Last synced on {{time}}.",
+    "sync": "Sync now",
+    "change": "Choose another folder",
+    "disconnect": "Disconnect",
+    "synced": "Folder synced: {{imported}} taken over, {{written}} written.",
+    "indicator": {
+      "synced": "Application folder synced.",
+      "synced_short": "Synced",
+      "syncing": "Syncing the application folder …",
+      "syncing_short": "Syncing …",
+      "failed": "The last sync with the application folder failed.",
+      "failed_short": "Error",
+      "access": "The browser needs access to the application folder again.",
+      "access_short": "Access",
+      "off": "",
+      "off_short": "",
+      "last": "Last {{time}}."
+    },
+    "failed": "The last sync failed. Check that the folder still exists and sync again.",
+    "location": {
+      "label": "Folder of the application in the applications folder",
+      "none": "Not synced yet"
+    },
+    "move": {
+      "header": "Change the folder of the application",
+      "new": "New folder (company/position)",
+      "existing": "Existing folder",
+      "choose": "Choose a folder",
+      "confirm": "Move",
+      "open": "Move to another folder …",
+      "done": "Application moved to “{{path}}”.",
+      "current_label": "Lies in:",
+      "target_label": "New place:"
+    }
+  },
+  "backup": {
+    "section_title": "Full backup",
+    "hint": "Saves all applications, the CV, the senders, the signature and the photo in one file. Before importing you see what is added and what is replaced.",
+    "export": "Export backup",
+    "import": "Import backup",
+    "imported": "Backup imported (new applications: {{applications}}, new senders: {{contactData}}).",
+    "import_undone": "Import undone.",
+    "nothing_new": "The backup contains nothing that is not already here.",
+    "confirm": {
+      "header": "Import backup?",
+      "message": "“{{file}}” changes the following:",
+      "accept": "Import",
+      "replaces_cv": "The CV is replaced.",
+      "adds_cv": "The CV is taken over.",
+      "replaces_photo": "The photo is replaced.",
+      "adds_photo": "The photo is taken over.",
+      "replaces_signature": "The signature is replaced.",
+      "adds_signature": "The signature is taken over.",
+      "adds_applications": "New applications: {{count}}",
+      "adds_contact_data": "New senders: {{count}}",
+      "skips": "Already here and skipped: {{count}}",
+      "adds_status_table": "Own fields and layouts of the status table are taken over.",
+      "adds_document_kinds": "Own document kinds are taken over."
+    }
+  },
+  "letter": {
+    "change_salutation": "Change salutation",
+    "salutation": "Salutation",
+    "recipients": {
+      "title": "Recipients and salutation",
+      "empty": "Without recipients, the contact person or “Sehr geehrte Damen und Herren” is used.",
+      "add": "Add recipient",
+      "remove": "Remove recipient {{n}}",
+      "gender": "Salutation",
+      "gender_f": "Ms",
+      "gender_m": "Mr",
+      "name": "Last name",
+      "recipient_n": "Recipient {{n}}",
+      "confirm_remove_header": "Delete recipient?",
+      "confirm_remove": "Really delete the recipient “{{name}}”?"
+    },
+    "custom_salutation": {
+      "label": "Custom salutation (optional)",
+      "hint": "For example “Liebes Recruiting-Team,”. Replaces the salutation built from the recipients."
+    },
+    "body": {
+      "title": "Text",
+      "hint": "Separate paragraphs with a blank line."
+    },
+    "closing": {
+      "label": "Closing"
+    },
+    "signature": {
+      "alt": "Your signature",
+      "missing": "No signature.",
+      "add": "Add it under “My data”"
+    },
+    "salutation_done": "Done",
+    "foreign_company": "The text names “{{name}}” ({{count}}×), the company of another application.",
+    "foreign_company_show": "Show in the text",
+    "foreign_job": "The text names “{{name}}” ({{count}}×), the position of another application."
+  },
+  "cover_letter": {
+    "address": {
+      "title": "Address",
+      "change": "Change address",
+      "done": "Done",
+      "empty": "No address yet."
+    },
+    "body": {
+      "label": "Text of the cover letter"
+    },
+    "subject": {
+      "title": "Subject",
+      "label": "Subject",
+      "hint": "Leave empty for “{{subject}}”."
+    }
+  },
+  "motivation_letter": {
+    "heading": {
+      "title": "Heading",
+      "label": "Heading",
+      "hint": "For example “What excites me about this position”."
+    },
+    "body": {
+      "label": "Text of the motivation letter"
+    }
+  },
+  "cv": {
+    "type_label": "CV",
+    "kind": {
+      "header": "Name & job title",
+      "photo": "Photo",
+      "contact": "Contact",
+      "rule": "Divider",
+      "text": "Text",
+      "timeline": "Timeline",
+      "skills": "Skills",
+      "levels": "List with levels",
+      "list": "List"
+    },
+    "add": {
+      "label": "Add block",
+      "kind": {
+        "header": "Add name & job title",
+        "photo": "Add photo",
+        "contact": "Add contact",
+        "rule": "Add divider",
+        "text": "Add text",
+        "timeline": "Add timeline",
+        "skills": "Add skills",
+        "levels": "Add list with levels",
+        "list": "Add list"
+      }
+    },
+    "block": {
+      "tools": "Tools of the block",
+      "move": "Move block",
+      "edit": "Edit in the form",
+      "more": "Settings of the block",
+      "hidden": "Hidden",
+      "width_edge": "Change width",
+      "empty": "{{kind}}, still empty",
+      "edit_named": "Edit {{kind}}",
+      "select_hint": "Click a block of the CV to edit it."
+    },
+    "format": {
+      "label": "Formatting",
+      "bold": "Bold",
+      "italic": "Italic",
+      "underline": "Underlined",
+      "bold_letter": "B",
+      "italic_letter": "I",
+      "underline_letter": "U"
+    },
+    "field": {
+      "heading": "Heading",
+      "text": "Text",
+      "item": "Point",
+      "category": "Category",
+      "skills": "Skills",
+      "label": "Label",
+      "level": "Level",
+      "level_n": "Level {{n}} of 5"
+    },
+    "fixed": {
+      "no_sender": "Name and job title come from your sender.",
+      "no_photo": "No photo stored yet.",
+      "no_contact": "The contact details come from your sender.",
+      "master_data": "Enter them under “My data”"
+    },
+    "entry": {
+      "add": "Add entry",
+      "add_category": "Add category",
+      "add_item": "Add point",
+      "move": "Move {{name}} (drag or arrow keys)"
+    },
+    "menu": {
+      "width": "Width",
+      "third": "A third of the page",
+      "half": "Half the page",
+      "two_thirds": "Two thirds of the page",
+      "full": "Full",
+      "position": "Position",
+      "align": {
+        "left": "Left",
+        "center": "Center",
+        "right": "Right"
+      },
+      "font_size": "Font size",
+      "smaller": "Smaller",
+      "larger": "Larger",
+      "reset_size": "{{size}} %, reset to 100 %",
+      "text_align": "Alignment",
+      "distribute": "Distribute columns evenly",
+      "row_up": "One row up",
+      "row_down": "One row down",
+      "own_row": "Move to a row of its own",
+      "tint": "Tint the column",
+      "untint": "Remove the tint of the column",
+      "hide": "Hide",
+      "show": "Show",
+      "remove": "Remove block"
+    },
+    "look": {
+      "label": "Look",
+      "reset_size": "{{size}} pt, reset to 11 pt",
+      "arrangement": "Arrangement",
+      "template": {
+        "classic": "Classic",
+        "sidebar": "Sidebar",
+        "two-columns": "Two columns"
+      }
+    },
+    "form": {
+      "label": "Edit block",
+      "items": "Points",
+      "done": "Done"
+    },
+    "timeline": {
+      "entry_n": "Entry {{n}}",
+      "item_n": "Point {{n}}"
+    },
+    "skills": {
+      "category_n": "Category {{n}}"
+    },
+    "import": {
+      "label": "Import CV",
+      "confirm": "The CV is replaced by the file. “Undo” takes it back.",
+      "accept": "Replace",
+      "done": "CV imported.",
+      "confirm_header": "Replace CV?"
+    },
+    "remove": {
+      "block": {
+        "header": "Remove block?",
+        "message": "Really remove {{name}}?"
+      },
+      "entry": {
+        "header": "Delete entry?",
+        "message": "Really delete the entry “{{name}}”?"
+      },
+      "category": {
+        "header": "Delete category?",
+        "message": "Really delete category “{{name}}”?"
+      },
+      "point": {
+        "header": "Delete point?",
+        "message": "Really delete the point “{{name}}”?"
+      }
+    },
+    "context": {
+      "copy": "Copy",
+      "cut": "Cut"
+    },
+    "zoom": {
+      "readable": "Reading size",
+      "whole_page": "Show the whole page"
+    },
+    "variants": {
+      "label": "Template",
+      "standard": "Standard",
+      "actions": "Actions for the template",
+      "hint": "Templates are CVs for all applications. Each application chooses one and can adapt it for itself.",
+      "add": "New template as a copy",
+      "add_header": "New template",
+      "add_hint": "The new template starts as a copy of “{{title}}”.",
+      "title": "Name of the template",
+      "title_hint": "For example “Leadership” or “Part-time”.",
+      "rename_header": "Rename template",
+      "added": "Template “{{title}}” created.",
+      "deleted": "Template “{{title}}” deleted.",
+      "confirm_delete_header": "Delete template?",
+      "confirm_delete": "Delete template “{{title}}”? Applications that use it print the standard CV afterwards.",
+      "standard_hint": "“Standard” always stays and keeps its name.",
+      "page_title": "CV · {{title}}"
+    },
+    "own": {
+      "title": "CV · {{application}}",
+      "missing": "This application has no version of the CV of its own.",
+      "back": "Back to the application"
+    },
+    "list": {
+      "label": "Blocks of the CV",
+      "up": "Move “{{kind}}” up",
+      "down": "Move “{{kind}}” down",
+      "page_view": "Show as page",
+      "list_view": "Show as list"
+    }
+  },
+  "master_data": {
+    "usage_cleared": "No sender is the standard anymore.",
+    "confirm_discard": "There are unsaved changes to the sender. Discard them anyway?",
+    "form": {
+      "new_title": "New sender",
+      "edit_title": "Edit sender",
+      "title": "Name of the data set",
+      "title_hint": "For example “Private”. Only for you, not printed.",
+      "name": "Full name",
+      "job_title": "Job title",
+      "job_title_hint": "Printed below the name on the CV.",
+      "street": "Street and number",
+      "city": "Postcode and city",
+      "email": "Email",
+      "phone": "Phone",
+      "urls": "Links",
+      "url_n": "Link {{n}}",
+      "add_url": "Add link",
+      "confirm_remove_url_header": "Delete link?",
+      "confirm_remove_url": "Really delete the link “{{name}}”?"
+    },
+    "confirm_discard_header": "Discard changes?"
+  },
+  "media": {
+    "updated": "Updated {{date}}"
+  },
+  "photo": {
+    "title": "Photo",
+    "replace_short": "Replace",
+    "actions": "More actions for the photo",
+    "none": "No photo uploaded yet.",
+    "upload": "Upload photo",
+    "replace": "Replace photo",
+    "alt": "Your application photo",
+    "default_title": "Photo",
+    "uploaded": "Photo saved.",
+    "deleted": "Photo deleted.",
+    "confirm_delete": "Really delete the photo?",
+    "confirm_delete_shown": "Really delete the photo? It is shown on the CV.",
+    "confirm_delete_header": "Delete photo?",
+    "export": "Download photo",
+    "delete": "Delete photo"
+  },
+  "signature": {
+    "title": "Signature",
+    "redraw_short": "Redraw",
+    "actions": "More actions for the signature",
+    "none": "No signature yet. It appears on cover and motivation letters.",
+    "draw": "Draw signature",
+    "redraw": "Redraw signature",
+    "import": "Import PNG or PDF",
+    "export": "Download as PNG",
+    "alt": "Signature “{{title}}”",
+    "default_title": "Signature",
+    "saved": "Signature “{{title}}” saved.",
+    "imported": "Signature “{{title}}” imported.",
+    "deleted": "Signature deleted.",
+    "confirm_delete": "Really delete signature “{{title}}”?",
+    "dialog": {
+      "header": "Draw signature",
+      "title_label": "Name of the signature",
+      "title_hint": "For example “Formal”. Only for you, not printed."
+    },
+    "pad": {
+      "label": "Drawing area for the signature",
+      "hint": "Sign with mouse, pen or finger. Without a pointing device you can import a signature as PNG or PDF.",
+      "clear": "Clear",
+      "save": "Use signature"
+    },
+    "confirm_delete_header": "Delete signature?",
+    "delete": "Delete signature"
+  },
+  "primeng": {
+    "accept": "Yes",
+    "reject": "No",
+    "emptyMessage": "No entries",
+    "emptyFilterMessage": "No matches",
+    "aria": {
+      "close": "Close",
+      "expand": "Expand",
+      "collapse": "Collapse",
+      "trueLabel": "On",
+      "falseLabel": "Off",
+      "previous": "Scroll back",
+      "next": "Scroll forward",
+      "firstPageLabel": "First page",
+      "prevPageLabel": "Previous page",
+      "nextPageLabel": "Next page",
+      "lastPageLabel": "Last page",
+      "pageLabel": "Page {page}",
+      "maximizeLabel": "Maximize",
+      "minimizeLabel": "Restore size"
+    }
+  },
+  "migration": {
+    "done": "Data of the previous version taken over: {{profiles}} profiles, {{contactData}} senders, {{images}} images.",
+    "applications": "Profiles turned into applications: {{applications}} applications. CV: {{cv}}.",
+    "skipped_cvs": "{{count}} more CVs were not taken over. They stay in the database and in backups."
+  },
+  "name_dialog": {
+    "duplicate": "This position at this company exists already.",
+    "template": "Take letters from",
+    "template_hint": "Optional: the cover letter and motivation letter of an existing application as a starting point.",
+    "needs_name": "Enter a position or a company."
+  },
+  "duplicates": {
+    "title": "Duplicate applications",
+    "hint": "Applications to the same position at a company spelled the same or alike, e.g. copies or typos. Merging keeps one application, which takes what you choose from the other; its files move into the folder of the one that stays, and the other is deleted.",
+    "none": "No duplicate applications found.",
+    "merge": "Merge",
+    "merge_pair": "Merge {{first}} and {{second}}",
+    "manual": "Merge two other applications",
+    "keep": "Stays",
+    "take_from": "Taken over and deleted",
+    "merged": "Applications merged into “{{title}}”.",
+    "dialog": {
+      "header": "Merge applications",
+      "stays": "Stays",
+      "goes": "Taken over and deleted",
+      "swap": "Swap sides",
+      "fields": "Which counts?",
+      "same": "Both applications hold the same details.",
+      "files": "Files of the second application",
+      "file_move": "moves over",
+      "empty": "(empty)",
+      "file_same": "the same file is there already – the copy is left out",
+      "file_rename": "different content – kept as \"… (2)\"",
+      "whole_letter": "Show the whole text"
+    },
+    "fields": {
+      "posting": {
+        "job": "Position",
+        "companyName": "Company",
+        "contactPerson": "Contact person",
+        "companyStreet": "Street",
+        "companyCity": "Postcode and city",
+        "recipients": "Recipients",
+        "language": "Language"
+      },
+      "coverLetter": "Cover letter",
+      "motivationLetter": "Motivation letter",
+      "tracking": {
+        "status": "Status",
+        "unsolicited": "Unsolicited",
+        "recruiter": "Recruitment agency",
+        "location": "Place of work",
+        "appliedOn": "Applied on",
+        "confirmedOn": "Confirmed on",
+        "invitedOn": "Invited on",
+        "lastContactOn": "Last contact",
+        "source": "Found via",
+        "postingUrl": "Job posting",
+        "salary": "Salary or pay scale",
+        "notes": "Notes",
+        "feedback": "Feedback",
+        "reapply": "Apply again",
+        "offeredOn": "Offer on",
+        "rejectedOn": "Rejected on"
+      }
+    }
+  },
+  "admin": {
+    "title": "Admin",
+    "hint": "Tools for your own use. This area exists only in the local build; the public product does not contain it."
+  },
+  "account": {
+    "title": "Account and sync",
+    "hint": "With an account your data lives on the server and is the same on all your devices. The app keeps working offline; changes go out as soon as the network is back. Without an account everything stays on this device.",
+    "name": "Name",
+    "email": "Email address",
+    "password": "Password",
+    "sign_in": "Sign in",
+    "sign_up": "Create account",
+    "magic_link": "Send a link by mail",
+    "to_sign_up": "No account yet? Create one",
+    "to_sign_in": "Have an account? Sign in",
+    "code": "Code from your authenticator app",
+    "verify": "Confirm",
+    "signed_in": "Signed in as {{email}}.",
+    "syncing": "Syncing …",
+    "offline": "Server not reachable right now; changes will be sent later.",
+    "last_sync": "Last synced on {{time}}.",
+    "sync": "Sync now",
+    "sign_out": "Sign out",
+    "check_mail": "We sent a mail to {{email}}. Follow the link in it.",
+    "conflicts": "{{count}} change(s) of this device were older than the server's and were kept as a copy.",
+    "conflict_copies": "{{count}} older version(s) of this device are kept as copies. They come up when the same application was changed on two devices; the newer version counts.",
+    "passkey_sign_in": "Sign in with a passkey",
+    "passkeys": "Passkeys",
+    "passkeys_hint": "With a passkey you sign in with your fingerprint, face or device PIN, without a password.",
+    "passkey_add": "Add a passkey",
+    "passkey_default_name": "Passkey",
+    "passkey_delete": "Delete passkey “{{name}}”",
+    "passkeys_none": "No passkeys yet.",
+    "passkey_added": "Passkey added.",
+    "signed_in_short": "Signed in.",
+    "export_title": "Export your data",
+    "conflicts_clear": "Discard copies",
+    "conflicts_clear_header": "Discard older versions?",
+    "conflicts_clear_confirm": "{{count}} older version(s) of this device will be deleted. Your applications stay as they are: these are only copies of states that were changed on another device since.",
+    "conflicts_cleared": "Older versions discarded."
+  },
+  "agent": {
+    "title": "AI agent",
+    "hint": "Connect your own AI agent (e.g. Claude) to your data through MCP. It can read everything but change nothing itself: its suggestions appear here and only take effect when you accept them.",
+    "suggestions": "Suggestions",
+    "no_suggestions": "No open suggestions.",
+    "missing": "This application is not (or no longer) on this device.",
+    "no_change": "The suggestion matches the current state already.",
+    "accept": "Accept",
+    "reject": "Reject",
+    "accepted": "Suggestion accepted.",
+    "refresh": "Reload suggestions",
+    "tokens": "Access tokens",
+    "token": "New access token",
+    "token_once": "Copy the token now and enter it in your agent. It will not be shown again.",
+    "copy": "Copy",
+    "done": "Done",
+    "last_used": "last used on {{time}}",
+    "never_used": "never used",
+    "revoke": "Delete token “{{name}}”",
+    "token_name": "Name of the token",
+    "token_name_placeholder": "e.g. Claude Code on the Mac",
+    "create": "Create token",
+    "section": {
+      "meta": "Title",
+      "posting": "Job posting",
+      "coverLetter": "Cover letter",
+      "motivationLetter": "Motivation letter",
+      "tracking": "Status and history",
+      "data": "CV"
+    },
+    "connections": "Connected apps",
+    "connections_none": "No app connected through OAuth yet. Add a custom connector with this address in claude.ai or Claude Desktop:",
+    "connected_since": "since {{date}}",
+    "disconnect": "Disconnect “{{name}}”",
+    "before": "Previous content",
+    "connector_url": "Address for the connector",
+    "copy_url": "Copy address",
+    "copied": "Copied"
+  },
+  "billing": {
+    "title": "Subscription",
+    "free": "You are on the free plan: up to {{max}} applications on the server, no own AI agent; documents only in the application folder on your device.",
+    "canceled": "Your subscription has ended.",
+    "manage": "Manage subscription",
+    "limited": "{{count}} new application(s) stay only on this device until there is room (subscription, or delete applications).",
+    "paid": "Your plan “{{plan}}” is active.",
+    "paid_until": "Your plan “{{plan}}” is active; next payment on {{date}}.",
+    "storage": "Space for documents on the server",
+    "storage_none": "On the free plan documents are not kept on the server. Connect an application folder and they go there.",
+    "plans": {
+      "standard": {
+        "name": "Standard",
+        "text": "unlimited applications, own AI agent, {{space}} for documents on the server.",
+        "monthly": "Standard monthly",
+        "yearly": "Standard yearly"
+      },
+      "plus": {
+        "name": "Plus",
+        "text": "everything in Standard and {{space}} for documents on the server.",
+        "monthly": "Plus monthly",
+        "yearly": "Plus yearly"
+      }
+    },
+    "change": {
+      "plus": "Switch to Plus",
+      "standard": "Switch to Standard",
+      "plus_header": "Switch to Plus?",
+      "plus_confirm": "Plus applies right away, in the same billing period as before. The payment provider charges the difference for the rest of the period at once, prorated.",
+      "standard_header": "Switch to Standard?",
+      "standard_confirm": "Standard applies right away, and the payment provider credits the difference, prorated. Standard has less space for documents: if more is stored already, it stays readable, but new uploads wait until there is room.",
+      "plus_done": "Your plan is now Plus.",
+      "standard_done": "Your plan is now Standard."
+    }
+  },
+  "stored_documents": {
+    "title": "Documents",
+    "hint": "Posting, documents sent, answers of the company: uploaded documents are kept on the server and are on all your devices. How much space you have depends on your plan.",
+    "empty": "No documents yet.",
+    "upload": "Upload a document",
+    "download": "Download “{{name}}”",
+    "delete": "Delete “{{name}}”",
+    "offline": "Documents need a connection to the server.",
+    "uploaded": "“{{name}}” uploaded.",
+    "export": "Export everything as ZIP",
+    "export_hint": "All applications in folders by company and job, with their documents and all data as JSON.",
+    "confirm_delete": "Delete “{{name}}” for good? This cannot be undone.",
+    "confirm_delete_header": "Delete document",
+    "hint_folder": "New documents go into the folder of this application on your device and take no space on the server.",
+    "in_folder": "In the application folder",
+    "on_server": "On the server",
+    "open": "Open “{{name}}”",
+    "add_to_folder": "Add document",
+    "saved": "Saved “{{name}}” in the folder of the application.",
+    "confirm_delete_folder": "Delete “{{name}}” from the folder of the application? The file is then gone from your device too.",
+    "no_space": "On the free plan documents are not kept on the server. Connect an application folder in the settings and they go there, or subscribe.",
+    "nowhere": "Documents need a place: connect an application folder on your device in the settings, or sign in."
+  },
+  "ai": {
+    "title": "AI on the server",
+    "provider": {
+      "subscription": "AI tasks run on your Claude subscription (this local build only).",
+      "user-key": "AI tasks run with your own API key; Anthropic bills you directly.",
+      "platform": "AI tasks run on the platform's access.",
+      "none": "No provider is set up for AI tasks. You can connect your own agent (see AI agent)."
+    },
+    "key_hint": "Store your own Anthropic API key. It is kept encrypted and never shown again.",
+    "key": "Anthropic API key",
+    "save_key": "Save key",
+    "key_stored": "Own key stored (…{{last4}}).",
+    "delete_key": "Delete key",
+    "draft": "Prepare the cover letter with AI",
+    "draft_ready": "The draft is ready.",
+    "drafting": "The AI is writing the draft … This takes about a minute.",
+    "suggestion": {
+      "header": "Suggestion",
+      "pending": "There is a suggestion for this application.",
+      "pending_many": "There are {{count}} suggestions for this application.",
+      "show": "View",
+      "notes": "Notes",
+      "before": "Previous content",
+      "empty": "(empty)",
+      "accept": "Accept",
+      "reject": "Discard",
+      "later": "Decide later",
+      "accepted": "Accepted. \"Undo\" brings back the previous text.",
+      "rejected": "Suggestion discarded."
+    }
+  },
+  "inbox": {
+    "title": "Mail inbox",
+    "check": "Check now",
+    "unavailable": "The inbox cannot be reached: is the API running with ADMIN_EMAIL and MAIL_IMAP_*, and are you signed in as the admin?",
+    "empty": "No open mails.",
+    "application": "Application",
+    "follow": "Set the status to “{{status}}”",
+    "file": "File as document",
+    "dismiss": "Dismiss",
+    "filed": "Mail filed.",
+    "checked": "{{count}} new mail(s) found.",
+    "kind": {
+      "acknowledgement": "Acknowledgement",
+      "rejection": "Rejection",
+      "invitation": "Invitation",
+      "offer": "Offer",
+      "other": "Other",
+      "unrelated": "Unrelated"
+    }
+  },
+  "connect": {
+    "title": "Allow the connection",
+    "loading": "Loading the request …",
+    "missing": "This connection request is unknown or has expired. Start connecting again in the app that wants access.",
+    "sign_in_first": "“{{client}}” wants to connect to your applications. Sign in first.",
+    "consent_title": "Allow access?",
+    "consent": "“{{client}}” wants to access your applications as {{email}}. It will be able to:",
+    "can_read": "read applications, CV and sender data,",
+    "can_create": "create new applications as drafts,",
+    "can_suggest": "suggest changes, which you accept or reject in the settings.",
+    "back_to": "Afterwards you return to {{host}}. You can disconnect at any time under Settings → AI agent.",
+    "allow": "Allow",
+    "deny": "Deny"
+  },
+  "accent": {
+    "label": "Accent colour",
+    "button": "Colour",
+    "own_color": "Own colour",
+    "shared": "Applies to the cover letter, the motivation letter and the CV.",
+    "names": {
+      "0": "Green (default)",
+      "1": "Blue",
+      "2": "Navy",
+      "3": "Violet",
+      "4": "Burgundy",
+      "5": "Orange",
+      "6": "Olive",
+      "7": "Slate"
+    },
+    "hint_own": "Applies to the cover letter, the motivation letter and the CV of this application.",
+    "hint_shared": "The colour belongs to the template “{{title}}”: it changes for all three documents of every application that uses this template.",
+    "hint_template": "Also applies to the letters of the applications that use this template.",
+    "template_changed": "Colour of the template “{{title}}” changed. It applies to every application that uses this template.",
+    "only_here": "Change for this application only"
+  },
+  "tutorial": {
+    "progress": "Step {{step}} of {{count}}",
+    "steps_label": "Steps of the tutorial",
+    "step_n": "Step {{step}}: {{title}}",
+    "back": "Back",
+    "next": "Next",
+    "finish": "Done",
+    "close": "Close the tutorial",
+    "steps": {
+      "welcome": {
+        "title": "Welcome to Application Manager",
+        "text": "Here you write your job applications and keep an eye on how each one stands. This tour shows you the places of the app. While you have no application yet, you see three examples; they disappear when you close the tour. You can start it again in the settings."
+      },
+      "master_data": {
+        "title": "First: who you are",
+        "text": "Under “Meine Daten” you create your sender: name, address and contact details. It is printed in the head of every document; without it there is no PDF. Your photo and your signature go here as well."
+      },
+      "cv": {
+        "title": "Your CV",
+        "text": "You edit the CV right on the page: click into a text and write. You can add blocks, move them and set them side by side. It is used for all applications; later you can adapt it for a single one."
+      },
+      "application": {
+        "title": "Creating an application",
+        "text": "This is the list of your applications. “Neue Bewerbung” (on a phone the round plus) asks for the company and the position. In the application you write the cover letter and the motivation letter; the salutation is built from the recipients. Saving happens by itself."
+      },
+      "pdf": {
+        "title": "From text to PDF",
+        "text": "Every document becomes a finished PDF. On a wide screen it stands next to the text when the PDF preview is switched on; on a phone you open it with “PDF-Vorschau öffnen”. “PDF herunterladen” gives you one document or all at once. If a copied letter still names another company, the app warns you first."
+      },
+      "status": {
+        "title": "Keeping track",
+        "text": "The page “Status” shows all applications as a table. You change status, dates and notes right in the row; it is saved as soon as you leave the field. A click on a column title sorts, and with the checkboxes on the left you change several applications at once."
+      },
+      "status_table": {
+        "title": "Your own table",
+        "text": "With the three dots to the right of the layout you create a layout of your own. In it you add columns, also fields of your own such as “Priority”, and drag column titles to another place; the menu at a column title renames or hides it. An entry always belongs to the application: switching the layout or hiding a column loses nothing."
+      },
+      "status_import": {
+        "title": "Bringing in a table you already have",
+        "text": "Have you kept your applications in a spreadsheet so far? Save it as CSV and choose “CSV importieren” at the top. You assign each column of the file to a field; dates and statuses are converted to fit. Rows are recognized by company and position, and for unknown rows the app creates new applications if you like."
+      },
+      "account": {
+        "title": "On several devices",
+        "text": "Without an account everything stays on this device. With an account under “Konto und Synchronisierung” your data is the same on your computer and your phone. The app keeps working offline; changes are sent as soon as there is a connection again."
+      },
+      "folder": {
+        "title": "The application folder",
+        "text": "Here you connect a folder of your computer. In it the app creates a subfolder for every application, by company and position, and keeps it up to date. Put the PDFs you sent and the answers there, and everything about an application is in one place. This works in Chrome, Edge and related browsers on a computer."
+      },
+      "backup": {
+        "title": "The backup",
+        "text": "“Sicherung exportieren” saves everything in one file: applications, CV, senders, photo and signature. Keep it somewhere safe. When importing you see beforehand what is added and what is replaced; what is already there is skipped."
+      },
+      "duplicates": {
+        "title": "Applications that exist twice",
+        "text": "If there are two applications to the same position at the same or a similarly spelled company, for example after an import or because of a typing mistake, the app lists them here. “Zusammenführen” shows the differences, and you choose for each part which one counts. One application stays, the other is deleted."
+      },
+      "appearance": {
+        "title": "Light, dark and help",
+        "text": "Under “Darstellung” you choose the color scheme. “System” follows your device and turns dark with it in the evening; the white pages of the preview are then dimmed too, if you like. At the very bottom, under “Hilfe”, you start this tour again. Good luck with your applications!"
+      },
+      "letters": {
+        "title": "Further letters",
+        "text": "Does an application need more than a cover letter and a motivation letter, for example a short profile? On the tab “Weitere Schreiben” of an application you create as many as you like. Recipient, salutation, closing and signature are fixed; you write the text freely, with headings and lists if you like."
+      },
+      "coach": {
+        "title": "Writing aid of the AI",
+        "text": "The AI helps you with the cover letter in two steps; here you see it with an example. You paste the job posting, the AI compares it with your CV and gives you short points: strengths, gaps and tips. You add notes of your own. Only on request does a draft come out of that. The top of the page says whether the AI is active for you and what it takes."
+      }
+    }
+  },
+  "extra_letters": {
+    "label": "Letter",
+    "actions": "Actions for the further letters",
+    "add": "New letter",
+    "add_header": "New letter",
+    "rename_header": "Rename letter",
+    "name": "Name of the letter",
+    "name_hint": "Printed at the top right of the page and used for the file name, for example “Short profile”.",
+    "empty_title": "No further letter yet",
+    "empty": "Next to the cover letter and the motivation letter you can create any further letters here. Recipient, salutation, closing and signature are as in every letter; you write the text freely.",
+    "heading_title": "Heading",
+    "heading": "Heading (optional)",
+    "heading_hint": "Printed above the salutation. Leave empty if the letter needs none.",
+    "confirm_delete_header": "Delete letter?",
+    "confirm_delete": "“{{title}}” will be deleted. “Undo” takes it back.",
+    "address_hint": "The recipient applies to all letters of the application; you change it on the tab “Stelle” or in the cover letter.",
+    "body": "Text of the letter",
+    "body_edit": "Edit the text of the letter",
+    "body_hint": "Separate paragraphs with a blank line. Markdown is shown as soon as you leave the field: # heading, - list, **bold**, *italic*."
+  },
+  "coach": {
+    "title": "Writing aid for the cover letter",
+    "subtitle": "First prompts from the job posting and your CV, then a draft if you want one.",
+    "posting": "Job posting",
+    "posting_hint": "Paste the text of the posting or take it from the linked file. The AI compares it with the CV of this application and writes no letter yet.",
+    "analyze": "Analyse",
+    "analyze_again": "Analyse again",
+    "analyzing": "The AI reads the posting and the CV … This takes about half a minute.",
+    "analysis_ready": "The analysis is ready.",
+    "overview": "Overview of the analysis",
+    "strengths": "Strengths",
+    "gaps": "Gaps",
+    "distinction": "What sets you apart",
+    "none": "Nothing found.",
+    "criteria_title": "What your cover letter should answer",
+    "criteria_hint": "Note your own points under each heading. They are the basis for the draft and take priority over everything the AI assumes.",
+    "answer": "Your notes",
+    "criteria": {
+      "value": {
+        "title": "Value for the company",
+        "question": "Which concrete problem do you solve for the employer?"
+      },
+      "skills": {
+        "title": "Skills and proof",
+        "question": "Which fitting skills and experience do you bring, and how do you prove them?"
+      },
+      "motivation": {
+        "title": "Motivation and connection",
+        "question": "Why exactly this role and exactly this company?"
+      },
+      "culture": {
+        "title": "Cultural fit",
+        "question": "Which way of working or attitude fits the team and the company?"
+      },
+      "opening": {
+        "title": "Opening and formalities",
+        "question": "How do you open, and which details belong in it (start date, salary expectation, next step)?"
+      }
+    },
+    "draft": "Create a draft of the cover letter",
+    "draft_hint": "When you are ready, the AI creates a draft. It arrives as a suggestion you accept or reject; your text is not changed by itself. With notes of your own it gets more personal.",
+    "draft_hint_answers": "The AI creates the draft from the posting, the CV, the analysis and your notes; your notes take priority. It arrives as a suggestion you accept or reject.",
+    "answer_for": "Your notes: {{title}}",
+    "example": {
+      "title": "Writing aid of the AI (example)",
+      "hint": "This is what the writing aid looks like on the tab “Anschreiben” of an application. The posting, the analysis and the notes here are made up and are not saved.",
+      "active": "The AI is active for you. You find the writing aid on the tab “Anschreiben” of every application, right above the letter.",
+      "inactive": "The AI is currently not activated for you.",
+      "needed": "The app works completely without AI. If you want to use the writing aid, you need:",
+      "need_account": "an account you are signed in with (Einstellungen → “Konto und Synchronisierung”), and",
+      "need_provider": "access to an AI: the subscription or, where offered, your own Anthropic API key (Einstellungen → “KI im Server”).",
+      "to_settings": "To the settings",
+      "only": "This is only an example. In a real application this button starts the AI."
+    },
+    "posting_text": "Text of the job posting",
+    "use_file": "Take the text from the file",
+    "use_file_replace_header": "Replace the text?",
+    "use_file_replace": "The field already holds text. Replace it with the text from “{{name}}”?",
+    "use_file_replace_accept": "Replace",
+    "used_file": "Took the text from “{{name}}”.",
+    "count": "{{count}} points",
+    "hint": "Tip"
+  },
+  "app_update": {
+    "ready": "A new version is ready.",
+    "reload": "Reload",
+    "broken": "This version of the app is incomplete in storage. Reloading fixes it."
+  },
+  "storage": {
+    "used": "{{used}} of {{limit}} used",
+    "used_unlimited": "{{used}} used"
+  },
+  "document_kinds": {
+    "label": "Kind",
+    "create": "New kind …",
+    "name": "Name of the kind",
+    "kind_of": "Kind of “{{name}}”",
+    "builtin": {
+      "posting": "Job posting",
+      "cover-letter": "Cover letter",
+      "motivation-letter": "Motivation letter",
+      "cv": "CV",
+      "other": "Other"
+    },
+    "uploaded_here": "Uploaded for this page:",
+    "title": "Document kinds",
+    "hint": "Your own kinds, e.g. for further letters such as a list of projects. The fixed kinds (job posting, cover letter, motivation letter, CV, other) are always there.",
+    "empty": "No own kind yet.",
+    "rename": "Rename “{{title}}”",
+    "delete": "Delete “{{title}}”",
+    "confirm_delete_header": "Delete document kind?",
+    "confirm_delete": "Delete “{{title}}”? Documents of this kind then count as “Other”.",
+    "added": "Added document kind “{{title}}”."
+  },
+  "demo": {
+    "notice": "Demo with sample data. Everything you change stays in this browser only."
+  }
+}
