@@ -4,7 +4,14 @@
 
 ## English
 
-<!-- TODO(Patrick): two or three sentences about yourself – role, focus, what you are looking for. -->
+I am a full-stack developer with almost eight years of experience, focused on **Angular,
+TypeScript and Java backends**, and several years of building **native Android and iOS apps**.
+What drives me: automation, smart home and everything around AI and agentic engineering.
+
+My own apps are mostly **offline-capable PWAs without cloud lock-in**. I care about a clean
+architecture, tests, accessibility, and UI that is clear and practical to use.
+
+I am looking for a **permanent position**, preferably in my region or remote.
 
 My projects live in private repositories. This repository shows **how** I build them: the
 architecture I use, the rules I write code by, how I work with coding agents, and selected
@@ -50,7 +57,15 @@ They show the code as it is, not code written for this page.
 
 ## Deutsch
 
-<!-- TODO(Patrick): zwei, drei Sätze über dich – Rolle, Schwerpunkt, was du suchst. -->
+Ich bin Full-Stack-Entwickler mit knapp acht Jahren Erfahrung, mit Schwerpunkt **Angular,
+TypeScript und Java-Backends**, und habe mehrere Jahre **native Android- und iOS-Apps**
+entwickelt. Was mich begeistert: Automatisierung, Smart Home und alles rund um KI und Agentic
+Engineering.
+
+Meine eigenen Apps sind meist **offline-fähige PWAs ohne Cloud-Zwang**. Mir sind eine saubere
+Architektur, Tests, Barrierefreiheit und eine klare, praktische Bedienung wichtig.
+
+Ich suche eine **Festanstellung**, bevorzugt in meiner Region oder remote.
 
 Meine Projekte liegen in privaten Repositories. Dieses Repository zeigt, **wie** ich sie baue:
 die Architektur, nach der ich arbeite, die Regeln, nach denen ich Code schreibe, wie ich mit
