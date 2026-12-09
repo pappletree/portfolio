@@ -92,9 +92,9 @@ Locally only the fast checks run (lint, single tests); full builds and E2E suite
 
 ### 5. Ship with notes
 
-- Every release gets **release notes** in German and English, bundled with the app, shown once
-  after an update. They describe exactly the build they ship with and work offline.
-- Apps ship as **one Docker image**; the backend serves the frontend. Deployment is a single
+- In the Gym Tracker, every release gets **release notes** in German and English, bundled with
+  the app, shown once after an update. They describe exactly the build they ship with and work offline.
+- Apps with a backend ship as **one Docker image**; the backend serves the frontend. Deployment is a single
   command; nothing is deployed from a feature branch.
 
 ### 6. Learn and write it down
@@ -196,10 +196,10 @@ E2E-Suiten laufen in der CI.
 
 ### 5. Mit Release Notes ausliefern
 
-- Jedes Release bekommt **Release Notes** auf Deutsch und Englisch, die mit der App ausgeliefert
-  und nach einem Update einmal angezeigt werden. Sie beschreiben genau den Build, mit dem sie
+- Im Gym Tracker bekommt jedes Release **Release Notes** auf Deutsch und Englisch, die mit der App
+  ausgeliefert und nach einem Update einmal angezeigt werden. Sie beschreiben genau den Build, mit dem sie
   kommen, und funktionieren offline.
-- Apps werden als **ein Docker-Image** ausgeliefert; das Backend liefert das Frontend. Das
+- Apps mit Backend werden als **ein Docker-Image** ausgeliefert; das Backend liefert das Frontend. Das
   Deployment ist ein einziger Befehl; von einem Feature-Branch wird nichts deployt.
 
 ### 6. Lernen und aufschreiben
