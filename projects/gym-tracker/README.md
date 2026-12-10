@@ -5,8 +5,8 @@
 ## English
 
 Offline-first PWA for planning and logging strength workouts: plans with sets and rest timers, a
-fast workout logger with "last time" values and personal records, history, progress charts and
-an exercise library.
+fast workout logger with "last time" values and personal records, history, progress charts, an
+exercise library and a short tutorial for the first start.
 
 **Demo:** [https://pappletree.github.io/portfolio/gym-tracker/](https://pappletree.github.io/portfolio/gym-tracker/) – runs entirely in the browser with sample data.
 
@@ -16,15 +16,15 @@ an exercise library.
 | --- | --- |
 | ![Start page with the training rotation](screenshots/home.png) | ![Progress over three months](screenshots/progress.png) |
 | _Start page with the training rotation_ | _Progress over three months_ |
-| ![A completed workout](screenshots/workout.png) | ![Exercise library by muscle group](screenshots/exercises.png) |
-| _A completed workout_ | _Exercise library by muscle group_ |
+| ![A completed workout](screenshots/workout.png) | ![Exercise library, one muscle group open](screenshots/exercises.png) |
+| _A completed workout_ | _Exercise library, one muscle group open_ |
 
 **Phone**
 
-| | | |
-| --- | --- | --- |
-| ![Start page](screenshots/phone-home.png) | ![Logging a set during a workout](screenshots/phone-workout.png) | ![Progress](screenshots/phone-progress.png) |
-| _Start page_ | _Logging a set during a workout_ | _Progress_ |
+| | | | |
+| --- | --- | --- | --- |
+| ![Start page](screenshots/phone-home.png) | ![Logging a set during a workout](screenshots/phone-workout.png) | ![Progress](screenshots/phone-progress.png) | ![The tutorial on the first start](screenshots/phone-tutorial.png) |
+| _Start page_ | _Logging a set during a workout_ | _Progress_ | _The tutorial on the first start_ |
 
 ### Stack
 
@@ -55,6 +55,10 @@ an exercise library.
 - **Accessible charts without a chart library.** Each chart offers its values as a paged data
   table; long series are thinned with Largest-Triangle-Three-Buckets, which keeps peaks such as
   records visible.
+- **Every feature described, and a tutorial built on it.** Each feature has a description in
+  plain language, in English and German, that changes together with the feature. The tutorial
+  shown on the first start draws its texts from these descriptions and shows the real page
+  behind each step.
 
 ### Excerpt: a domain rule as a pure function
 
@@ -158,7 +162,8 @@ its example (store, page and presentational component).
 
 Offline-fähige PWA zum Planen und Protokollieren von Krafttraining: Pläne mit Sätzen und
 Pausentimern, ein schneller Trainingslogger mit Werten vom „letzten Mal" und persönlichen
-Rekorden, Verlauf, Fortschrittsdiagramme und eine Übungsbibliothek.
+Rekorden, Verlauf, Fortschrittsdiagramme, eine Übungsbibliothek und ein kurzes Tutorial für den
+ersten Start.
 
 **Demo:** [https://pappletree.github.io/portfolio/gym-tracker/](https://pappletree.github.io/portfolio/gym-tracker/) – läuft komplett im Browser, mit Beispieldaten.
 
@@ -168,15 +173,15 @@ Rekorden, Verlauf, Fortschrittsdiagramme und eine Übungsbibliothek.
 | --- | --- |
 | ![Startseite mit Trainingsrotation](screenshots/home.png) | ![Fortschritt über drei Monate](screenshots/progress.png) |
 | _Startseite mit Trainingsrotation_ | _Fortschritt über drei Monate_ |
-| ![Ein abgeschlossenes Training](screenshots/workout.png) | ![Übungsbibliothek nach Muskelgruppen](screenshots/exercises.png) |
-| _Ein abgeschlossenes Training_ | _Übungsbibliothek nach Muskelgruppen_ |
+| ![Ein abgeschlossenes Training](screenshots/workout.png) | ![Übungsbibliothek, eine Muskelgruppe geöffnet](screenshots/exercises.png) |
+| _Ein abgeschlossenes Training_ | _Übungsbibliothek, eine Muskelgruppe geöffnet_ |
 
 **Smartphone**
 
-| | | |
-| --- | --- | --- |
-| ![Startseite](screenshots/phone-home.png) | ![Satz erfassen im laufenden Training](screenshots/phone-workout.png) | ![Fortschritt](screenshots/phone-progress.png) |
-| _Startseite_ | _Satz erfassen im laufenden Training_ | _Fortschritt_ |
+| | | | |
+| --- | --- | --- | --- |
+| ![Startseite](screenshots/phone-home.png) | ![Satz erfassen im laufenden Training](screenshots/phone-workout.png) | ![Fortschritt](screenshots/phone-progress.png) | ![Das Tutorial beim ersten Start](screenshots/phone-tutorial.png) |
+| _Startseite_ | _Satz erfassen im laufenden Training_ | _Fortschritt_ | _Das Tutorial beim ersten Start_ |
 
 ### Stack
 
@@ -210,6 +215,10 @@ Rekorden, Verlauf, Fortschrittsdiagramme und eine Übungsbibliothek.
 - **Barrierefreie Diagramme ohne Diagrammbibliothek.** Jedes Diagramm bietet seine Werte als
   seitenweise Datentabelle an; lange Reihen werden mit Largest-Triangle-Three-Buckets ausgedünnt,
   das Spitzen wie Rekorde sichtbar hält.
+- **Jedes Feature beschrieben, darauf baut ein Tutorial auf.** Zu jedem Feature gibt es eine
+  Beschreibung in einfacher Sprache, auf Deutsch und Englisch, die sich zusammen mit dem Feature
+  ändert. Das Tutorial beim ersten Start bezieht seine Texte aus diesen Beschreibungen und zeigt
+  hinter jedem Schritt die echte Seite.
 
 ### Auszug: eine Domänenregel als reine Funktion
 
