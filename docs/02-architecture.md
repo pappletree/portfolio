@@ -63,9 +63,13 @@ flowchart TB
 | MVVM role | Where                    | Responsibility                                                              |
 | --------- | ------------------------ | --------------------------------------------------------------------------- |
 | Model     | `domain/`, `application/` | Data, business rules as pure functions, use cases, persistence **ports**    |
-| ViewModel | `features/*/state/`      | Loads data, derives what the view shows (`computed`), runs use cases        |
+| ViewModel | `features/*/state/`      | The **feature store**: holds the page's state, loads data, derives what the view shows (`computed`), runs use cases |
 | View      | `features/*/pages/`      | Container: connects store and components, no component-library imports     |
 | View      | `features/*/ui/`, `ui/`  | Presentational: data in via `input()`, intent out via `output()`            |
+
+**Store** is the name the Angular world uses for this ViewModel: one object per page that holds
+its state as signals and offers methods for what the user can do. The apps build it with
+`signalStore` from `@ngrx/signals` ([details below](#viewmodel-the-feature-store)).
 
 Data flows in one direction: **state down, intent up.** A presentational component never changes
 state itself; it emits what the user wants, the page passes it to the store.
@@ -133,8 +137,27 @@ const NO_DATA = pattern(
 },
 ```
 
-A wrong import fails CI with a message that explains the rule. That matters even more when
-coding agents write code (see [Working with coding agents](04-coding-agents.md)).
+How it works:
+
+1. ESLint checks every `import`. For each folder the config lists what that folder must not
+   import (`no-restricted-imports`), each pattern with a message.
+2. A file that breaks the rule gets an error with exactly that message. Example – a domain file
+   that imports Angular:
+
+   ```
+   src/app/domain/logic/personal-records.ts
+     1:1  error  '@angular/core' import is restricted from being used by a pattern.
+                 The domain is framework-free TypeScript  @typescript-eslint/no-restricted-imports
+   ```
+
+3. The check runs in three places: in the editor (red underline while typing), with
+   `npm run lint` before every push, and in CI – a pull request with such an error never turns
+   green and cannot be merged unnoticed.
+
+The messages are written for whoever broke the rule – a person or a coding agent. An agent runs
+`npm run lint` before it pushes (its instructions say so), reads the error and learns from the
+message what to do instead; it does not have to know the architecture by heart (see
+[Working with coding agents](04-coding-agents.md)).
 
 ### Model: ports and adapters
 
@@ -389,9 +412,13 @@ flowchart TB
 | MVVM-Rolle | Wo                        | Aufgabe                                                                       |
 | ---------- | ------------------------- | ----------------------------------------------------------------------------- |
 | Model      | `domain/`, `application/` | Daten, Geschäftsregeln als reine Funktionen, Use Cases, Persistenz-**Ports**  |
-| ViewModel  | `features/*/state/`       | Lädt Daten, leitet ab, was die View zeigt (`computed`), führt Use Cases aus   |
+| ViewModel  | `features/*/state/`       | Der **Feature-Store**: hält den Zustand der Seite, lädt Daten, leitet ab, was die View zeigt (`computed`), führt Use Cases aus |
 | View       | `features/*/pages/`       | Container: verbindet Store und Komponenten, keine Imports der Komponentenbibliothek |
 | View       | `features/*/ui/`, `ui/`   | Präsentation: Daten rein über `input()`, Absicht raus über `output()`         |
+
+**Store** nennt man in der Angular-Welt dieses ViewModel: ein Objekt pro Seite, das ihren Zustand
+als Signals hält und Methoden für alles anbietet, was der Nutzer tun kann. Die Apps bauen es mit
+`signalStore` aus `@ngrx/signals` ([Details unten](#viewmodel-der-feature-store)).
 
 Daten fließen in eine Richtung: **Zustand nach unten, Absicht nach oben.** Eine
 Präsentationskomponente ändert nie selbst Zustand; sie meldet, was der Nutzer will, die Page gibt
@@ -460,9 +487,27 @@ const NO_DATA = pattern(
 },
 ```
 
-Ein falscher Import lässt die CI scheitern, mit einer Meldung, die die Regel erklärt. Das zählt
-umso mehr, wenn Coding Agents Code schreiben (siehe
-[Arbeit mit Coding Agents](04-coding-agents.md#deutsch)).
+So funktioniert es:
+
+1. ESLint prüft jeden `import`. Für jeden Ordner steht in der Konfiguration, was er nicht
+   importieren darf (`no-restricted-imports`), jedes Muster mit einer Meldung.
+2. Eine Datei, die gegen die Regel verstößt, bekommt einen Fehler mit genau dieser Meldung.
+   Beispiel – eine Datei der Domain, die Angular importiert:
+
+   ```
+   src/app/domain/logic/personal-records.ts
+     1:1  error  '@angular/core' import is restricted from being used by a pattern.
+                 The domain is framework-free TypeScript  @typescript-eslint/no-restricted-imports
+   ```
+
+3. Die Prüfung läuft an drei Stellen: im Editor (rote Unterstreichung beim Tippen), mit
+   `npm run lint` vor jedem Push und in der CI – ein Pull Request mit so einem Fehler wird nie grün
+   und lässt sich nicht unbemerkt mergen.
+
+Die Meldungen sind für den geschrieben, der die Regel bricht – Mensch oder Coding Agent. Ein Agent
+führt vor dem Push `npm run lint` aus (so steht es in seinen Anweisungen), liest den Fehler und
+erfährt aus der Meldung, was er stattdessen tun soll; er muss die Architektur nicht auswendig
+kennen (siehe [Arbeit mit Coding Agents](04-coding-agents.md#deutsch)).
 
 ### Modell: Ports und Adapter
 

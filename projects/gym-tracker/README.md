@@ -57,8 +57,11 @@ an exercise library.
 
 ### Excerpt: a domain rule as a pure function
 
-Estimated one-rep max and personal records. No Angular, no storage – just the rule, documented
-where it is not obvious:
+A **domain rule** is knowledge about the subject itself – here strength training – independent of
+screens and storage: how the maximal weight for one repetition is estimated, and what counts as a
+personal record. A **pure function** computes its result from its inputs only: no database, no
+Angular, no clock. The same input always gives the same output, so the rule is easy to read and to
+test (the test follows below). Comments explain what is not obvious:
 
 ```ts
 /** Above this rep count, 1RM estimates become too inaccurate to be useful. */
@@ -207,8 +210,12 @@ Rekorden, Verlauf, Fortschrittsdiagramme und eine Übungsbibliothek.
 
 ### Auszug: eine Domänenregel als reine Funktion
 
-Geschätztes Ein-Wiederholungs-Maximum (1RM) und persönliche Rekorde. Kein Angular, kein Speicher –
-nur die Regel, dokumentiert, wo sie nicht offensichtlich ist:
+Eine **Domänenregel** ist Wissen über das Fachgebiet selbst – hier Krafttraining –, unabhängig von
+Bildschirmen und Speicher: wie das Maximalgewicht für eine Wiederholung geschätzt wird und was als
+persönlicher Rekord zählt. Eine **reine Funktion** berechnet ihr Ergebnis nur aus ihren Eingaben:
+keine Datenbank, kein Angular, keine Uhr. Gleiche Eingabe ergibt immer dasselbe Ergebnis, deshalb
+ist die Regel leicht zu lesen und zu testen (der Test folgt unten). Kommentare erklären, was nicht
+offensichtlich ist:
 
 ```ts
 /** Above this rep count, 1RM estimates become too inaccurate to be useful. */
