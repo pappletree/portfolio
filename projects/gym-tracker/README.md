@@ -10,12 +10,21 @@ an exercise library.
 
 **Demo:** [https://pappletree.github.io/portfolio/gym-tracker/](https://pappletree.github.io/portfolio/gym-tracker/) – runs entirely in the browser with sample data.
 
+**Desktop**
+
 | | |
 | --- | --- |
 | ![Start page with the training rotation](screenshots/home.png) | ![Progress over three months](screenshots/progress.png) |
 | _Start page with the training rotation_ | _Progress over three months_ |
-| ![A completed workout with records](screenshots/workout.png) | ![Plans on a phone](screenshots/phone-plans.png) |
-| _A completed workout with records_ | _Plans on a phone_ |
+| ![A completed workout](screenshots/workout.png) | ![Exercise library by muscle group](screenshots/exercises.png) |
+| _A completed workout_ | _Exercise library by muscle group_ |
+
+**Phone**
+
+| | | |
+| --- | --- | --- |
+| ![Start page](screenshots/phone-home.png) | ![Logging a set during a workout](screenshots/phone-workout.png) | ![Progress](screenshots/phone-progress.png) |
+| _Start page_ | _Logging a set during a workout_ | _Progress_ |
 
 ### Stack
 
@@ -32,8 +41,9 @@ an exercise library.
 ### Highlights
 
 - **Offline-first with sync.** IndexedDB is the source of truth for the UI. Every local write is
-  recorded in an outbox **in the same transaction**; a sync engine pushes it and pulls remote
-  changes by an opaque cursor. Pulled records never overwrite local records with unpushed
+  recorded **in the same transaction** in an outbox – a queue of changes not yet sent. A sync
+  engine sends the queue and fetches remote changes with a cursor, a marker of how far it has
+  read, so each round fetches only what is new. Pulled records never overwrite local records with unpushed
   changes.
 - **One-line persistence switch.** `local`, `sync` or `remote` – features never notice (see
   [Architecture](../../docs/02-architecture.md#model-ports-and-adapters)).
@@ -48,8 +58,11 @@ an exercise library.
 
 ### Excerpt: a domain rule as a pure function
 
-Estimated one-rep max and personal records. No Angular, no storage – just the rule, documented
-where it is not obvious:
+A **domain rule** is knowledge about the subject itself – here strength training – independent of
+screens and storage: how the maximal weight for one repetition is estimated, and what counts as a
+personal record. A **pure function** computes its result from its inputs only: no database, no
+Angular, no clock. The same input always gives the same output, so the rule is easy to read and to
+test (the test follows below). Comments explain what is not obvious:
 
 ```ts
 /** Above this rep count, 1RM estimates become too inaccurate to be useful. */
@@ -149,12 +162,21 @@ Rekorden, Verlauf, Fortschrittsdiagramme und eine Übungsbibliothek.
 
 **Demo:** [https://pappletree.github.io/portfolio/gym-tracker/](https://pappletree.github.io/portfolio/gym-tracker/) – läuft komplett im Browser, mit Beispieldaten.
 
+**Desktop**
+
 | | |
 | --- | --- |
 | ![Startseite mit Trainingsrotation](screenshots/home.png) | ![Fortschritt über drei Monate](screenshots/progress.png) |
 | _Startseite mit Trainingsrotation_ | _Fortschritt über drei Monate_ |
-| ![Ein abgeschlossenes Training mit Rekorden](screenshots/workout.png) | ![Pläne auf dem Smartphone](screenshots/phone-plans.png) |
-| _Ein abgeschlossenes Training mit Rekorden_ | _Pläne auf dem Smartphone_ |
+| ![Ein abgeschlossenes Training](screenshots/workout.png) | ![Übungsbibliothek nach Muskelgruppen](screenshots/exercises.png) |
+| _Ein abgeschlossenes Training_ | _Übungsbibliothek nach Muskelgruppen_ |
+
+**Smartphone**
+
+| | | |
+| --- | --- | --- |
+| ![Startseite](screenshots/phone-home.png) | ![Satz erfassen im laufenden Training](screenshots/phone-workout.png) | ![Fortschritt](screenshots/phone-progress.png) |
+| _Startseite_ | _Satz erfassen im laufenden Training_ | _Fortschritt_ |
 
 ### Stack
 
@@ -171,8 +193,10 @@ Rekorden, Verlauf, Fortschrittsdiagramme und eine Übungsbibliothek.
 ### Highlights
 
 - **Offline-first mit Synchronisation.** IndexedDB ist die Quelle der Wahrheit für die
-  Oberfläche. Jeder lokale Schreibvorgang landet **in derselben Transaktion** in einer Outbox;
-  eine Sync-Engine schiebt sie hoch und holt Änderungen über einen undurchsichtigen Cursor. Vom
+  Oberfläche. Jeder lokale Schreibvorgang landet **in derselben Transaktion** in einer Outbox –
+  einer Warteschlange noch nicht gesendeter Änderungen. Eine Sync-Engine schickt sie ab und holt
+  Änderungen vom Server über einen Cursor, eine Markierung, wie weit sie schon gelesen hat, sodass
+  jede Runde nur Neues holt. Vom
   Server geholte Datensätze überschreiben nie lokale Datensätze mit noch nicht übertragenen
   Änderungen.
 - **Persistenz-Wechsel in einer Zeile.** `local`, `sync` oder `remote` – die Features merken davon
@@ -189,8 +213,12 @@ Rekorden, Verlauf, Fortschrittsdiagramme und eine Übungsbibliothek.
 
 ### Auszug: eine Domänenregel als reine Funktion
 
-Geschätztes Ein-Wiederholungs-Maximum (1RM) und persönliche Rekorde. Kein Angular, kein Speicher –
-nur die Regel, dokumentiert, wo sie nicht offensichtlich ist:
+Eine **Domänenregel** ist Wissen über das Fachgebiet selbst – hier Krafttraining –, unabhängig von
+Bildschirmen und Speicher: wie das Maximalgewicht für eine Wiederholung geschätzt wird und was als
+persönlicher Rekord zählt. Eine **reine Funktion** berechnet ihr Ergebnis nur aus ihren Eingaben:
+keine Datenbank, kein Angular, keine Uhr. Gleiche Eingabe ergibt immer dasselbe Ergebnis, deshalb
+ist die Regel leicht zu lesen und zu testen (der Test folgt unten). Kommentare erklären, was nicht
+offensichtlich ist:
 
 ```ts
 /** Above this rep count, 1RM estimates become too inaccurate to be useful. */

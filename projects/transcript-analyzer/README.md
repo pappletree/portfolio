@@ -12,12 +12,21 @@ folder on the user's device – in my case straight into my
 
 **Demo:** [https://pappletree.github.io/portfolio/transcript-analyzer/](https://pappletree.github.io/portfolio/transcript-analyzer/) – the app with a simulated server and sample videos.
 
+**Desktop**
+
 | | |
 | --- | --- |
 | ![Pipeline status at a glance](screenshots/overview.png) | ![Archive of summarized videos](screenshots/archive.png) |
 | _Pipeline status at a glance_ | _Archive of summarized videos_ |
-| ![Summary of a video](screenshots/summary.png) | ![Summary on a phone](screenshots/phone-summary.png) |
-| _Summary of a video_ | _Summary on a phone_ |
+| ![Summary of a video](screenshots/summary.png) | ![Watched playlists](screenshots/playlists.png) |
+| _Summary of a video_ | _Watched playlists_ |
+
+**Phone**
+
+| | | |
+| --- | --- | --- |
+| ![Overview](screenshots/phone-overview.png) | ![Archive](screenshots/phone-archive.png) | ![Summary](screenshots/phone-summary.png) |
+| _Overview_ | _Archive_ | _Summary_ |
 
 ### Stack
 
@@ -154,12 +163,21 @@ dem Gerät des Nutzers – bei mir direkt in mein [Second Brain](../../docs/04-c
 
 **Demo:** [https://pappletree.github.io/portfolio/transcript-analyzer/](https://pappletree.github.io/portfolio/transcript-analyzer/) – die App mit simuliertem Server und Beispielvideos.
 
+**Desktop**
+
 | | |
 | --- | --- |
 | ![Zustand der Verarbeitung auf einen Blick](screenshots/overview.png) | ![Archiv der zusammengefassten Videos](screenshots/archive.png) |
 | _Zustand der Verarbeitung auf einen Blick_ | _Archiv der zusammengefassten Videos_ |
-| ![Zusammenfassung eines Videos](screenshots/summary.png) | ![Zusammenfassung auf dem Smartphone](screenshots/phone-summary.png) |
-| _Zusammenfassung eines Videos_ | _Zusammenfassung auf dem Smartphone_ |
+| ![Zusammenfassung eines Videos](screenshots/summary.png) | ![Beobachtete Playlists](screenshots/playlists.png) |
+| _Zusammenfassung eines Videos_ | _Beobachtete Playlists_ |
+
+**Smartphone**
+
+| | | |
+| --- | --- | --- |
+| ![Übersicht](screenshots/phone-overview.png) | ![Archiv](screenshots/phone-archive.png) | ![Zusammenfassung](screenshots/phone-summary.png) |
+| _Übersicht_ | _Archiv_ | _Zusammenfassung_ |
 
 ### Stack
 

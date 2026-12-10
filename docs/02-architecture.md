@@ -63,9 +63,13 @@ flowchart TB
 | MVVM role | Where                    | Responsibility                                                              |
 | --------- | ------------------------ | --------------------------------------------------------------------------- |
 | Model     | `domain/`, `application/` | Data, business rules as pure functions, use cases, persistence **ports**    |
-| ViewModel | `features/*/state/`      | Loads data, derives what the view shows (`computed`), runs use cases        |
+| ViewModel | `features/*/state/`      | The **feature store**: holds the page's state, loads data, derives what the view shows (`computed`), runs use cases |
 | View      | `features/*/pages/`      | Container: connects store and components, no component-library imports     |
 | View      | `features/*/ui/`, `ui/`  | Presentational: data in via `input()`, intent out via `output()`            |
+
+**Store** is the name the Angular world uses for this ViewModel: one object per page that holds
+its state as signals and offers methods for what the user can do. The apps build it with
+`signalStore` from `@ngrx/signals` ([details below](#viewmodel-the-feature-store)).
 
 Data flows in one direction: **state down, intent up.** A presentational component never changes
 state itself; it emits what the user wants, the page passes it to the store.
@@ -133,13 +137,38 @@ const NO_DATA = pattern(
 },
 ```
 
-A wrong import fails CI with a message that explains the rule. That matters even more when
-coding agents write code (see [Working with coding agents](04-coding-agents.md)).
+How it works:
+
+1. ESLint checks every `import`. For each folder the config lists what that folder must not
+   import (`no-restricted-imports`), each pattern with a message.
+2. A file that breaks the rule gets an error with exactly that message. Example – a domain file
+   that imports Angular:
+
+   ```
+   src/app/domain/logic/personal-records.ts
+     1:1  error  '@angular/core' import is restricted from being used by a pattern.
+                 The domain is framework-free TypeScript  @typescript-eslint/no-restricted-imports
+   ```
+
+3. The check runs in three places: in the editor (red underline while typing), with
+   `npm run lint` before every push, and in CI – a pull request with such an error never turns
+   green and cannot be merged unnoticed.
+
+The messages are written for whoever broke the rule – a person or a coding agent. An agent runs
+`npm run lint` before it pushes (its instructions say so), reads the error and learns from the
+message what to do instead; it does not have to know the architecture by heart (see
+[Working with coding agents](04-coding-agents.md)).
 
 ### Model: ports and adapters
 
-The application layer depends on abstract repositories in `domain/ports`. Abstract classes
-instead of interfaces double as Angular DI tokens, without the domain importing Angular:
+A **port** describes what the app needs from the outside world, without saying how – e.g.
+"load all workouts" or "save this exercise". An **adapter** implements a port with a concrete
+technology: IndexedDB in the browser, HTTP to a server, or an in-memory list in tests. The rest of
+the app only knows the ports, so an adapter can be replaced without touching it.
+
+The ports are abstract repository classes in `domain/ports`. Abstract classes instead of
+interfaces double as Angular DI tokens (what `inject()` looks up), without the domain importing
+Angular:
 
 ```ts
 /**
@@ -163,7 +192,8 @@ export abstract class WorkoutSessionRepository extends EntityRepository<WorkoutS
 }
 ```
 
-Only the composition root chooses the adapter – switching persistence is one line:
+Only the **composition root** – `app.config.ts`, the one place where the app is assembled at
+startup – chooses the adapter. Switching persistence is one line:
 
 ```ts
 // app.config.ts
@@ -320,12 +350,15 @@ services, stores and pages stay as they are.
 
 ### Variations between the apps
 
-- **Gym Tracker** – offline-first: IndexedDB is the source of truth for the UI, a sync engine
-  pushes an outbox and pulls by cursor; the Spring Boot backend delivers the app only after login.
+- **Gym Tracker** – offline-first: IndexedDB is the source of truth for the UI. A sync engine
+  sends the local changes collected in an **outbox** (a queue of writes not yet sent) and fetches
+  remote changes with a **cursor** (a marker of how far it has read, so each round fetches only
+  what is new). The Spring Boot backend delivers the app only after login.
 - **Transcript Analyzer** – the server is the single data source (processing needs it anyway),
   so there is only a remote adapter; the FastAPI backend serves the app.
-- **Application Manager** – no backend at all; everything lives in IndexedDB. Two build
-  _flavors_ from one code base keep developer-only features out of the public bundle.
+- **Application Manager** – no backend at all; everything lives in IndexedDB. Three build
+  _flavors_ from one code base (local, production, demo) keep developer-only features out of the
+  public bundle.
 
 ## Deutsch
 
@@ -388,9 +421,13 @@ flowchart TB
 | MVVM-Rolle | Wo                        | Aufgabe                                                                       |
 | ---------- | ------------------------- | ----------------------------------------------------------------------------- |
 | Model      | `domain/`, `application/` | Daten, Geschäftsregeln als reine Funktionen, Use Cases, Persistenz-**Ports**  |
-| ViewModel  | `features/*/state/`       | Lädt Daten, leitet ab, was die View zeigt (`computed`), führt Use Cases aus   |
+| ViewModel  | `features/*/state/`       | Der **Feature-Store**: hält den Zustand der Seite, lädt Daten, leitet ab, was die View zeigt (`computed`), führt Use Cases aus |
 | View       | `features/*/pages/`       | Container: verbindet Store und Komponenten, keine Imports der Komponentenbibliothek |
 | View       | `features/*/ui/`, `ui/`   | Präsentation: Daten rein über `input()`, Absicht raus über `output()`         |
+
+**Store** nennt man in der Angular-Welt dieses ViewModel: ein Objekt pro Seite, das ihren Zustand
+als Signals hält und Methoden für alles anbietet, was der Nutzer tun kann. Die Apps bauen es mit
+`signalStore` aus `@ngrx/signals` ([Details unten](#viewmodel-der-feature-store)).
 
 Daten fließen in eine Richtung: **Zustand nach unten, Absicht nach oben.** Eine
 Präsentationskomponente ändert nie selbst Zustand; sie meldet, was der Nutzer will, die Page gibt
@@ -459,14 +496,38 @@ const NO_DATA = pattern(
 },
 ```
 
-Ein falscher Import lässt die CI scheitern, mit einer Meldung, die die Regel erklärt. Das zählt
-umso mehr, wenn Coding Agents Code schreiben (siehe
-[Arbeit mit Coding Agents](04-coding-agents.md#deutsch)).
+So funktioniert es:
+
+1. ESLint prüft jeden `import`. Für jeden Ordner steht in der Konfiguration, was er nicht
+   importieren darf (`no-restricted-imports`), jedes Muster mit einer Meldung.
+2. Eine Datei, die gegen die Regel verstößt, bekommt einen Fehler mit genau dieser Meldung.
+   Beispiel – eine Datei der Domain, die Angular importiert:
+
+   ```
+   src/app/domain/logic/personal-records.ts
+     1:1  error  '@angular/core' import is restricted from being used by a pattern.
+                 The domain is framework-free TypeScript  @typescript-eslint/no-restricted-imports
+   ```
+
+3. Die Prüfung läuft an drei Stellen: im Editor (rote Unterstreichung beim Tippen), mit
+   `npm run lint` vor jedem Push und in der CI – ein Pull Request mit so einem Fehler wird nie grün
+   und lässt sich nicht unbemerkt mergen.
+
+Die Meldungen sind für den geschrieben, der die Regel bricht – Mensch oder Coding Agent. Ein Agent
+führt vor dem Push `npm run lint` aus (so steht es in seinen Anweisungen), liest den Fehler und
+erfährt aus der Meldung, was er stattdessen tun soll; er muss die Architektur nicht auswendig
+kennen (siehe [Arbeit mit Coding Agents](04-coding-agents.md#deutsch)).
 
 ### Modell: Ports und Adapter
 
-Die Application-Schicht hängt von abstrakten Repositories in `domain/ports` ab. Abstrakte Klassen
-statt Interfaces dienen zugleich als Angular-DI-Tokens, ohne dass die Domain Angular importiert:
+Ein **Port** beschreibt, was die App von außen braucht, ohne zu sagen wie – z. B. „alle Trainings
+laden" oder „diese Übung speichern". Ein **Adapter** setzt einen Port mit einer konkreten Technik
+um: IndexedDB im Browser, HTTP zu einem Server oder eine Liste im Speicher für Tests. Der Rest der
+App kennt nur die Ports, deshalb lässt sich ein Adapter austauschen, ohne ihn anzufassen.
+
+Die Ports sind abstrakte Repository-Klassen in `domain/ports`. Abstrakte Klassen statt Interfaces
+dienen zugleich als Angular-DI-Tokens (das, wonach `inject()` sucht), ohne dass die Domain Angular
+importiert:
 
 ```ts
 /**
@@ -490,7 +551,8 @@ export abstract class WorkoutSessionRepository extends EntityRepository<WorkoutS
 }
 ```
 
-Nur der Composition Root wählt den Adapter – die Persistenz zu wechseln ist eine Zeile:
+Nur der **Composition Root** – `app.config.ts`, die einzige Stelle, an der die App beim Start
+zusammengesetzt wird – wählt den Adapter – die Persistenz zu wechseln ist eine Zeile:
 
 ```ts
 // app.config.ts
@@ -647,11 +709,13 @@ Services, Stores und Pages bleiben, wie sie sind.
 
 ### Unterschiede zwischen den Apps
 
-- **Gym Tracker** – offline-first: IndexedDB ist die Quelle der Wahrheit für die Oberfläche, eine
-  Sync-Engine schiebt eine Outbox hoch und holt Änderungen per Cursor; das Spring-Boot-Backend
-  liefert die App erst nach dem Login aus.
+- **Gym Tracker** – offline-first: IndexedDB ist die Quelle der Wahrheit für die Oberfläche. Eine
+  Sync-Engine schickt die lokalen Änderungen, die in einer **Outbox** gesammelt werden (einer
+  Warteschlange noch nicht gesendeter Schreibvorgänge), und holt Änderungen vom Server über einen
+  **Cursor** (eine Markierung, wie weit sie schon gelesen hat, sodass jede Runde nur Neues holt).
+  Das Spring-Boot-Backend liefert die App erst nach dem Login aus.
 - **Transcript Analyzer** – der Server ist die einzige Datenquelle (die Verarbeitung braucht ihn
   ohnehin), daher gibt es nur einen Remote-Adapter; das FastAPI-Backend liefert die App aus.
-- **Application Manager** – gar kein Backend; alles liegt in IndexedDB. Zwei Build-_Flavors_ aus
-  einer Codebasis halten Funktionen, die nur für den Entwickler gedacht sind, aus dem öffentlichen
-  Bundle heraus.
+- **Application Manager** – gar kein Backend; alles liegt in IndexedDB. Drei Build-_Flavors_
+  aus einer Codebasis (local, production, demo) halten Funktionen, die nur für den Entwickler
+  gedacht sind, aus dem öffentlichen Bundle heraus.

@@ -12,37 +12,45 @@ review. Each rule has a reason – a rule without one gets removed.
 - **Business rules are pure functions in `domain/logic`**, with tests. No framework, no I/O.
   Stores and services call them instead of re-implementing them.
 - **HTTP only in `data/remote`, storage only in `data/local`.** Adapters are selected only in
-  the composition root (`app.config.ts`).
+  the composition root – `app.config.ts`, the one place where the app is assembled.
 - **Only presentational components import the UI library.** Pages wire the store to the UI.
 - **Layer boundaries live in `eslint.config.js`.** They are never weakened, and
   `eslint-disable` is not a way around them.
-- **The domain is consumed through its barrels** (`domain/logic`, `domain/models`) – its public
-  API. All other layers import files directly.
+- **The domain is consumed through its barrels** – an `index.ts` per folder that re-exports what
+  others may use (`domain/logic`, `domain/models`). That is its public API; internal helpers stay
+  hidden. All other layers import files directly.
 
 _Why:_ when every app looks the same inside, I find any piece of code in seconds, and so does
 anyone else.
 
 ### Components (Angular)
 
-- One component per file, named after its selector (`app-progress-filters` → `progress-filters.ts`).
-- `OnPush`, inline templates, signal APIs (`input()`, `output()`, `model()`), `inject()` instead
-  of constructor injection.
-- Template members are `protected`, inputs and outputs `readonly`.
-- Native control flow (`@if`, `@for`), no `ngClass` / `ngStyle`; `host` instead of `@HostBinding`.
+- One component per file, named after its selector (`app-progress-filters` → `progress-filters.ts`)
+  – the file is found from the template without searching.
+- `OnPush` and signal APIs (`input()`, `output()`, `model()`): a component renders again only when
+  one of its signals changes, which keeps large pages fast and makes data flow visible.
+- Inline templates: template and logic of a small component are read together, in one file.
+- `inject()` instead of constructor injection – shorter, and works the same in stores and functions.
+- Template members are `protected` (the template may use them, other classes may not), inputs and
+  outputs `readonly` (a component never replaces them).
+- Native control flow (`@if`, `@for`) and class/style bindings instead of `ngClass` / `ngStyle`;
+  `host` instead of `@HostBinding` – the current Angular way, with less code and better types.
 - **Reuse before building:** existing component in `ui/` → component library (API, tokens,
   pass-through options) → Angular CDK → own component. A wrapper moves into `ui/` on its second
-  use, not before.
+  use, not before – one use does not tell yet what should be shared.
 
 ### State
 
-- One feature store per page (`signalStore`), provided by the page.
-- Derived values are `computed`, never copied into state.
+- One feature store per page (`signalStore`), provided by the page: it lives exactly as long as
+  the page, and two pages never share state by accident.
+- Derived values are `computed`, never copied into state – a copy can go stale, a `computed`
+  cannot.
 - `effect()` only to talk to the outside world (storage, reload on change) – never to sync one
-  signal into another.
+  signal into another; such chains are hard to follow and cause extra renders.
 - No two-way binding (`[(ngModel)]`) into store state; components emit intent, the store
-  decides.
-- Edits are optimistic where the user types (debounced writes, serialized per entity), so an
-  older save never overwrites a newer one.
+  decides. Every change goes through one method, which can validate and save it.
+- Where the user types, edits show at once and are saved a moment later, one save after another
+  per entity, so an older save never overwrites a newer one.
 
 ### Data and domain
 
@@ -121,12 +129,14 @@ Regel hat einen Grund – eine Regel ohne Grund wird gestrichen.
 - **Geschäftsregeln sind reine Funktionen in `domain/logic`**, mit Tests. Kein Framework, kein
   I/O. Stores und Services rufen sie auf, statt sie nachzubauen.
 - **HTTP nur in `data/remote`, Speicherung nur in `data/local`.** Adapter werden nur im
-  Composition Root (`app.config.ts`) gewählt.
+  Composition Root gewählt – `app.config.ts`, der einzigen Stelle, an der die App zusammengesetzt
+  wird.
 - **Nur Präsentationskomponenten importieren die UI-Bibliothek.** Pages verbinden Store und UI.
 - **Schichtgrenzen stehen in `eslint.config.js`.** Sie werden nie aufgeweicht, und
   `eslint-disable` ist kein Weg drumherum.
-- **Die Domain wird über ihre Barrels genutzt** (`domain/logic`, `domain/models`) – ihre
-  öffentliche API. Alle anderen Schichten importieren Dateien direkt.
+- **Die Domain wird über ihre Barrels genutzt** – je Ordner eine `index.ts`, die exportiert, was
+  andere nutzen dürfen (`domain/logic`, `domain/models`). Das ist ihre öffentliche API; interne
+  Helfer bleiben verborgen. Alle anderen Schichten importieren Dateien direkt.
 
 _Warum:_ Wenn jede App innen gleich aussieht, finde ich jedes Stück Code in Sekunden – und jeder
 andere auch.
@@ -134,25 +144,33 @@ andere auch.
 ### Komponenten (Angular)
 
 - Eine Komponente pro Datei, benannt nach ihrem Selektor (`app-progress-filters` →
-  `progress-filters.ts`).
-- `OnPush`, Inline-Templates, Signal-APIs (`input()`, `output()`, `model()`), `inject()` statt
-  Konstruktor-Injektion.
-- Template-Member sind `protected`, Inputs und Outputs `readonly`.
-- Native Control Flow (`@if`, `@for`), kein `ngClass` / `ngStyle`; `host` statt `@HostBinding`.
+  `progress-filters.ts`) – die Datei findet sich vom Template aus ohne Suchen.
+- `OnPush` und Signal-APIs (`input()`, `output()`, `model()`): Eine Komponente rendert nur neu, wenn
+  sich eines ihrer Signals ändert. Das hält große Seiten schnell und macht den Datenfluss sichtbar.
+- Inline-Templates: Template und Logik einer kleinen Komponente liest man zusammen, in einer Datei.
+- `inject()` statt Konstruktor-Injektion – kürzer, und es funktioniert gleich in Stores und
+  Funktionen.
+- Template-Member sind `protected` (das Template darf sie nutzen, andere Klassen nicht), Inputs und
+  Outputs `readonly` (eine Komponente ersetzt sie nie).
+- Native Control Flow (`@if`, `@for`) und Class-/Style-Bindings statt `ngClass` / `ngStyle`; `host`
+  statt `@HostBinding` – der aktuelle Angular-Weg, mit weniger Code und besseren Typen.
 - **Wiederverwenden vor Neubauen:** vorhandene Komponente in `ui/` → Komponentenbibliothek (API,
   Tokens, Pass-through-Optionen) → Angular CDK → eigene Komponente. Ein Wrapper wandert bei seiner
-  zweiten Verwendung nach `ui/`, nicht vorher.
+  zweiten Verwendung nach `ui/`, nicht vorher – eine Verwendung zeigt noch nicht, was gemeinsam sein
+  soll.
 
 ### Zustand
 
-- Ein Feature-Store pro Page (`signalStore`), bereitgestellt von der Page.
-- Abgeleitete Werte sind `computed` und werden nie in den Zustand kopiert.
+- Ein Feature-Store pro Page (`signalStore`), bereitgestellt von der Page: Er lebt genau so lange
+  wie die Page, und zwei Pages teilen nie versehentlich Zustand.
+- Abgeleitete Werte sind `computed` und werden nie in den Zustand kopiert – eine Kopie kann
+  veralten, ein `computed` nicht.
 - `effect()` nur für die Außenwelt (Speicher, Neuladen bei Änderungen) – nie, um ein Signal in ein
-  anderes zu übertragen.
+  anderes zu übertragen; solche Ketten sind schwer nachzuvollziehen und erzeugen unnötige Renderings.
 - Kein Two-Way-Binding (`[(ngModel)]`) in Store-Zustand; Komponenten melden Absichten, der Store
-  entscheidet.
-- Wo der Nutzer tippt, sind Änderungen optimistisch (verzögerte Schreibvorgänge, je Entität
-  nacheinander), sodass ein älterer Speichervorgang nie einen neueren überschreibt.
+  entscheidet. Jede Änderung läuft durch eine Methode, die sie prüfen und speichern kann.
+- Wo der Nutzer tippt, erscheinen Änderungen sofort und werden einen Moment später gespeichert, je
+  Eintrag ein Speichervorgang nach dem anderen – so überschreibt ein älterer nie einen neueren.
 
 ### Daten und Domain
 
