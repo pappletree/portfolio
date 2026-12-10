@@ -75,6 +75,7 @@
   "common": {
     "duration_hm": "{{hours}} h {{minutes}} min",
     "duration_m": "{{minutes}} min",
+    "duration_too_long": "Höchstens so lang wie das Training ({{max}}).",
     "exercises": "Übungen",
     "loading": "Wird geladen …",
     "reps": "Wdh.",
@@ -143,6 +144,7 @@
     },
     "stats": {
       "title": "Statistik",
+      "active_share": "Ø {{percent}} % aktiv (letzte {{count}})",
       "last": "Letztes Training",
       "period": "Zeitraum der Statistik",
       "periods": {
@@ -287,7 +289,8 @@
     "minutes": "Minuten",
     "seconds": "Sekunden",
     "label": "Bezeichnung (optional)",
-    "label_placeholder": "z. B. Zwischen den Sätzen",
+    "label_placeholder": "z. B. Kurz",
+    "label_hint": "Höchstens {{max}} Zeichen, damit der Name im Training ganz zu sehen ist.",
     "duration_required": "Die Dauer muss größer als 0 sein.",
     "select": "Pausentimer wählen",
     "remaining": "Verbleibend: {{time}}",
@@ -319,6 +322,8 @@
     "rest_time": "Pause gesamt",
     "active_time": "Effektive Trainingszeit",
     "rest_time_hint": "Pausen zählen, solange der Pausentimer läuft. Effektive Trainingszeit = Dauer − Pausen.",
+    "active_time_combined_hint": "Effektive Trainingszeit = Mittel aus gemessen ({{measured}}, Dauer − Pausen) und gefühlt ({{felt}}).",
+    "active_time_felt_hint": "Effektive Trainingszeit = deine Schätzung (ohne Pausenzeit gemessen).",
     "progress": "Fortschritt",
     "sets_done": "{{done}} von {{total}} Sätzen",
     "switch_session": "Laufendes Training wechseln",
@@ -333,6 +338,8 @@
     "show_notes": "Notizen anzeigen",
     "hide_notes": "Notizen ausblenden",
     "previous_notes": "Notizen vom {{date}}",
+    "previous_session_notes": "Frühere Notizen ({{count}})",
+    "previous_notes_more": "Ältere anzeigen ({{count}})",
     "previous_notes_available": "frühere Notizen vorhanden",
     "exercise_notes": "Notizen zur Übung",
     "exercise_notes_placeholder": "z. B. Sitzhöhe, Griff, Gefühl",
@@ -344,6 +351,11 @@
     "notes_placeholder": "Wie lief es heute?",
     "finish": "Beenden",
     "finish_title": "Training beenden",
+    "felt_active": {
+      "label": "Gefühlt aktiv trainiert (optional)",
+      "hint": "Deine Schätzung ohne Pausen. Angezeigt wird der Mittelwert mit der gemessenen Zeit.",
+      "hint_measured": "Gemessen ohne Pausen: {{measured}}. Deine Schätzung gleicht vergessene Timer aus."
+    },
     "finish_confirm": "Training abschließen",
     "finished_toast": "Training gespeichert – stark!",
     "volume": "Volumen",
@@ -378,7 +390,9 @@
     "effort_advice": {
       "increase": "Letztes Mal Ø {{effort}} – Luft nach oben, Gewicht steigern.",
       "keep": "Letztes Mal Ø {{effort}} – im Zielbereich.",
-      "limit": "Letztes Mal Ø {{effort}} – am Limit, Gewicht halten."
+      "limit": "Letztes Mal Ø {{effort}} – am Limit, Gewicht halten.",
+      "reps_increase": "Letztes Mal {{reps}} Wdh. in allen Sätzen geschafft – Gewicht steigern.",
+      "reps_decrease": "Letztes Mal im Schnitt unter {{reps}} Wdh. – Gewicht senken."
     },
     "expand": "Übung ausklappen",
     "collapse": "Übung einklappen",
@@ -467,6 +481,7 @@
   },
   "library": {
     "search": "Übungen durchsuchen",
+    "new": "Neu",
     "muscle_group": "Muskelgruppe",
     "select_muscle_group": "Muskelgruppe wählen",
     "muscle_group_new": "Neue Muskelgruppe",
@@ -695,6 +710,10 @@
       "wake_lock_unsupported": "Dein Browser unterstützt diese Funktion nicht.",
       "unit": "Gewichtseinheit",
       "unit_hint": "Gespeichert wird intern immer in kg – ein Wechsel rechnet alle Werte, Rekorde und Diagramme nur für die Anzeige um.",
+      "rep_range": "Wiederholungsbereich",
+      "rep_range_hint": "Gilt für Übungen ohne eigenen Bereich im Plan. Schaffst du in allen Sätzen die obere Grenze, schlägt das Training mehr Gewicht vor, unter der unteren weniger.",
+      "rep_range_min": "Von",
+      "rep_range_max": "Bis",
       "weekly_goal": "Wochenziel",
       "weekly_goal_hint": "Trainings pro Woche (Montag bis Sonntag).",
       "no_goal": "Kein Ziel",
@@ -948,6 +967,7 @@
       "name": "Name"
     },
     "stats": {
+      "active_share": "Ø {{percent}} % der Trainingszeit aktiv (gemessen und gefühlt)",
       "workouts": "Trainings",
       "sets": "Arbeitssätze",
       "records": "Neue Rekorde"
@@ -1018,6 +1038,7 @@
     "working": "Satz {{number}}"
   },
   "reorder": {
+    "drag_handle": "Zum Verschieben ziehen",
     "title": "Reihenfolge ändern",
     "action": "Reihenfolge ändern",
     "hint": "Ziehe die Einträge an die gewünschte Stelle – oder wähle einen aus und verschiebe ihn mit den Pfeilen.",

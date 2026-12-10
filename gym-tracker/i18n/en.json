@@ -75,6 +75,7 @@
   "common": {
     "duration_hm": "{{hours}} h {{minutes}} min",
     "duration_m": "{{minutes}} min",
+    "duration_too_long": "At most as long as the workout ({{max}}).",
     "exercises": "Exercises",
     "loading": "Loading…",
     "reps": "Reps",
@@ -143,6 +144,7 @@
     },
     "stats": {
       "title": "Statistics",
+      "active_share": "Ø {{percent}}% active (last {{count}})",
       "last": "Last workout",
       "period": "Statistics period",
       "periods": {
@@ -287,7 +289,8 @@
     "minutes": "Minutes",
     "seconds": "Seconds",
     "label": "Label (optional)",
-    "label_placeholder": "e.g. Between sets",
+    "label_placeholder": "e.g. Short",
+    "label_hint": "Up to {{max}} characters, so the name shows in full during a workout.",
     "duration_required": "The duration must be greater than 0.",
     "select": "Choose rest timer",
     "remaining": "Remaining: {{time}}",
@@ -319,6 +322,8 @@
     "rest_time": "Total rest",
     "active_time": "Active training time",
     "rest_time_hint": "Rest counts while the rest timer runs. Active training time = duration − rest.",
+    "active_time_combined_hint": "Active time = average of measured ({{measured}}, duration − rest) and felt ({{felt}}).",
+    "active_time_felt_hint": "Active time = your estimate (no rest time measured).",
     "progress": "Progress",
     "sets_done": "{{done}} of {{total}} sets",
     "switch_session": "Switch running workout",
@@ -333,6 +338,8 @@
     "show_notes": "Show notes",
     "hide_notes": "Hide notes",
     "previous_notes": "Notes from {{date}}",
+    "previous_session_notes": "Earlier notes ({{count}})",
+    "previous_notes_more": "Show older ({{count}})",
     "previous_notes_available": "earlier notes available",
     "exercise_notes": "Exercise notes",
     "exercise_notes_placeholder": "e.g. seat height, grip, feel",
@@ -344,6 +351,11 @@
     "notes_placeholder": "How did it go today?",
     "finish": "Finish",
     "finish_title": "Finish workout",
+    "felt_active": {
+      "label": "Felt active time (optional)",
+      "hint": "Your estimate without breaks. The app shows its average with the measured time.",
+      "hint_measured": "Measured without breaks: {{measured}}. Your estimate evens out forgotten timers."
+    },
     "finish_confirm": "Complete workout",
     "finished_toast": "Workout saved – great job!",
     "volume": "Volume",
@@ -378,7 +390,9 @@
     "effort_advice": {
       "increase": "Last time avg. {{effort}} – room to grow, add weight.",
       "keep": "Last time avg. {{effort}} – right in the target range.",
-      "limit": "Last time avg. {{effort}} – at the limit, keep the weight."
+      "limit": "Last time avg. {{effort}} – at the limit, keep the weight.",
+      "reps_increase": "Last time {{reps}} reps in every set – add weight.",
+      "reps_decrease": "Last time fewer than {{reps}} reps on average – lower the weight."
     },
     "expand": "Expand exercise",
     "collapse": "Collapse exercise",
@@ -467,6 +481,7 @@
   },
   "library": {
     "search": "Search exercises",
+    "new": "New",
     "muscle_group": "Muscle group",
     "select_muscle_group": "Choose muscle group",
     "muscle_group_new": "New muscle group",
@@ -695,6 +710,10 @@
       "wake_lock_unsupported": "Your browser does not support this feature.",
       "unit": "Weight unit",
       "unit_hint": "Weights are always stored in kg – switching only converts values, records and charts for display.",
+      "rep_range": "Rep range",
+      "rep_range_hint": "For exercises without their own range in the plan. Reach the top in every set and the workout suggests more weight; fall below the bottom and it suggests less.",
+      "rep_range_min": "From",
+      "rep_range_max": "To",
       "weekly_goal": "Weekly goal",
       "weekly_goal_hint": "Workouts per week (Monday to Sunday).",
       "no_goal": "No goal",
@@ -948,6 +967,7 @@
       "name": "Name"
     },
     "stats": {
+      "active_share": "Ø {{percent}}% of training time active (measured and felt)",
       "workouts": "Workouts",
       "sets": "Working sets",
       "records": "New records"
@@ -1018,6 +1038,7 @@
     "working": "Set {{number}}"
   },
   "reorder": {
+    "drag_handle": "Drag to move",
     "title": "Change order",
     "action": "Change order",
     "hint": "Drag the entries to where you want them – or select one and move it with the arrows.",
