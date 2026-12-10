@@ -10,12 +10,21 @@ an exercise library.
 
 **Demo:** [https://pappletree.github.io/portfolio/gym-tracker/](https://pappletree.github.io/portfolio/gym-tracker/) – runs entirely in the browser with sample data.
 
+**Desktop**
+
 | | |
 | --- | --- |
 | ![Start page with the training rotation](screenshots/home.png) | ![Progress over three months](screenshots/progress.png) |
 | _Start page with the training rotation_ | _Progress over three months_ |
-| ![A completed workout with records](screenshots/workout.png) | ![Plans on a phone](screenshots/phone-plans.png) |
-| _A completed workout with records_ | _Plans on a phone_ |
+| ![A completed workout](screenshots/workout.png) | ![Exercise library by muscle group](screenshots/exercises.png) |
+| _A completed workout_ | _Exercise library by muscle group_ |
+
+**Phone**
+
+| | | |
+| --- | --- | --- |
+| ![Start page](screenshots/phone-home.png) | ![Logging a set during a workout](screenshots/phone-workout.png) | ![Progress](screenshots/phone-progress.png) |
+| _Start page_ | _Logging a set during a workout_ | _Progress_ |
 
 ### Stack
 
@@ -149,12 +158,21 @@ Rekorden, Verlauf, Fortschrittsdiagramme und eine Übungsbibliothek.
 
 **Demo:** [https://pappletree.github.io/portfolio/gym-tracker/](https://pappletree.github.io/portfolio/gym-tracker/) – läuft komplett im Browser, mit Beispieldaten.
 
+**Desktop**
+
 | | |
 | --- | --- |
 | ![Startseite mit Trainingsrotation](screenshots/home.png) | ![Fortschritt über drei Monate](screenshots/progress.png) |
 | _Startseite mit Trainingsrotation_ | _Fortschritt über drei Monate_ |
-| ![Ein abgeschlossenes Training mit Rekorden](screenshots/workout.png) | ![Pläne auf dem Smartphone](screenshots/phone-plans.png) |
-| _Ein abgeschlossenes Training mit Rekorden_ | _Pläne auf dem Smartphone_ |
+| ![Ein abgeschlossenes Training](screenshots/workout.png) | ![Übungsbibliothek nach Muskelgruppen](screenshots/exercises.png) |
+| _Ein abgeschlossenes Training_ | _Übungsbibliothek nach Muskelgruppen_ |
+
+**Smartphone**
+
+| | | |
+| --- | --- | --- |
+| ![Startseite](screenshots/phone-home.png) | ![Satz erfassen im laufenden Training](screenshots/phone-workout.png) | ![Fortschritt](screenshots/phone-progress.png) |
+| _Startseite_ | _Satz erfassen im laufenden Training_ | _Fortschritt_ |
 
 ### Stack
 

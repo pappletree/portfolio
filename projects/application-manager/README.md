@@ -10,12 +10,21 @@ the device.
 
 **Demo:** [https://pappletree.github.io/portfolio/application-manager/](https://pappletree.github.io/portfolio/application-manager/) – the full app with a sample applicant and sample applications.
 
+**Desktop**
+
 | | |
 | --- | --- |
 | ![Cover letter with live PDF preview](screenshots/letter.png) | ![Applications and their status](screenshots/applications.png) |
 | _Cover letter with live PDF preview_ | _Applications and their status_ |
 | ![Two-column CV](screenshots/cv.png) | ![Status table](screenshots/status.png) |
 | _Two-column CV_ | _Status table_ |
+
+**Phone**
+
+| | | |
+| --- | --- | --- |
+| ![Applications](screenshots/phone-applications.png) | ![PDF preview of the cover letter](screenshots/phone-preview.png) | ![CV as a list of blocks](screenshots/phone-cv.png) |
+| _Applications_ | _PDF preview of the cover letter_ | _CV as a list of blocks_ |
 
 ### Stack
 
@@ -172,12 +181,21 @@ bleiben auf dem Gerät.
 
 **Demo:** [https://pappletree.github.io/portfolio/application-manager/](https://pappletree.github.io/portfolio/application-manager/) – die vollständige App mit einem Beispiel-Bewerber und Beispiel-Bewerbungen.
 
+**Desktop**
+
 | | |
 | --- | --- |
 | ![Anschreiben mit Live-PDF-Vorschau](screenshots/letter.png) | ![Bewerbungen und ihr Status](screenshots/applications.png) |
 | _Anschreiben mit Live-PDF-Vorschau_ | _Bewerbungen und ihr Status_ |
 | ![Zweispaltiger Lebenslauf](screenshots/cv.png) | ![Statustabelle](screenshots/status.png) |
 | _Zweispaltiger Lebenslauf_ | _Statustabelle_ |
+
+**Smartphone**
+
+| | | |
+| --- | --- | --- |
+| ![Bewerbungen](screenshots/phone-applications.png) | ![PDF-Vorschau des Anschreibens](screenshots/phone-preview.png) | ![Lebenslauf als Liste von Blöcken](screenshots/phone-cv.png) |
+| _Bewerbungen_ | _PDF-Vorschau des Anschreibens_ | _Lebenslauf als Liste von Blöcken_ |
 
 ### Stack
 
