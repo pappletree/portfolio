@@ -161,8 +161,14 @@ message what to do instead; it does not have to know the architecture by heart (
 
 ### Model: ports and adapters
 
-The application layer depends on abstract repositories in `domain/ports`. Abstract classes
-instead of interfaces double as Angular DI tokens, without the domain importing Angular:
+A **port** describes what the app needs from the outside world, without saying how – e.g.
+"load all workouts" or "save this exercise". An **adapter** implements a port with a concrete
+technology: IndexedDB in the browser, HTTP to a server, or an in-memory list in tests. The rest of
+the app only knows the ports, so an adapter can be replaced without touching it.
+
+The ports are abstract repository classes in `domain/ports`. Abstract classes instead of
+interfaces double as Angular DI tokens (what `inject()` looks up), without the domain importing
+Angular:
 
 ```ts
 /**
@@ -186,7 +192,8 @@ export abstract class WorkoutSessionRepository extends EntityRepository<WorkoutS
 }
 ```
 
-Only the composition root chooses the adapter – switching persistence is one line:
+Only the **composition root** – `app.config.ts`, the one place where the app is assembled at
+startup – chooses the adapter. Switching persistence is one line:
 
 ```ts
 // app.config.ts
@@ -343,8 +350,10 @@ services, stores and pages stay as they are.
 
 ### Variations between the apps
 
-- **Gym Tracker** – offline-first: IndexedDB is the source of truth for the UI, a sync engine
-  pushes an outbox and pulls by cursor; the Spring Boot backend delivers the app only after login.
+- **Gym Tracker** – offline-first: IndexedDB is the source of truth for the UI. A sync engine
+  sends the local changes collected in an **outbox** (a queue of writes not yet sent) and fetches
+  remote changes with a **cursor** (a marker of how far it has read, so each round fetches only
+  what is new). The Spring Boot backend delivers the app only after login.
 - **Transcript Analyzer** – the server is the single data source (processing needs it anyway),
   so there is only a remote adapter; the FastAPI backend serves the app.
 - **Application Manager** – no backend at all; everything lives in IndexedDB. Three build
@@ -511,8 +520,14 @@ kennen (siehe [Arbeit mit Coding Agents](04-coding-agents.md#deutsch)).
 
 ### Modell: Ports und Adapter
 
-Die Application-Schicht hängt von abstrakten Repositories in `domain/ports` ab. Abstrakte Klassen
-statt Interfaces dienen zugleich als Angular-DI-Tokens, ohne dass die Domain Angular importiert:
+Ein **Port** beschreibt, was die App von außen braucht, ohne zu sagen wie – z. B. „alle Trainings
+laden" oder „diese Übung speichern". Ein **Adapter** setzt einen Port mit einer konkreten Technik
+um: IndexedDB im Browser, HTTP zu einem Server oder eine Liste im Speicher für Tests. Der Rest der
+App kennt nur die Ports, deshalb lässt sich ein Adapter austauschen, ohne ihn anzufassen.
+
+Die Ports sind abstrakte Repository-Klassen in `domain/ports`. Abstrakte Klassen statt Interfaces
+dienen zugleich als Angular-DI-Tokens (das, wonach `inject()` sucht), ohne dass die Domain Angular
+importiert:
 
 ```ts
 /**
@@ -536,7 +551,8 @@ export abstract class WorkoutSessionRepository extends EntityRepository<WorkoutS
 }
 ```
 
-Nur der Composition Root wählt den Adapter – die Persistenz zu wechseln ist eine Zeile:
+Nur der **Composition Root** – `app.config.ts`, die einzige Stelle, an der die App beim Start
+zusammengesetzt wird – wählt den Adapter – die Persistenz zu wechseln ist eine Zeile:
 
 ```ts
 // app.config.ts
@@ -693,9 +709,11 @@ Services, Stores und Pages bleiben, wie sie sind.
 
 ### Unterschiede zwischen den Apps
 
-- **Gym Tracker** – offline-first: IndexedDB ist die Quelle der Wahrheit für die Oberfläche, eine
-  Sync-Engine schiebt eine Outbox hoch und holt Änderungen per Cursor; das Spring-Boot-Backend
-  liefert die App erst nach dem Login aus.
+- **Gym Tracker** – offline-first: IndexedDB ist die Quelle der Wahrheit für die Oberfläche. Eine
+  Sync-Engine schickt die lokalen Änderungen, die in einer **Outbox** gesammelt werden (einer
+  Warteschlange noch nicht gesendeter Schreibvorgänge), und holt Änderungen vom Server über einen
+  **Cursor** (eine Markierung, wie weit sie schon gelesen hat, sodass jede Runde nur Neues holt).
+  Das Spring-Boot-Backend liefert die App erst nach dem Login aus.
 - **Transcript Analyzer** – der Server ist die einzige Datenquelle (die Verarbeitung braucht ihn
   ohnehin), daher gibt es nur einen Remote-Adapter; das FastAPI-Backend liefert die App aus.
 - **Application Manager** – gar kein Backend; alles liegt in IndexedDB. Drei Build-_Flavors_

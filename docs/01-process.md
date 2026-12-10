@@ -89,13 +89,17 @@ GitHub Actions run on every pull request (on a self-hosted runner):
 | Build checks        | e.g. "the public bundle contains no admin code" (see Application Manager) |
 
 Locally only the fast checks run (lint, single tests); full builds and E2E suites run in CI.
+CI only tests – it never deploys. Deploying is a separate workflow (see below).
 
 ### 5. Ship with notes
 
 - In the Gym Tracker, every release gets **release notes** in German and English, bundled with
   the app, shown once after an update. They describe exactly the build they ship with and work offline.
-- Apps with a backend ship as **one Docker image**; the backend serves the frontend. Deployment is a single
-  command; nothing is deployed from a feature branch.
+- Apps with a backend ship as **one Docker image**; the backend serves the frontend.
+- **Deployment follows a green CI run on `main`** – automatically, or by hand with one button.
+  Before it starts, a check confirms two things: the commit is still the newest state of `main`,
+  and its CI passed. Re-running an older run therefore never puts an outdated version back into
+  production; it stops with a note why. Nothing is deployed from a feature branch.
 
 ### 6. Learn and write it down
 
@@ -192,15 +196,19 @@ GitHub Actions laufen bei jedem Pull Request (auf einem selbst gehosteten Runner
 | Build-Prüfungen     | z. B. „das öffentliche Bundle enthält keinen Admin-Code" (siehe Application Manager) |
 
 Lokal laufen nur die schnellen Prüfungen (Lint, einzelne Tests); vollständige Builds und
-E2E-Suiten laufen in der CI.
+E2E-Suiten laufen in der CI. Die CI testet nur – sie deployt nie. Deployen ist ein eigener
+Workflow (siehe unten).
 
 ### 5. Mit Release Notes ausliefern
 
 - Im Gym Tracker bekommt jedes Release **Release Notes** auf Deutsch und Englisch, die mit der App
   ausgeliefert und nach einem Update einmal angezeigt werden. Sie beschreiben genau den Build, mit dem sie
   kommen, und funktionieren offline.
-- Apps mit Backend werden als **ein Docker-Image** ausgeliefert; das Backend liefert das Frontend. Das
-  Deployment ist ein einziger Befehl; von einem Feature-Branch wird nichts deployt.
+- Apps mit Backend werden als **ein Docker-Image** ausgeliefert; das Backend liefert das Frontend.
+- **Das Deployment folgt auf einen grünen CI-Lauf auf `main`** – automatisch oder per Knopf. Vorher
+  prüft ein Schritt zweierlei: Der Commit ist noch der neueste Stand von `main`, und seine CI ist
+  grün. Ein neu gestarteter älterer Lauf bringt deshalb nie eine alte Version zurück in Produktion;
+  er bricht mit einem Hinweis ab. Von einem Feature-Branch wird nichts deployt.
 
 ### 6. Lernen und aufschreiben
 

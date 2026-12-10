@@ -98,6 +98,7 @@ enforced by a tool as well:
 | No developer-only code in the public build | Build check scans the bundle for a marker (Application Manager) |
 | Behaviour                            | Unit and E2E tests in CI; a PR leaves draft only when green    |
 | Formatting                           | Prettier and ESLint                                            |
+| No outdated deployment               | Deployments start only for the newest commit of `main` whose CI passed |
 
 The lint messages are written for the reader who broke the rule – they say what to do instead.
 An agent that hits one fixes the import instead of guessing.
@@ -155,7 +156,8 @@ flowchart LR
   A -. "reads when needed" .-> V
 ```
 
-It is organized in two levels, following the "LLM wiki" idea by Andrej Karpathy:
+It is organized in two levels, following the "LLM wiki" idea by Andrej Karpathy: an AI keeps a
+wiki that condenses raw notes, instead of searching the raw notes anew for every question.
 
 - **Sources** are my own notes and the summaries the
   [Transcript Analyzer](../projects/transcript-analyzer/README.md) saves as Markdown into the
@@ -174,15 +176,16 @@ How the agent uses it:
 3. **After a development task** – findings worth keeping beyond the project (a browser quirk,
    a CI pitfall, a library limitation) become a wiki page. The next project starts with them.
 
-Clear limits apply: the agent writes **only** in the wiki folder, a hook enforces that, and
+Clear limits apply: the agent writes **only** in the wiki folder – a hook (a script that checks
+every write before it happens) enforces that – and
 content from the vault never ends up in a repository, commit or pull request.
 
 ### Where the agent runs
 
 The agent runs in a container on a small server at home. I give it tasks from my phone; it works
 on a branch, opens a draft pull request and reports back in a few lines. I review and merge from
-anywhere. CI runs on a self-hosted runner. Nothing reaches production without my explicit
-confirmation.
+anywhere. CI runs on a self-hosted runner. Nothing reaches production without my merge: only
+merged, tested code on `main` is deployed.
 
 ## Deutsch
 
@@ -280,6 +283,7 @@ ankommt, setzt deshalb zusätzlich ein Werkzeug durch:
 | Kein Entwickler-Code im öffentlichen Build   | Build-Prüfung sucht eine Markierung im Bundle (Application Manager) |
 | Verhalten                                    | Unit- und E2E-Tests in der CI; ein PR verlässt den Draft erst, wenn sie grün ist |
 | Formatierung                                 | Prettier und ESLint                                             |
+| Kein veralteter Stand in Produktion          | Deployt wird nur der neueste Commit von `main` mit grüner CI    |
 
 Die Lint-Meldungen sind für den geschrieben, der die Regel gebrochen hat – sie sagen, was
 stattdessen zu tun ist. Ein Agent, der auf eine stößt, korrigiert den Import, statt zu raten.
@@ -342,7 +346,8 @@ flowchart LR
   A -. "liest bei Bedarf" .-> V
 ```
 
-Sie ist in zwei Ebenen aufgebaut, nach der Idee des „LLM-Wikis" von Andrej Karpathy:
+Sie ist in zwei Ebenen aufgebaut, nach der Idee des „LLM-Wikis" von Andrej Karpathy: Eine KI pflegt
+ein Wiki, das die Rohnotizen verdichtet, statt für jede Frage die Rohnotizen neu zu durchsuchen.
 
 - **Quellen** sind meine eigenen Notizen und die Zusammenfassungen, die der
   [Transcript Analyzer](../projects/transcript-analyzer/README.md#deutsch) für jedes neue Video in
@@ -364,7 +369,8 @@ So nutzt der Agent sie:
    (eine Browser-Eigenheit, eine CI-Falle, eine Grenze einer Bibliothek), werden zu einer
    Wiki-Seite. Das nächste Projekt startet mit ihnen.
 
-Dabei gelten klare Grenzen: Der Agent schreibt **nur** im Wiki-Ordner, ein Hook setzt das durch,
+Dabei gelten klare Grenzen: Der Agent schreibt **nur** im Wiki-Ordner – ein Hook (ein Skript, das
+jeden Schreibvorgang vorher prüft) setzt das durch –
 und Inhalte aus der Vault landen nie in einem Repository, Commit oder Pull Request.
 
 ### Wo der Agent läuft
@@ -372,4 +378,5 @@ und Inhalte aus der Vault landen nie in einem Repository, Commit oder Pull Reque
 Der Agent läuft in einem Container auf einem kleinen Server bei mir zu Hause. Aufträge gebe ich
 ihm vom Smartphone; er arbeitet auf einem Branch, öffnet einen Draft-Pull-Request und meldet sich
 in wenigen Zeilen zurück. Prüfen und mergen kann ich von überall. Die CI läuft auf einem selbst
-gehosteten Runner. Nichts geht ohne meine ausdrückliche Bestätigung in Produktion.
+gehosteten Runner. Nichts geht ohne meinen Merge in Produktion: Deployt wird nur gemergter,
+getesteter Code auf `main`.

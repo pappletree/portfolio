@@ -41,8 +41,9 @@ an exercise library.
 ### Highlights
 
 - **Offline-first with sync.** IndexedDB is the source of truth for the UI. Every local write is
-  recorded in an outbox **in the same transaction**; a sync engine pushes it and pulls remote
-  changes by an opaque cursor. Pulled records never overwrite local records with unpushed
+  recorded **in the same transaction** in an outbox – a queue of changes not yet sent. A sync
+  engine sends the queue and fetches remote changes with a cursor, a marker of how far it has
+  read, so each round fetches only what is new. Pulled records never overwrite local records with unpushed
   changes.
 - **One-line persistence switch.** `local`, `sync` or `remote` – features never notice (see
   [Architecture](../../docs/02-architecture.md#model-ports-and-adapters)).
@@ -192,8 +193,10 @@ Rekorden, Verlauf, Fortschrittsdiagramme und eine Übungsbibliothek.
 ### Highlights
 
 - **Offline-first mit Synchronisation.** IndexedDB ist die Quelle der Wahrheit für die
-  Oberfläche. Jeder lokale Schreibvorgang landet **in derselben Transaktion** in einer Outbox;
-  eine Sync-Engine schiebt sie hoch und holt Änderungen über einen undurchsichtigen Cursor. Vom
+  Oberfläche. Jeder lokale Schreibvorgang landet **in derselben Transaktion** in einer Outbox –
+  einer Warteschlange noch nicht gesendeter Änderungen. Eine Sync-Engine schickt sie ab und holt
+  Änderungen vom Server über einen Cursor, eine Markierung, wie weit sie schon gelesen hat, sodass
+  jede Runde nur Neues holt. Vom
   Server geholte Datensätze überschreiben nie lokale Datensätze mit noch nicht übertragenen
   Änderungen.
 - **Persistenz-Wechsel in einer Zeile.** `local`, `sync` oder `remote` – die Features merken davon
