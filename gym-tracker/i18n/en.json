@@ -16,8 +16,7 @@
     "settings": "Settings",
     "back": "Back",
     "main": "Main navigation",
-    "skip_to_content": "Skip to content",
-    "settings_short": "Settings"
+    "skip_to_content": "Skip to content"
   },
   "demo": {
     "notice": "Demo with sample data. Everything you change stays in this browser only."
@@ -306,6 +305,7 @@
     "notifications_off": "Turn off notifications",
     "finished": "Rest is over",
     "auto": "Auto start",
+    "notify": "Notification when it ends",
     "expand": "Expand rest timer",
     "collapse": "Collapse rest timer"
   },
@@ -405,6 +405,10 @@
       "hint": "Disabled: the exercise is skipped in this workout and its sets do not count as open.",
       "plan_off": "The exercise is disabled in the plan “{{plan}}” as well.",
       "plan_on": "The exercise is active again in the plan “{{plan}}” as well."
+    },
+    "sheet": {
+      "expand": "Expand controls",
+      "collapse": "Collapse controls"
     },
     "dock": {
       "label": "Set entry",
@@ -568,6 +572,65 @@
     "done": "Got it",
     "empty": "No updates yet."
   },
+  "tutorial": {
+    "progress": "Step {{step}} of {{count}}",
+    "steps_label": "Steps of the tutorial",
+    "step_n": "Step {{step}}: {{title}}",
+    "back": "Back",
+    "next": "Next",
+    "finish": "Done",
+    "close": "Close tutorial",
+    "steps": {
+      "welcome": {
+        "title": "Welcome to Gym Tracker",
+        "text": "Here you plan your strength training, log weight and reps while you train and see how you get stronger. This tour shows you the places of the app. You can close it at any time and start it again in the settings under “Help”."
+      },
+      "exercises": {
+        "title": "First: your exercises",
+        "text": "“Exercises” holds your exercises, sorted by muscle group. “New” adds a muscle group or an exercise; the built-in default exercises can be added with one tap. Tap a muscle group to see its exercises."
+      },
+      "plans": {
+        "title": "A plan for every session",
+        "text": "A plan bundles exercises with their sets and rest timers, for example “Leg day”. You create it with “New plan”. The order of the plans decides which one the start page suggests next."
+      },
+      "workout": {
+        "title": "Start a workout",
+        "text": "You start a plan on the start page. During the workout you enter weight and reps of the current set at the bottom and check it off. The values from last time are shown next to it and can be applied."
+      },
+      "timers": {
+        "title": "Rests in view",
+        "text": "The rest timer sits above the set entry: start, pause and choose between up to five timers. If you like, it starts by itself after every set and tells you when the rest is over. The tab above it collapses and expands the bottom area."
+      },
+      "effort": {
+        "title": "Increase, hold or lower",
+        "text": "After a set you can say how many more reps you had in you (RIR). From that and your rep range the app derives a hint for the weight in the next workout. Range, scale and weight unit are set here under “Workout”."
+      },
+      "history": {
+        "title": "Every workout is kept",
+        "text": "“History” shows your finished workouts, newest first, with search and filters. You can open a workout, edit it afterwards or start its plan again."
+      },
+      "progress": {
+        "title": "Your progress",
+        "text": "“Progress” shows for each exercise how your performance changed in the chosen period, along with new records and the working sets per muscle group."
+      },
+      "goals": {
+        "title": "Goals for the week",
+        "text": "Once you train, the start page shows your weekly goal, your training days and this week's sets per muscle group. The weekly goal is set in the settings, the targets per muscle group under “Exercises” with “Set weekly targets”."
+      },
+      "appearance": {
+        "title": "The way you like it",
+        "text": "Under “Appearance” you choose light or dark, an accent color, the font size and high contrast. The language is right below."
+      },
+      "data": {
+        "title": "Back up your data",
+        "text": "Your data lives on this device. Under “Data” you export a backup as a file and import it again. With an account the app also keeps it in sync between your devices."
+      },
+      "install": {
+        "title": "Always with you",
+        "text": "Under “App” you install Gym Tracker on your home screen; the app also works without internet, and “What’s new?” shows the latest changes. You can start this tour again any time here under “Help”."
+      }
+    }
+  },
   "settings": {
     "account": {
       "title": "Account",
@@ -679,6 +742,11 @@
         "accept": "Delete everything"
       },
       "hint_sync": "Your data is stored on this device and synchronized with your account."
+    },
+    "help": {
+      "title": "Help",
+      "hint": "The tour walks you through the places of the app in short steps.",
+      "start_tutorial": "Start tutorial"
     },
     "about": {
       "title": "App",

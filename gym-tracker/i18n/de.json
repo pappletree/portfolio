@@ -16,8 +16,7 @@
     "settings": "Einstellungen",
     "back": "Zurück",
     "main": "Hauptnavigation",
-    "skip_to_content": "Zum Inhalt springen",
-    "settings_short": "Optionen"
+    "skip_to_content": "Zum Inhalt springen"
   },
   "demo": {
     "notice": "Demo mit Beispieldaten. Alles, was du änderst, bleibt nur in diesem Browser."
@@ -306,6 +305,7 @@
     "notifications_off": "Benachrichtigungen ausschalten",
     "finished": "Pause vorbei",
     "auto": "Auto-Start",
+    "notify": "Benachrichtigung bei Ablauf",
     "expand": "Pausentimer ausklappen",
     "collapse": "Pausentimer einklappen"
   },
@@ -405,6 +405,10 @@
       "hint": "Deaktiviert: Die Übung wird in diesem Training übersprungen und zählt nicht zu den offenen Sätzen.",
       "plan_off": "Die Übung ist auch im Plan „{{plan}}“ deaktiviert.",
       "plan_on": "Die Übung ist auch im Plan „{{plan}}“ wieder aktiv."
+    },
+    "sheet": {
+      "expand": "Bedienbereich ausklappen",
+      "collapse": "Bedienbereich einklappen"
     },
     "dock": {
       "label": "Satzeingabe",
@@ -568,6 +572,65 @@
     "done": "Verstanden",
     "empty": "Noch keine Neuerungen."
   },
+  "tutorial": {
+    "progress": "Schritt {{step}} von {{count}}",
+    "steps_label": "Schritte des Tutorials",
+    "step_n": "Schritt {{step}}: {{title}}",
+    "back": "Zurück",
+    "next": "Weiter",
+    "finish": "Fertig",
+    "close": "Tutorial schließen",
+    "steps": {
+      "welcome": {
+        "title": "Willkommen bei Gym Tracker",
+        "text": "Hier planst du dein Krafttraining, schreibst im Training Gewicht und Wiederholungen mit und siehst, wie du stärker wirst. Diese Tour zeigt dir die Bereiche der App. Du kannst sie jederzeit schließen und in den Einstellungen unter „Hilfe“ neu starten."
+      },
+      "exercises": {
+        "title": "Zuerst: deine Übungen",
+        "text": "Unter „Übungen“ liegen deine Übungen, geordnet nach Muskelgruppen. Mit „Neu“ legst du eine Muskelgruppe oder eine Übung an; die mitgelieferten Standardübungen kannst du mit einem Tipp übernehmen. Tippe auf eine Muskelgruppe, um ihre Übungen zu sehen."
+      },
+      "plans": {
+        "title": "Ein Plan für jede Einheit",
+        "text": "Ein Plan bündelt Übungen mit ihren Sätzen und Pausentimern, zum Beispiel „Beintag“. Du legst ihn mit „Neuer Plan“ an. Die Reihenfolge der Pläne bestimmt, welcher dir auf der Startseite als Nächstes vorgeschlagen wird."
+      },
+      "workout": {
+        "title": "Training starten",
+        "text": "Auf der Startseite startest du einen Plan. Im Training trägst du unten Gewicht und Wiederholungen des aktuellen Satzes ein und hakst ihn ab. Die Werte vom letzten Mal stehen daneben und lassen sich übernehmen."
+      },
+      "timers": {
+        "title": "Pausen im Blick",
+        "text": "Über der Satzeingabe sitzt der Pausentimer: starten, pausieren und zwischen bis zu fünf Timern wählen. Auf Wunsch startet er nach jedem Satz von selbst und meldet das Ende der Pause. Die Lasche darüber klappt den unteren Bereich ein und aus."
+      },
+      "effort": {
+        "title": "Steigern, halten oder senken",
+        "text": "Nach einem Satz kannst du angeben, wie viele Wiederholungen noch gegangen wären (RIR). Daraus und aus deinem Wiederholungsbereich leitet die App beim nächsten Training einen Hinweis fürs Gewicht ab. Bereich, Skala und Gewichtseinheit stellst du hier unter „Training“ ein."
+      },
+      "history": {
+        "title": "Jedes Training bleibt erhalten",
+        "text": "Der „Verlauf“ zeigt deine abgeschlossenen Trainings, die neuesten zuerst, mit Suche und Filtern. Ein Training kannst du öffnen, nachträglich bearbeiten oder seinen Plan erneut starten."
+      },
+      "progress": {
+        "title": "Dein Fortschritt",
+        "text": "Unter „Fortschritt“ siehst du je Übung, wie sich deine Leistung im gewählten Zeitraum verändert hat, dazu neue Rekorde und die Arbeitssätze pro Muskelgruppe."
+      },
+      "goals": {
+        "title": "Ziele für die Woche",
+        "text": "Sobald du trainierst, zeigt die Startseite dein Wochenziel, deine Trainingstage und die Sätze pro Muskelgruppe dieser Woche. Das Wochenziel legst du in den Einstellungen fest, die Ziele je Muskelgruppe unter „Übungen“ mit „Wochenziele festlegen“."
+      },
+      "appearance": {
+        "title": "So, wie es dir gefällt",
+        "text": "Unter „Darstellung“ wählst du hell oder dunkel, eine Akzentfarbe, die Schriftgröße und hohen Kontrast. Direkt darunter stellst du die Sprache um."
+      },
+      "data": {
+        "title": "Deine Daten sichern",
+        "text": "Deine Daten liegen auf diesem Gerät. Unter „Daten“ exportierst du eine Sicherung als Datei und spielst sie wieder ein. Mit einem Konto gleicht die App sie zusätzlich zwischen deinen Geräten ab."
+      },
+      "install": {
+        "title": "Immer dabei",
+        "text": "Unter „App“ installierst du Gym Tracker auf deinem Startbildschirm; die App funktioniert auch ohne Internet, und „Was ist neu?“ zeigt die Neuerungen. Diese Tour startest du hier unter „Hilfe“ jederzeit neu."
+      }
+    }
+  },
   "settings": {
     "account": {
       "title": "Konto",
@@ -679,6 +742,11 @@
         "accept": "Alles löschen"
       },
       "hint_sync": "Deine Daten werden auf diesem Gerät gespeichert und mit deinem Konto synchronisiert."
+    },
+    "help": {
+      "title": "Hilfe",
+      "hint": "Die Tour führt dich in kurzen Schritten durch die Bereiche der App.",
+      "start_tutorial": "Tutorial starten"
     },
     "about": {
       "title": "App",
