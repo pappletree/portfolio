@@ -324,8 +324,9 @@ services, stores and pages stay as they are.
   pushes an outbox and pulls by cursor; the Spring Boot backend delivers the app only after login.
 - **Transcript Analyzer** – the server is the single data source (processing needs it anyway),
   so there is only a remote adapter; the FastAPI backend serves the app.
-- **Application Manager** – no backend at all; everything lives in IndexedDB. Two build
-  _flavors_ from one code base keep developer-only features out of the public bundle.
+- **Application Manager** – no backend at all; everything lives in IndexedDB. Three build
+  _flavors_ from one code base (local, production, demo) keep developer-only features out of the
+  public bundle.
 
 ## Deutsch
 
@@ -652,6 +653,6 @@ Services, Stores und Pages bleiben, wie sie sind.
   liefert die App erst nach dem Login aus.
 - **Transcript Analyzer** – der Server ist die einzige Datenquelle (die Verarbeitung braucht ihn
   ohnehin), daher gibt es nur einen Remote-Adapter; das FastAPI-Backend liefert die App aus.
-- **Application Manager** – gar kein Backend; alles liegt in IndexedDB. Zwei Build-_Flavors_ aus
-  einer Codebasis halten Funktionen, die nur für den Entwickler gedacht sind, aus dem öffentlichen
-  Bundle heraus.
+- **Application Manager** – gar kein Backend; alles liegt in IndexedDB. Drei Build-_Flavors_
+  aus einer Codebasis (local, production, demo) halten Funktionen, die nur für den Entwickler
+  gedacht sind, aus dem öffentlichen Bundle heraus.

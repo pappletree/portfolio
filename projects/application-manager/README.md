@@ -39,8 +39,9 @@ the device.
   get its own version without touching the template.
 - **The PDF carries its data.** The application data is embedded in the PDF's document
   information, so a downloaded PDF can be imported again.
-- **Two builds from one code base.** Developer-only features exist in the `local` build and are
-  provably absent from the public one (see below).
+- **Three builds from one code base.** Developer-only features exist in the `local` build and are
+  provably absent from the public one (see below); the `demo` build adds sample data and leaves
+  out what needs a server.
 
 ### Excerpt: build flavors that cannot leak
 
@@ -52,14 +53,20 @@ whole module is swapped at build time – and a CI step proves it.
  * What a build of the app contains. The `local` build is the developer's own: it carries
  * the admin area and never asks for payment. The `production` build is the public product:
  * the admin code is not in its bundle at all, because `flavor.ts` is replaced by
- * `flavor.production.ts` at build time (see `angular.json`, `fileReplacements`).
+ * `flavor.production.ts` at build time (see `angular.json`, `fileReplacements`). The `demo`
+ * build is the public demo with sample data (`flavor.demo.ts`).
  */
 export interface Flavor {
-  readonly name: 'local' | 'production';
+  readonly name: 'local' | 'production' | 'demo';
   /** Routes of the admin area; empty in production. */
   readonly adminRoutes: Routes;
   /** Whether features ask for a paid plan. */
   readonly payments: boolean;
+  /**
+   * Whether the app offers an account (sign-in, sync). Off in the demo, which has no server:
+   * a sign-in there could only fail.
+   */
+  readonly accounts: boolean;
 }
 ```
 
@@ -70,6 +77,7 @@ export const FLAVOR: Flavor = {
   name: 'production',
   adminRoutes: [],
   payments: true,
+  accounts: true,
 };
 ```
 
@@ -194,8 +202,9 @@ bleiben auf dem Gerät.
   ihre eigene Fassung bekommen, ohne die Vorlage anzufassen.
 - **Das PDF trägt seine Daten.** Die Bewerbungsdaten stecken in den Dokumentinformationen des
   PDFs, sodass ein heruntergeladenes PDF wieder importiert werden kann.
-- **Zwei Builds aus einer Codebasis.** Funktionen nur für den Entwickler gibt es im `local`-Build,
-  und sie fehlen nachweislich im öffentlichen (siehe unten).
+- **Drei Builds aus einer Codebasis.** Funktionen nur für den Entwickler gibt es im `local`-Build,
+  und sie fehlen nachweislich im öffentlichen (siehe unten); der `demo`-Build bringt Beispieldaten
+  mit und lässt weg, was einen Server braucht.
 
 ### Auszug: Build-Flavors, die nichts durchlassen
 
@@ -208,14 +217,20 @@ beweist es.
  * What a build of the app contains. The `local` build is the developer's own: it carries
  * the admin area and never asks for payment. The `production` build is the public product:
  * the admin code is not in its bundle at all, because `flavor.ts` is replaced by
- * `flavor.production.ts` at build time (see `angular.json`, `fileReplacements`).
+ * `flavor.production.ts` at build time (see `angular.json`, `fileReplacements`). The `demo`
+ * build is the public demo with sample data (`flavor.demo.ts`).
  */
 export interface Flavor {
-  readonly name: 'local' | 'production';
+  readonly name: 'local' | 'production' | 'demo';
   /** Routes of the admin area; empty in production. */
   readonly adminRoutes: Routes;
   /** Whether features ask for a paid plan. */
   readonly payments: boolean;
+  /**
+   * Whether the app offers an account (sign-in, sync). Off in the demo, which has no server:
+   * a sign-in there could only fail.
+   */
+  readonly accounts: boolean;
 }
 ```
 
@@ -226,6 +241,7 @@ export const FLAVOR: Flavor = {
   name: 'production',
   adminRoutes: [],
   payments: true,
+  accounts: true,
 };
 ```
 
