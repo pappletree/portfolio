@@ -215,13 +215,15 @@ page). State, derived values and methods – business rules are called, not re-i
 ```ts
 /** Muscle groups and exercises: browse, search, create, edit, archive, delete. */
 export const ExerciseLibraryStore = signalStore(
-  withState<ExerciseLibraryState>({
+  // A factory, so every visit of the page reads the card that was open before.
+  withState<ExerciseLibraryState>(() => ({
     muscleGroups: [],
     exercises: [],
     query: '',
+    expandedGroupId: readExpandedGroup(),
     loaded: false,
     importing: false,
-  }),
+  })),
   withComputed((store) => {
     const matching = computed(() =>
       store.exercises().filter((exercise) => matchesExerciseQuery(exercise, store.query())),
@@ -242,6 +244,11 @@ export const ExerciseLibraryStore = signalStore(
   withMethods((store, exercises = inject(ExerciseService), feedback = inject(UserFeedback)) => ({
     setQuery(query: string): void {
       patchState(store, { query });
+    },
+    /** Opens the card of a muscle group and closes the others; `null` closes all. */
+    expandGroup(groupId: string | null): void {
+      patchState(store, { expandedGroupId: groupId });
+      writeExpandedGroup(groupId);
     },
     async archiveExercise(exercise: Exercise): Promise<void> {
       // … calls the use case, shows a toast with "Undo"
@@ -277,13 +284,18 @@ The **page** wires store and components. It may not import PrimeNG (lint rule):
     @if (store.loaded()) {
       <app-library-toolbar
         [query]="store.query()"
-        [canAddExercise]="store.muscleGroups().length > 0"
         (queryChange)="store.setQuery($event)"
-        (addExercise)="openExerciseDialog(null, '')"
+        [groupCount]="store.muscleGroups().length"
+        [targetCount]="targetCount()"
+        (editTargets)="targetsOpen.set(true)"
       />
       @for (entry of store.groups(); track entry.group.id) {
         <app-muscle-group-section
           [entry]="entry"
+          [expanded]="searching() || entry.group.id === store.expandedGroupId()"
+          [collapsible]="!searching()"
+          (toggled)="toggleGroup(entry.group.id)"
+          (addExercise)="openExerciseDialog(null, entry.group.id)"
           (archiveExercise)="store.archiveExercise($event)"
         />
       }
@@ -294,6 +306,14 @@ The **page** wires store and components. It may not import PrimeNG (lint rule):
 })
 export class ExerciseLibraryPageComponent {
   protected readonly store = inject(ExerciseLibraryStore);
+
+  /** A search shows its hits in every group, so the accordion is off meanwhile. */
+  protected readonly searching = computed(() => this.store.query().trim() !== '');
+
+  protected toggleGroup(groupId: string): void {
+    this.store.expandGroup(this.store.expandedGroupId() === groupId ? null : groupId);
+  }
+  // …
 }
 ```
 
@@ -301,35 +321,48 @@ The **presentational component** knows only its inputs and outputs. It is the on
 PrimeNG appears:
 
 ```ts
-/** Search field plus create actions. */
+/** Search field plus the weekly target summary; creating lives in the top bar. */
 @Component({
   selector: 'app-library-toolbar',
   imports: [TranslatePipe, Button, IconField, InputIcon, InputText, IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <p-iconfield class="flex-1">
+    <p-iconfield>
       <p-inputicon styleClass="pi pi-search" />
       <input
         pInputText
         type="search"
+        class="w-full"
         [value]="query()"
         (input)="queryChange.emit($any($event.target).value)"
+        [placeholder]="'library.search' | translate"
         [attr.aria-label]="'library.search' | translate"
       />
     </p-iconfield>
-    <p-button
-      [label]="'library.exercise.single' | translate"
-      [disabled]="!canAddExercise()"
-      (onClick)="addExercise.emit()"
-    />
+    @if (groupCount() > 0) {
+      <div class="…">
+        <span class="flex items-center gap-2 text-sm text-muted-color">
+          <app-icon name="flag" />
+          {{ 'library.targets.summary' | translate: { count: targetCount(), total: groupCount() } }}
+        </span>
+        <p-button
+          size="small"
+          [text]="true"
+          [label]="'library.targets.action' | translate"
+          (onClick)="editTargets.emit()"
+        />
+      </div>
+    }
   `,
 })
 export class LibraryToolbarComponent {
   readonly query = input('');
-  readonly canAddExercise = input(false);
+  /** Muscle groups in total and with a weekly set target. */
+  readonly groupCount = input(0);
+  readonly targetCount = input(0);
 
   readonly queryChange = output<string>();
-  readonly addExercise = output<void>();
+  readonly editTargets = output<void>();
 }
 ```
 
@@ -574,13 +607,15 @@ implementiert (gekürzt):
 ```ts
 /** Muscle groups and exercises: browse, search, create, edit, archive, delete. */
 export const ExerciseLibraryStore = signalStore(
-  withState<ExerciseLibraryState>({
+  // A factory, so every visit of the page reads the card that was open before.
+  withState<ExerciseLibraryState>(() => ({
     muscleGroups: [],
     exercises: [],
     query: '',
+    expandedGroupId: readExpandedGroup(),
     loaded: false,
     importing: false,
-  }),
+  })),
   withComputed((store) => {
     const matching = computed(() =>
       store.exercises().filter((exercise) => matchesExerciseQuery(exercise, store.query())),
@@ -601,6 +636,11 @@ export const ExerciseLibraryStore = signalStore(
   withMethods((store, exercises = inject(ExerciseService), feedback = inject(UserFeedback)) => ({
     setQuery(query: string): void {
       patchState(store, { query });
+    },
+    /** Opens the card of a muscle group and closes the others; `null` closes all. */
+    expandGroup(groupId: string | null): void {
+      patchState(store, { expandedGroupId: groupId });
+      writeExpandedGroup(groupId);
     },
     async archiveExercise(exercise: Exercise): Promise<void> {
       // … calls the use case, shows a toast with "Undo"
@@ -636,13 +676,18 @@ Die **Page** verbindet Store und Komponenten. Sie darf PrimeNG nicht importieren
     @if (store.loaded()) {
       <app-library-toolbar
         [query]="store.query()"
-        [canAddExercise]="store.muscleGroups().length > 0"
         (queryChange)="store.setQuery($event)"
-        (addExercise)="openExerciseDialog(null, '')"
+        [groupCount]="store.muscleGroups().length"
+        [targetCount]="targetCount()"
+        (editTargets)="targetsOpen.set(true)"
       />
       @for (entry of store.groups(); track entry.group.id) {
         <app-muscle-group-section
           [entry]="entry"
+          [expanded]="searching() || entry.group.id === store.expandedGroupId()"
+          [collapsible]="!searching()"
+          (toggled)="toggleGroup(entry.group.id)"
+          (addExercise)="openExerciseDialog(null, entry.group.id)"
           (archiveExercise)="store.archiveExercise($event)"
         />
       }
@@ -653,6 +698,14 @@ Die **Page** verbindet Store und Komponenten. Sie darf PrimeNG nicht importieren
 })
 export class ExerciseLibraryPageComponent {
   protected readonly store = inject(ExerciseLibraryStore);
+
+  /** A search shows its hits in every group, so the accordion is off meanwhile. */
+  protected readonly searching = computed(() => this.store.query().trim() !== '');
+
+  protected toggleGroup(groupId: string): void {
+    this.store.expandGroup(this.store.expandedGroupId() === groupId ? null : groupId);
+  }
+  // …
 }
 ```
 
@@ -660,35 +713,48 @@ Die **Präsentationskomponente** kennt nur ihre Inputs und Outputs. Sie ist der 
 dem PrimeNG vorkommt:
 
 ```ts
-/** Search field plus create actions. */
+/** Search field plus the weekly target summary; creating lives in the top bar. */
 @Component({
   selector: 'app-library-toolbar',
   imports: [TranslatePipe, Button, IconField, InputIcon, InputText, IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <p-iconfield class="flex-1">
+    <p-iconfield>
       <p-inputicon styleClass="pi pi-search" />
       <input
         pInputText
         type="search"
+        class="w-full"
         [value]="query()"
         (input)="queryChange.emit($any($event.target).value)"
+        [placeholder]="'library.search' | translate"
         [attr.aria-label]="'library.search' | translate"
       />
     </p-iconfield>
-    <p-button
-      [label]="'library.exercise.single' | translate"
-      [disabled]="!canAddExercise()"
-      (onClick)="addExercise.emit()"
-    />
+    @if (groupCount() > 0) {
+      <div class="…">
+        <span class="flex items-center gap-2 text-sm text-muted-color">
+          <app-icon name="flag" />
+          {{ 'library.targets.summary' | translate: { count: targetCount(), total: groupCount() } }}
+        </span>
+        <p-button
+          size="small"
+          [text]="true"
+          [label]="'library.targets.action' | translate"
+          (onClick)="editTargets.emit()"
+        />
+      </div>
+    }
   `,
 })
 export class LibraryToolbarComponent {
   readonly query = input('');
-  readonly canAddExercise = input(false);
+  /** Muscle groups in total and with a weekly set target. */
+  readonly groupCount = input(0);
+  readonly targetCount = input(0);
 
   readonly queryChange = output<string>();
-  readonly addExercise = output<void>();
+  readonly editTargets = output<void>();
 }
 ```
 
