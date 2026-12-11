@@ -4,12 +4,17 @@
 
 ## English
 
-I am a full-stack developer with almost eight years of experience, focused on **Angular,
-TypeScript and Java backends**, and several years of building **native Android and iOS apps**.
-What drives me: automation, smart home and everything around AI and agentic engineering.
+I'm Patrick, a passionate techie and a full-stack developer for almost nine years. My core
+stack is **Angular, TypeScript and Java backends**. And I spent several years building **native
+Android and iOS apps** with Java, Kotlin and Swift.
 
-My own apps are mostly **offline-capable PWAs without cloud lock-in**. I care about a clean
-architecture, tests, accessibility, and UI that is clear and practical to use.
+In my own projects the current focus is on **offline-capable PWAs without cloud lock-in**. I am
+not tied to that: what matters to me is a clean architecture, tests, accessibility and a UI
+that is clear and practical to use, whatever the platform. All the same, I see the future in
+cloud apps, not least because of AI.
+
+In my free time I am deep into **smart home, automation, microcontrollers and robotics**, and
+I am very enthusiastic about **AI, classic machine learning and agentic engineering**.
 
 I am looking for a **permanent position**, preferably in my region or remote.
 
@@ -57,13 +62,18 @@ They show the code as it is, not code written for this page.
 
 ## Deutsch
 
-Ich bin Full-Stack-Entwickler mit knapp acht Jahren Erfahrung, mit Schwerpunkt **Angular,
-TypeScript und Java-Backends**, und habe mehrere Jahre **native Android- und iOS-Apps**
-entwickelt. Was mich begeistert: Automatisierung, Smart Home und alles rund um KI und Agentic
-Engineering.
+Ich bin Patrick, ein leidenschaftlicher Techie und seit knapp neun Jahren Fullstack-Entwickler.
+Mein Kernstack sind **Angular, TypeScript und Java Backends**. Und ich habe mehrere Jahre
+**native Android und iOS Apps** entwickelt mit Java, Kotlin und Swift.
 
-Meine eigenen Apps sind meist **offline-fähige PWAs ohne Cloud-Zwang**. Mir sind eine saubere
-Architektur, Tests, Barrierefreiheit und eine klare, praktische Bedienung wichtig.
+In meinen eigenen Projekten liegt der Fokus derzeit auf **offline-fähigen PWAs ohne
+Cloud-Zwang**. Festgelegt bin ich darauf nicht: Entscheidend sind für mich eine saubere
+Architektur, Tests, Barrierefreiheit und eine klare, praktische Bedienung, unabhängig von der
+Plattform. Die Zukunft sehe ich trotz allem in Cloud-Apps, auch aufgrund von AI.
+
+Privat bin ich tief in der **Smart-Home-Materie** drin, in **Automatisierung, Microcontrollern
+sowie Robotik** und begeistere mich sehr für das Thema **AI, klassisches Machine Learning und
+Agentic Engineering**.
 
 Ich suche eine **Festanstellung**, bevorzugt in meiner Region oder remote.
 
