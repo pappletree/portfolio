@@ -473,7 +473,7 @@
     "title": "Edit workout",
     "action": "Edit workout",
     "hint": "Changes only affect this workout. The plan stays as it is – adjust it in the plan editor if needed.",
-    "timing": "Date and duration",
+    "time": "Date and time",
     "date": "Date",
     "start_time": "Start",
     "hours": "Hours",

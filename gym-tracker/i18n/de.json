@@ -473,7 +473,7 @@
     "title": "Training bearbeiten",
     "action": "Training bearbeiten",
     "hint": "Änderungen betreffen nur dieses Training. Der Plan bleibt unverändert – passe ihn bei Bedarf im Plan-Editor an.",
-    "timing": "Zeitpunkt und Dauer",
+    "time": "Zeitpunkt",
     "date": "Datum",
     "start_time": "Beginn",
     "hours": "Stunden",
