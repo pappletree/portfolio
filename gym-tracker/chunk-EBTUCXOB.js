@@ -1,0 +1,1 @@
+import"./chunk-C6Q5SG76.js";var t=[{path:"",title:"nav.exercises",loadComponent:()=>import("./chunk-U6OR6GGC.js").then(e=>e.ExerciseLibraryPageComponent)},{path:":id",title:"exercise_detail.title",data:{back:"/exercises"},loadComponent:()=>import("./chunk-3HEQPURX.js").then(e=>e.ExerciseDetailPageComponent)}];export{t as EXERCISES_ROUTES};

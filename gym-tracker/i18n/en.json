@@ -594,12 +594,12 @@
         "text": "A plan bundles exercises with their sets and rest timers, for example “Leg day”. You create it with “New plan”. The order of the plans decides which one the start page suggests next."
       },
       "workout": {
-        "title": "Start a workout",
-        "text": "You start a plan on the start page. During the workout you enter weight and reps of the current set at the bottom and check it off. The values from last time are shown next to it and can be applied."
+        "title": "How a workout goes",
+        "text": "This is a sample workout. You start a real one from a plan on the start page. In the marked area at the bottom you enter weight and reps of the current set and check it off. The values from last time are shown next to it and can be applied."
       },
       "timers": {
         "title": "Rests in view",
-        "text": "The rest timer sits above the set entry: start, pause and choose between up to five timers. If you like, it starts by itself after every set and tells you when the rest is over. The tab above it collapses and expands the bottom area."
+        "text": "Marked is the rest timer above the set entry: start, pause and choose between up to five timers. If you like, it starts by itself after every set and tells you when the rest is over. The tab above it collapses and expands the bottom area."
       },
       "effort": {
         "title": "Increase, hold or lower",
@@ -629,6 +629,15 @@
         "title": "Always with you",
         "text": "Under “App” you install Gym Tracker on your home screen; the app also works without internet, and “What’s new?” shows the latest changes. You can start this tour again any time here under “Help”."
       }
+    },
+    "preview": {
+      "title": "Sample workout",
+      "note": "This is a sample from the tutorial. Try anything you like, nothing here is saved.",
+      "plan": "Upper body",
+      "press": "Bench press",
+      "chest": "Chest",
+      "row": "Cable row",
+      "back": "Back"
     }
   },
   "settings": {
@@ -789,7 +798,9 @@
       "no_goal": "No goal",
       "goal_per_week": "{{count}}× per week",
       "effort": "Effort per set",
-      "effort_hint": "RIR = reps you could still have done (0 = failure). RPE is the same as 10 − RIR. Logged with one tap after completing a set.",
+      "effort_hint": "Logged with one tap after completing a set. During a workout the menu explains all abbreviations under \"Tips & abbreviations\".",
+      "effort_rir": "Reps in reserve: how many more reps would have been possible. 0 = failure.",
+      "effort_rpe": "Rate of perceived exertion on a scale up to 10. 10 = failure; equals 10 − RIR.",
       "effort_options": {
         "off": "Off",
         "rir": "RIR",
@@ -980,7 +991,14 @@
       "warmup": "Warm-up set – does not count towards volume, records and progression.",
       "drop": "Drop set – right after, with less weight.",
       "failure": "To failure – as many reps as possible.",
-      "effort": "RIR (reps in reserve): how many more reps would have been possible – 0 = failure. Asked for after completing a set; tap to change. Can be switched to RPE (= 10 − RIR)."
+      "effort": "Effort of the set as RIR or RPE (see \"Abbreviations\"). Asked for after completing a set; tap to change."
+    },
+    "abbr": {
+      "title": "Abbreviations",
+      "rir": "Reps in reserve: how many more reps would have been possible. 0 = failure.",
+      "rpe": "Rate of perceived exertion on a scale up to 10. 10 = failure; equals 10 − RIR. Choose RIR or RPE in the settings.",
+      "one_rep_max": "One-repetition maximum: the weight you could move exactly once. The app estimates it from weight, reps and RIR.",
+      "pr": "Personal record."
     },
     "values": {
       "title": "Values",

@@ -594,12 +594,12 @@
         "text": "Ein Plan bündelt Übungen mit ihren Sätzen und Pausentimern, zum Beispiel „Beintag“. Du legst ihn mit „Neuer Plan“ an. Die Reihenfolge der Pläne bestimmt, welcher dir auf der Startseite als Nächstes vorgeschlagen wird."
       },
       "workout": {
-        "title": "Training starten",
-        "text": "Auf der Startseite startest du einen Plan. Im Training trägst du unten Gewicht und Wiederholungen des aktuellen Satzes ein und hakst ihn ab. Die Werte vom letzten Mal stehen daneben und lassen sich übernehmen."
+        "title": "So läuft ein Training",
+        "text": "Das ist ein Beispieltraining. Ein echtes startest du auf der Startseite aus einem Plan. Im markierten Bereich unten trägst du Gewicht und Wiederholungen des aktuellen Satzes ein und hakst ihn ab. Die Werte vom letzten Mal stehen daneben und lassen sich übernehmen."
       },
       "timers": {
         "title": "Pausen im Blick",
-        "text": "Über der Satzeingabe sitzt der Pausentimer: starten, pausieren und zwischen bis zu fünf Timern wählen. Auf Wunsch startet er nach jedem Satz von selbst und meldet das Ende der Pause. Die Lasche darüber klappt den unteren Bereich ein und aus."
+        "text": "Markiert ist der Pausentimer über der Satzeingabe: starten, pausieren und zwischen bis zu fünf Timern wählen. Auf Wunsch startet er nach jedem Satz von selbst und meldet das Ende der Pause. Die Lasche darüber klappt den unteren Bereich ein und aus."
       },
       "effort": {
         "title": "Steigern, halten oder senken",
@@ -629,6 +629,15 @@
         "title": "Immer dabei",
         "text": "Unter „App“ installierst du Gym Tracker auf deinem Startbildschirm; die App funktioniert auch ohne Internet, und „Was ist neu?“ zeigt die Neuerungen. Diese Tour startest du hier unter „Hilfe“ jederzeit neu."
       }
+    },
+    "preview": {
+      "title": "Beispieltraining",
+      "note": "Das ist ein Beispiel aus dem Tutorial. Du kannst alles ausprobieren, gespeichert wird hier nichts.",
+      "plan": "Oberkörper",
+      "press": "Bankdrücken",
+      "chest": "Brust",
+      "row": "Rudern am Kabel",
+      "back": "Rücken"
     }
   },
   "settings": {
@@ -789,7 +798,9 @@
       "no_goal": "Kein Ziel",
       "goal_per_week": "{{count}}× pro Woche",
       "effort": "Anstrengung pro Satz",
-      "effort_hint": "RIR = Wiederholungen, die noch möglich gewesen wären (0 = Versagen). RPE ist dieselbe Angabe als 10 − RIR. Wird nach dem Erledigen eines Satzes mit einem Tipp erfasst.",
+      "effort_hint": "Wird nach dem Erledigen eines Satzes mit einem Tipp erfasst. Alle Abkürzungen erklärt im Training das Menü unter „Tipps & Abkürzungen“.",
+      "effort_rir": "Reps in Reserve (Wiederholungen in Reserve): wie viele Wiederholungen noch möglich gewesen wären. 0 = Muskelversagen.",
+      "effort_rpe": "Rate of Perceived Exertion (empfundene Anstrengung) auf einer Skala bis 10. 10 = Muskelversagen; entspricht 10 − RIR.",
       "effort_options": {
         "off": "Aus",
         "rir": "RIR",
@@ -980,7 +991,14 @@
       "warmup": "Aufwärmsatz – zählt nicht für Volumen, Rekorde und Progression.",
       "drop": "Drop-Satz – direkt anschließend mit weniger Gewicht.",
       "failure": "Bis zum Versagen – so viele Wiederholungen wie möglich.",
-      "effort": "RIR (Reps in Reserve): wie viele Wiederholungen noch möglich gewesen wären – 0 = Muskelversagen. Wird nach dem Erledigen eines Satzes abgefragt; antippen zum Ändern. Alternativ als RPE (= 10 − RIR) einstellbar."
+      "effort": "Anstrengung des Satzes als RIR oder RPE (siehe „Abkürzungen“). Wird nach dem Erledigen eines Satzes abgefragt; antippen zum Ändern."
+    },
+    "abbr": {
+      "title": "Abkürzungen",
+      "rir": "Reps in Reserve (Wiederholungen in Reserve): wie viele Wiederholungen noch möglich gewesen wären. 0 = Muskelversagen.",
+      "rpe": "Rate of Perceived Exertion (empfundene Anstrengung) auf einer Skala bis 10. 10 = Muskelversagen; entspricht 10 − RIR. In den Einstellungen wählst du RIR oder RPE.",
+      "one_rep_max": "One-Repetition Maximum: das Gewicht, das du genau einmal bewegen könntest. Die App schätzt es aus Gewicht, Wiederholungen und RIR.",
+      "pr": "Personal Record: persönlicher Rekord."
     },
     "values": {
       "title": "Werte",
