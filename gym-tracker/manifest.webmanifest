@@ -5,7 +5,7 @@
   "display": "standalone",
   "scope": "./",
   "start_url": "./",
-  "theme_color": "#ffffff",
+  "theme_color": "#161618",
   "background_color": "#ffffff",
   "orientation": "portrait-primary",
   "categories": ["fitness", "health"],
