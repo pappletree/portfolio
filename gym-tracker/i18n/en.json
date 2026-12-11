@@ -190,7 +190,20 @@
       "set_targets": "Set weekly targets",
       "no_target": "no target",
       "progress_sr": "{{sets}} of {{target}} sets",
-      "reached_sr": "{{sets}} of {{target}} sets, target reached"
+      "reached_sr": "{{sets}} of {{target}} sets, target reached",
+      "choose": "Choose muscle groups",
+      "choose_hint": "Only the ticked muscle groups show on the start page. The choice applies to this device.",
+      "none_chosen": "No muscle group chosen.",
+      "choose_short": "Muscle groups",
+      "targets_short": "Weekly targets",
+      "search": "Search muscle group",
+      "select_all": "Select all",
+      "select_none": "Select none",
+      "no_match": "No muscle group matches “{{query}}”.",
+      "results": {
+        "one": "{{count}} muscle group found",
+        "other": "{{count}} muscle groups found"
+      }
     },
     "other_plans": "Other plans"
   },
@@ -426,7 +439,8 @@
       "remove": "Remove set"
     },
     "select_set": "Edit set {{number}} ({{exercise}})",
-    "start": "Start"
+    "start": "Start",
+    "notes_available": "has a note"
   },
   "history": {
     "detail_title": "Workout",
@@ -805,6 +819,12 @@
         "off": "Off",
         "rir": "RIR",
         "rpe": "RPE"
+      },
+      "layout": "Workout layout",
+      "layout_hint": "\"Compact\" shows every value once: the values of last time are in the entry area at the bottom, duration and sets in one line. \"Classic\" is the earlier, fuller layout.",
+      "layout_options": {
+        "compact": "Compact",
+        "classic": "Classic"
       }
     }
   },
@@ -1003,7 +1023,7 @@
     "values": {
       "title": "Values",
       "reps": "Repetitions, e.g. in the “Reps” column.",
-      "previous": "“Previous”: the same set in the last workout of this plan. Tap to take over weight and reps.",
+      "previous": "“Previous”: the same set in the last workout of this plan. “Apply” (or a tap on the value) takes over weight and reps.",
       "bodyweight": "Added weight for body-weight exercises.",
       "assisted": "Assistance for assisted exercises – less is better.",
       "per_side": "Weight per side or hand, e.g. with dumbbells.",
@@ -1020,7 +1040,8 @@
       "text": "Tap the set number to change the set type (e.g. warm-up), and tap a dashed “previous” value to take it over.",
       "dismiss": "Got it",
       "more": "All tips & abbreviations",
-      "show_again": "Show tip again"
+      "show_again": "Show tip again",
+      "text_compact": "Tap the set number to change the set type (e.g. warm-up), and tap the values of a set to edit it at the bottom."
     }
   },
   "exercise_edit": {

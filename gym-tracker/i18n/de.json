@@ -190,7 +190,20 @@
       "set_targets": "Wochenziele festlegen",
       "no_target": "ohne Ziel",
       "progress_sr": "{{sets}} von {{target}} Sätzen",
-      "reached_sr": "{{sets}} von {{target}} Sätzen, Ziel erreicht"
+      "reached_sr": "{{sets}} von {{target}} Sätzen, Ziel erreicht",
+      "choose": "Muskelgruppen wählen",
+      "choose_hint": "Nur die angehakten Muskelgruppen erscheinen auf der Startseite. Die Auswahl gilt für dieses Gerät.",
+      "none_chosen": "Keine Muskelgruppe ausgewählt.",
+      "choose_short": "Muskelgruppen",
+      "targets_short": "Wochenziele",
+      "search": "Muskelgruppe suchen",
+      "select_all": "Alle auswählen",
+      "select_none": "Alle abwählen",
+      "no_match": "Keine Muskelgruppe passt zu „{{query}}“.",
+      "results": {
+        "one": "{{count}} Muskelgruppe gefunden",
+        "other": "{{count}} Muskelgruppen gefunden"
+      }
     },
     "other_plans": "Weitere Pläne"
   },
@@ -426,7 +439,8 @@
       "remove": "Satz entfernen"
     },
     "select_set": "Satz {{number}} bearbeiten ({{exercise}})",
-    "start": "Start"
+    "start": "Start",
+    "notes_available": "Notiz vorhanden"
   },
   "history": {
     "detail_title": "Training",
@@ -805,6 +819,12 @@
         "off": "Aus",
         "rir": "RIR",
         "rpe": "RPE"
+      },
+      "layout": "Ansicht im Training",
+      "layout_hint": "„Kompakt“ zeigt jeden Wert nur einmal: Die Werte vom letzten Mal stehen im Eingabebereich unten, Dauer und Sätze in einer Zeile. „Klassisch“ ist die bisherige, ausführlichere Ansicht.",
+      "layout_options": {
+        "compact": "Kompakt",
+        "classic": "Klassisch"
       }
     }
   },
@@ -1003,7 +1023,7 @@
     "values": {
       "title": "Werte",
       "reps": "Wiederholungen, z. B. in der Spalte „Wdh.“.",
-      "previous": "„Vorher“: derselbe Satz im letzten Training dieses Plans. Antippen übernimmt Gewicht und Wiederholungen.",
+      "previous": "„Vorher“: derselbe Satz im letzten Training dieses Plans. „Übernehmen“ (oder Antippen des Werts) übernimmt Gewicht und Wiederholungen.",
       "bodyweight": "Zusatzgewicht bei Körpergewichtsübungen.",
       "assisted": "Unterstützung bei unterstützten Übungen – weniger ist besser.",
       "per_side": "Gewicht pro Seite bzw. Hand, z. B. bei Kurzhanteln.",
@@ -1020,7 +1040,8 @@
       "text": "Tippe auf die Satznummer, um den Satztyp zu ändern (z. B. Aufwärmsatz), und auf einen gestrichelten „Vorher“-Wert, um ihn zu übernehmen.",
       "dismiss": "Verstanden",
       "more": "Alle Tipps & Abkürzungen",
-      "show_again": "Hinweis wieder anzeigen"
+      "show_again": "Hinweis wieder anzeigen",
+      "text_compact": "Tippe auf die Satznummer, um den Satztyp zu ändern (z. B. Aufwärmsatz), und auf die Werte eines Satzes, um ihn unten zu bearbeiten."
     }
   },
   "exercise_edit": {
