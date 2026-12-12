@@ -1,6 +1,7 @@
 {
   "app": {
-    "name": "Gym Tracker"
+    "name": "GymUp",
+    "slogan": "Chin up, keep going"
   },
   "app_update": {
     "ready": "Eine neue Version der App ist bereit.",
@@ -25,7 +26,7 @@
     "locked": {
       "title": "Anmeldung erforderlich",
       "reason": {
-        "notSignedIn": "Melde dich an, um den Gym Tracker zu nutzen.",
+        "notSignedIn": "Melde dich an, um GymUp zu nutzen.",
         "expired": "Deine Anmeldung ist abgelaufen. Melde dich erneut an, um weiterzumachen.",
         "signedOut": "Du hast dich abgemeldet.",
         "clockChanged": "Die Uhrzeit dieses Geräts wurde zurückgestellt. Melde dich erneut an, um weiterzumachen."
@@ -94,7 +95,7 @@
     "ACTIVE_SESSION_EXISTS": "Für diesen Plan läuft bereits ein Training.",
     "PLAN_HAS_ACTIVE_SESSION": "Dieser Plan wird gerade trainiert und kann nicht gelöscht werden. Beende zuerst das Training.",
     "SESSION_NOT_ACTIVE": "Dieses Training ist bereits abgeschlossen.",
-    "INVALID_BACKUP": "Die Datei ist keine gültige Gym-Tracker-Sicherung.",
+    "INVALID_BACKUP": "Die Datei ist keine gültige GymUp-Sicherung.",
     "STORAGE_FAILURE": "Die Daten konnten nicht gespeichert werden. Bitte versuche es erneut.",
     "UNKNOWN": "Etwas ist schiefgelaufen.",
     "load": "Die Daten konnten nicht geladen werden.",
@@ -596,7 +597,7 @@
     "close": "Tutorial schließen",
     "steps": {
       "welcome": {
-        "title": "Willkommen bei Gym Tracker",
+        "title": "Willkommen bei GymUp",
         "text": "Hier planst du dein Krafttraining, schreibst im Training Gewicht und Wiederholungen mit und siehst, wie du stärker wirst. Diese Tour zeigt dir die Bereiche der App. Du kannst sie jederzeit schließen und in den Einstellungen unter „Hilfe“ neu starten."
       },
       "exercises": {
@@ -641,7 +642,7 @@
       },
       "install": {
         "title": "Immer dabei",
-        "text": "Unter „App“ installierst du Gym Tracker auf deinem Startbildschirm; die App funktioniert auch ohne Internet, und „Was ist neu?“ zeigt die Neuerungen. Diese Tour startest du hier unter „Hilfe“ jederzeit neu."
+        "text": "Unter „App“ installierst du GymUp auf deinem Startbildschirm; die App funktioniert auch ohne Internet, und „Was ist neu?“ zeigt die Neuerungen. Diese Tour startest du hier unter „Hilfe“ jederzeit neu."
       }
     },
     "preview": {
@@ -773,7 +774,7 @@
     },
     "about": {
       "title": "App",
-      "offline": "Gym Tracker funktioniert vollständig offline. Installiere die App für den schnellen Zugriff vom Startbildschirm.",
+      "offline": "GymUp funktioniert vollständig offline. Installiere die App für den schnellen Zugriff vom Startbildschirm.",
       "install": "App installieren",
       "installed": "Die App ist auf diesem Gerät installiert.",
       "install_done": "App installiert – du findest sie jetzt auf deinem Startbildschirm.",

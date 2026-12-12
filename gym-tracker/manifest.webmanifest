@@ -1,6 +1,6 @@
 {
-  "name": "Gym Tracker - Trainingsplan & Workout Tracker",
-  "short_name": "Gym Tracker",
+  "name": "GymUp - Chin up, keep going",
+  "short_name": "GymUp",
   "description": "Erstelle Trainingspläne, tracke deine Workouts offline und verwalte deine Übungen mit Persistent Storage",
   "display": "standalone",
   "scope": "./",

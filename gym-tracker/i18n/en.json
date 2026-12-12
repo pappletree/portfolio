@@ -1,6 +1,7 @@
 {
   "app": {
-    "name": "Gym Tracker"
+    "name": "GymUp",
+    "slogan": "Chin up, keep going"
   },
   "app_update": {
     "ready": "A new version of the app is ready.",
@@ -25,7 +26,7 @@
     "locked": {
       "title": "Sign-in required",
       "reason": {
-        "notSignedIn": "Sign in to use Gym Tracker.",
+        "notSignedIn": "Sign in to use GymUp.",
         "expired": "Your sign-in has expired. Sign in again to continue.",
         "signedOut": "You have signed out.",
         "clockChanged": "The clock of this device was set back. Sign in again to continue."
@@ -94,7 +95,7 @@
     "ACTIVE_SESSION_EXISTS": "A workout of this plan is already running.",
     "PLAN_HAS_ACTIVE_SESSION": "This plan is being trained right now and cannot be deleted. Finish the workout first.",
     "SESSION_NOT_ACTIVE": "This workout has already been completed.",
-    "INVALID_BACKUP": "The file is not a valid Gym Tracker backup.",
+    "INVALID_BACKUP": "The file is not a valid GymUp backup.",
     "STORAGE_FAILURE": "The data could not be saved. Please try again.",
     "UNKNOWN": "Something went wrong.",
     "load": "The data could not be loaded.",
@@ -596,7 +597,7 @@
     "close": "Close tutorial",
     "steps": {
       "welcome": {
-        "title": "Welcome to Gym Tracker",
+        "title": "Welcome to GymUp",
         "text": "Here you plan your strength training, log weight and reps while you train and see how you get stronger. This tour shows you the places of the app. You can close it at any time and start it again in the settings under “Help”."
       },
       "exercises": {
@@ -641,7 +642,7 @@
       },
       "install": {
         "title": "Always with you",
-        "text": "Under “App” you install Gym Tracker on your home screen; the app also works without internet, and “What’s new?” shows the latest changes. You can start this tour again any time here under “Help”."
+        "text": "Under “App” you install GymUp on your home screen; the app also works without internet, and “What’s new?” shows the latest changes. You can start this tour again any time here under “Help”."
       }
     },
     "preview": {
@@ -773,7 +774,7 @@
     },
     "about": {
       "title": "App",
-      "offline": "Gym Tracker works completely offline. Install the app for quick access from your home screen.",
+      "offline": "GymUp works completely offline. Install the app for quick access from your home screen.",
       "install": "Install app",
       "installed": "The app is installed on this device.",
       "install_done": "App installed – you will find it on your home screen.",
