@@ -1,4 +1,6 @@
-# Gym Tracker
+# GymUp
+
+_Chin up, keep going._
 
 [English](#english) · [Deutsch](#deutsch)
 

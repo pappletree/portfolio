@@ -93,7 +93,7 @@ CI only tests – it never deploys. Deploying is a separate workflow (see below)
 
 ### 5. Ship with notes
 
-- In the Gym Tracker, every release gets **release notes** in German and English, bundled with
+- In GymUp, every release gets **release notes** in German and English, bundled with
   the app, shown once after an update. They describe exactly the build they ship with and work offline.
 - Apps with a backend ship as **one Docker image**; the backend serves the frontend.
 - **Deployment follows a green CI run on `main`** – automatically, or by hand with one button.
@@ -201,7 +201,7 @@ Workflow (siehe unten).
 
 ### 5. Mit Release Notes ausliefern
 
-- Im Gym Tracker bekommt jedes Release **Release Notes** auf Deutsch und Englisch, die mit der App
+- In GymUp bekommt jedes Release **Release Notes** auf Deutsch und Englisch, die mit der App
   ausgeliefert und nach einem Update einmal angezeigt werden. Sie beschreiben genau den Build, mit dem sie
   kommen, und funktionieren offline.
 - Apps mit Backend werden als **ein Docker-Image** ausgeliefert; das Backend liefert das Frontend.

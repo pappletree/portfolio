@@ -107,7 +107,7 @@ anyone else.
 - Licenses are checked before upgrades. Example: PrimeNG 22 moved to a commercial license, so the
   apps stay on the last MIT release (21) until there is a decision – and Angular stays on the
   version it supports.
-- Charts in the Gym Tracker are own SVG components: the few chart types did not justify a
+- Charts in GymUp are own SVG components: the few chart types did not justify a
   chart library, and own components could offer every chart as an accessible data table.
 
 ### Errors
@@ -232,7 +232,7 @@ andere auch.
 - Vor Upgrades werden Lizenzen geprüft. Beispiel: PrimeNG 22 ist auf eine kommerzielle Lizenz
   umgestiegen, daher bleiben die Apps bis zu einer Entscheidung auf dem letzten MIT-Release (21) –
   und Angular auf der Version, die es unterstützt.
-- Die Diagramme im Gym Tracker sind eigene SVG-Komponenten: Die wenigen Diagrammtypen
+- Die Diagramme in GymUp sind eigene SVG-Komponenten: Die wenigen Diagrammtypen
   rechtfertigten keine Diagrammbibliothek, und eigene Komponenten konnten jedes Diagramm als
   barrierefreie Datentabelle anbieten.
 
