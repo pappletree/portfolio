@@ -5,7 +5,7 @@
 ## English
 
 All three apps share one architecture: **MVVM** (Model – View – ViewModel) for the UI, inside a
-**layered structure with ports and adapters**. The examples come from the Gym Tracker; the other
+**layered structure with ports and adapters**. The examples come from GymUp; the other
 apps use the same folders and rules.
 
 ### Why this architecture
@@ -383,7 +383,7 @@ services, stores and pages stay as they are.
 
 ### Variations between the apps
 
-- **Gym Tracker** – offline-first: IndexedDB is the source of truth for the UI. A sync engine
+- **GymUp** – offline-first: IndexedDB is the source of truth for the UI. A sync engine
   sends the local changes collected in an **outbox** (a queue of writes not yet sent) and fetches
   remote changes with a **cursor** (a marker of how far it has read, so each round fetches only
   what is new). The Spring Boot backend delivers the app only after login.
@@ -396,8 +396,8 @@ services, stores and pages stay as they are.
 ## Deutsch
 
 Alle drei Apps teilen eine Architektur: **MVVM** (Model – View – ViewModel) für die Oberfläche,
-eingebettet in eine **Schichtenstruktur mit Ports und Adaptern**. Die Beispiele stammen aus dem
-Gym Tracker; die anderen Apps nutzen dieselben Ordner und Regeln.
+eingebettet in eine **Schichtenstruktur mit Ports und Adaptern**. Die Beispiele stammen aus
+GymUp; die anderen Apps nutzen dieselben Ordner und Regeln.
 
 ### Warum diese Architektur
 
@@ -775,7 +775,7 @@ Services, Stores und Pages bleiben, wie sie sind.
 
 ### Unterschiede zwischen den Apps
 
-- **Gym Tracker** – offline-first: IndexedDB ist die Quelle der Wahrheit für die Oberfläche. Eine
+- **GymUp** – offline-first: IndexedDB ist die Quelle der Wahrheit für die Oberfläche. Eine
   Sync-Engine schickt die lokalen Änderungen, die in einer **Outbox** gesammelt werden (einer
   Warteschlange noch nicht gesendeter Schreibvorgänge), und holt Änderungen vom Server über einen
   **Cursor** (eine Markierung, wie weit sie schon gelesen hat, sodass jede Runde nur Neues holt).
