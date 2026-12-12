@@ -355,6 +355,13 @@
     "hide_notes": "Hide notes",
     "previous_notes": "Notes from {{date}}",
     "previous_session_notes": "Earlier notes ({{count}})",
+    "previous_exercise_notes": "Earlier notes on this exercise ({{count}})",
+    "notes_limit": {
+      "label": "Show",
+      "latest": "Latest",
+      "latest_n": "Latest {{count}}",
+      "more_in_history": "Older notes are in the history."
+    },
     "previous_notes_more": "Show {{count}} older",
     "previous_notes_available": "earlier notes available",
     "exercise_notes": "Exercise notes",
@@ -575,11 +582,20 @@
     },
     "targets": {
       "title": "Weekly targets",
-      "hint": "How many completed working sets per week do you want per muscle group? 10–20 is a common recommendation. Leave empty for no target. Progress is shown on the home page.",
+      "hint": "How many completed working sets per week do you want per muscle group? 10–20 is a common recommendation. Leave empty for no target. Tick several muscle groups to give them the same target.",
       "summary": "Weekly targets: {{count}} of {{total}} muscle groups",
       "action": "Set weekly targets",
       "none": "No weekly target",
-      "saved": "Weekly targets saved."
+      "saved": "Weekly targets saved.",
+      "select_all": "All ({{count}})",
+      "reset_all": "Clear all",
+      "selected": "{{count}} selected",
+      "batch_value": "Target",
+      "quick": "Common values",
+      "apply": "Set",
+      "remove": "Remove target",
+      "target_for": "Weekly target: {{name}}",
+      "average": "Recently {{value}} a week on average"
     }
   },
   "release_notes": {
@@ -1121,7 +1137,8 @@
     "menu": {
       "rir": "RIR (reps in reserve)",
       "rpe": "RPE (effort)"
-    }
+    },
+    "clear_hint": "Tap the chosen value again to clear it."
   },
   "performance": {
     "label": "Better than last time ({{metric}})",

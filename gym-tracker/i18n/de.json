@@ -355,6 +355,13 @@
     "hide_notes": "Notizen ausblenden",
     "previous_notes": "Notizen vom {{date}}",
     "previous_session_notes": "Frühere Notizen ({{count}})",
+    "previous_exercise_notes": "Frühere Notizen zur Übung ({{count}})",
+    "notes_limit": {
+      "label": "Zeigen",
+      "latest": "Letzte",
+      "latest_n": "Letzte {{count}}",
+      "more_in_history": "Ältere Notizen stehen im Verlauf."
+    },
     "previous_notes_more": "{{count}} ältere anzeigen",
     "previous_notes_available": "frühere Notizen vorhanden",
     "exercise_notes": "Notizen zur Übung",
@@ -575,11 +582,20 @@
     },
     "targets": {
       "title": "Wochenziele",
-      "hint": "Wie viele erledigte Arbeitssätze willst du pro Woche je Muskelgruppe schaffen? Häufig empfohlen werden 10–20. Leer lassen = kein Ziel. Der Fortschritt erscheint auf der Startseite.",
+      "hint": "Wie viele erledigte Arbeitssätze willst du pro Woche je Muskelgruppe schaffen? Häufig empfohlen werden 10–20. Leer lassen = kein Ziel. Hake mehrere Muskelgruppen an, um ihnen dasselbe Ziel zu geben.",
       "summary": "Wochenziele: {{count}} von {{total}} Muskelgruppen",
       "action": "Wochenziele festlegen",
       "none": "Kein Wochenziel",
-      "saved": "Wochenziele gespeichert."
+      "saved": "Wochenziele gespeichert.",
+      "select_all": "Alle ({{count}})",
+      "reset_all": "Alle zurücksetzen",
+      "selected": "{{count}} ausgewählt",
+      "batch_value": "Ziel",
+      "quick": "Häufige Werte",
+      "apply": "Setzen",
+      "remove": "Ziel entfernen",
+      "target_for": "Wochenziel: {{name}}",
+      "average": "Zuletzt im Schnitt {{value}} pro Woche"
     }
   },
   "release_notes": {
@@ -1121,7 +1137,8 @@
     "menu": {
       "rir": "RIR (Wdh. in Reserve)",
       "rpe": "RPE (Anstrengung)"
-    }
+    },
+    "clear_hint": "Erneut tippen entfernt die Angabe."
   },
   "performance": {
     "label": "Gesteigert gegenüber dem letzten Training ({{metric}})",
