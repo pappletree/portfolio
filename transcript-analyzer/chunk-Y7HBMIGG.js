@@ -1,0 +1,1 @@
+import"./chunk-7CGTOI24.js";var e=[{path:"",title:"nav.overview",data:{brand:!0,status:!0},loadComponent:()=>import("./chunk-FPVP7W3T.js").then(t=>t.OverviewPageComponent)}];export{e as OVERVIEW_ROUTES};

@@ -1,0 +1,1 @@
+import{F as e,_b as r,pc as n}from"./chunk-HYPXVISI.js";var h=async(a,t)=>{let o=e(n),u=e(r);return await o.ensureChecked()?!0:u.createUrlTree(["/login"],{queryParams:{returnUrl:t.url}})},l=async()=>{let a=e(n),t=e(r);return await a.ensureChecked()?t.createUrlTree(["/overview"]):!0};export{h as a,l as b};

@@ -26,6 +26,12 @@
     "loading": "Wird geladen …",
     "opens_new_tab": "(öffnet in neuem Tab)"
   },
+  "filters": {
+    "title": "Filter",
+    "title_count": "Filter ({{count}})",
+    "reset": "Zurücksetzen",
+    "active": "Aktive Filter"
+  },
   "empty": {
     "note": "Leer",
     "no_match": "Nichts",
@@ -252,7 +258,6 @@
     "new_tag": "Neuer Tag",
     "remove_tag": "Tag „{{tag}}“ entfernen",
     "filter": {
-      "title": "Filter",
       "playlists": "Playlist",
       "all_playlists": "Alle Playlists",
       "tags": "Tags",
@@ -269,11 +274,13 @@
       },
       "from": "Verarbeitet ab",
       "to": "Verarbeitet bis",
-      "clear": "Filter zurücksetzen",
-      "toggle_count": "Filter ({{count}})",
       "remove_tag": "Tag-Filter „{{tag}}“ entfernen",
       "remove_playlist": "Playlist-Filter „{{name}}“ entfernen",
-      "remove_period": "Zeitraum-Filter entfernen"
+      "remove_period": "Zeitraum-Filter entfernen",
+      "show": {
+        "one": "1 Video anzeigen",
+        "other": "{{count}} Videos anzeigen"
+      }
     },
     "empty": {
       "title": "Noch keine Videos verarbeitet",
@@ -411,6 +418,7 @@
       "show": "Details anzeigen"
     },
     "exported_to": "Exportiert nach {{file}}",
+    "exported_outdated": "Exportiert nach {{file}}, noch mit der früheren Zusammenfassung",
     "order": {
       "label": "Sortierung",
       "newest": "Neueste zuerst",
@@ -476,7 +484,9 @@
       "existing_off_count": {
         "one": "Das 1 Video, das schon in der Playlist ist, bleibt aus. Nur neue Videos werden verarbeitet.",
         "other": "Die {{count}} Videos, die schon in der Playlist sind, bleiben aus. Nur neue Videos werden verarbeitet."
-      }
+      },
+      "short": "Neu",
+      "short_label": "Neu: Playlist hinzufügen"
     },
     "added": {
       "title": "„{{name}}“ wird jetzt überwacht.",
@@ -506,13 +516,13 @@
       "all_paused": "Pausiert (alle)",
       "new": "Wird bei der nächsten Prüfung geholt."
     },
-    "edit": "Playlist „{{name}}“ bearbeiten",
     "remove": {
       "action": "Playlist „{{name}}“ entfernen",
       "title": "Playlist entfernen?",
       "message": "„{{name}}“ wird nicht mehr überwacht. Bereits verarbeitete Videos bleiben im Archiv.",
       "done": "Die Playlist wurde entfernt.",
-      "label": "Playlist entfernen"
+      "label": "Playlist entfernen",
+      "short": "Entfernen"
     },
     "original_name": "Ursprünglicher Name: {{name}}",
     "all_paused": {
@@ -524,15 +534,15 @@
       "hint": "Leer lassen, um den Namen auf YouTube zu verwenden.",
       "url": "Adresse der Playlist",
       "done": "Umbenannt in „{{name}}“.",
-      "restored": "Der Name auf YouTube wird wieder verwendet: „{{name}}“."
+      "restored": "Der Name auf YouTube wird wieder verwendet: „{{name}}“.",
+      "action": "Umbenennen",
+      "title": "Playlist umbenennen"
     },
-    "pause": "Playlist „{{name}}“ pausieren",
     "resume": "Playlist „{{name}}“ fortsetzen",
     "paused_on": "„{{name}}“ ist pausiert.",
     "paused_off": "„{{name}}“ läuft wieder.",
     "pause_short": "Pausieren",
     "resume_short": "Fortsetzen",
-    "edit_short": "Bearbeiten",
     "margin": {
       "processing": "Läuft",
       "waiting": "Wartet",
@@ -543,8 +553,9 @@
       "attention": "Braucht dich"
     },
     "empty_intro": "Noch keine Playlist.",
-    "youtube_short": "YouTube",
-    "youtube_label": "Playlist „{{name}}“ auf YouTube öffnen"
+    "more": "Weitere Aktionen: {{name}}",
+    "pause_hint": "Neue Videos dieser Playlist warten, bis du sie fortsetzt.",
+    "open_youtube": "Auf YouTube öffnen"
   },
   "settings": {
     "saved": "Gespeichert.",
@@ -569,13 +580,15 @@
     },
     "tags": {
       "title": "Standard-Tags",
-      "hint": "Jedes neue Video bekommt die angehakten Tags, dazu schlägt die KI eigene vor. „Entfernen“ löscht einen Tag aus dieser Liste.",
-      "no_tags": "Ist kein Tag angehakt, bekommen neue Videos nur die Tags der KI.",
+      "hint": "Jedes neue Video bekommt die markierten Tags, dazu schlägt die KI eigene vor. Tippe einen Tag an, um ihn ein- oder auszuschalten.",
+      "no_tags": "Ist kein Tag markiert, bekommen neue Videos nur die Tags der KI.",
       "new_tag": "Neuer Tag",
       "remove_tag": "Tag „{{tag}}“ entfernen",
       "added": "Der Tag wurde hinzugefügt.",
       "removed": "Tag „{{tag}}“ entfernt.",
-      "remove_short": "Entfernen"
+      "removing_hint": "Tippe einen Tag an, um ihn aus der Liste zu löschen.",
+      "remove_mode": "Tags aus der Liste entfernen …",
+      "remove_done": "Fertig"
     },
     "ai": {
       "title": "KI",
@@ -793,6 +806,10 @@
       "done": {
         "one": "Eine neue Zusammenfassung wurde automatisch gespeichert.",
         "other": "{{count}} neue Zusammenfassungen wurden automatisch gespeichert."
+      },
+      "refreshed": {
+        "one": "Eine gespeicherte Notiz hat jetzt die neue Zusammenfassung.",
+        "other": "{{count}} gespeicherte Notizen haben jetzt die neue Zusammenfassung."
       }
     },
     "tags_updated": {

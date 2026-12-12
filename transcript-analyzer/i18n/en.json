@@ -26,6 +26,12 @@
     "loading": "Loading …",
     "opens_new_tab": "(opens in a new tab)"
   },
+  "filters": {
+    "title": "Filters",
+    "title_count": "Filters ({{count}})",
+    "reset": "Reset",
+    "active": "Active filters"
+  },
   "empty": {
     "note": "Empty",
     "no_match": "No match",
@@ -252,7 +258,6 @@
     "new_tag": "New tag",
     "remove_tag": "Remove tag “{{tag}}”",
     "filter": {
-      "title": "Filters",
       "playlists": "Playlist",
       "all_playlists": "All playlists",
       "tags": "Tags",
@@ -269,11 +274,13 @@
       },
       "from": "Processed from",
       "to": "Processed until",
-      "clear": "Clear filters",
-      "toggle_count": "Filters ({{count}})",
       "remove_tag": "Remove tag filter “{{tag}}”",
       "remove_playlist": "Remove playlist filter “{{name}}”",
-      "remove_period": "Remove period filter"
+      "remove_period": "Remove period filter",
+      "show": {
+        "one": "Show 1 video",
+        "other": "Show {{count}} videos"
+      }
     },
     "empty": {
       "title": "No videos processed yet",
@@ -411,6 +418,7 @@
       "show": "Show details"
     },
     "exported_to": "Exported to {{file}}",
+    "exported_outdated": "Exported to {{file}}, still with the earlier summary",
     "order": {
       "label": "Order",
       "newest": "Newest first",
@@ -476,7 +484,9 @@
       "existing_off_count": {
         "one": "The 1 video already in the playlist is left out. Only new videos are processed.",
         "other": "The {{count}} videos already in the playlist are left out. Only new videos are processed."
-      }
+      },
+      "short": "New",
+      "short_label": "New: add a playlist"
     },
     "added": {
       "title": "“{{name}}” is monitored now.",
@@ -506,13 +516,13 @@
       "all_paused": "Paused (all)",
       "new": "Fetched at the next check."
     },
-    "edit": "Edit playlist “{{name}}”",
     "remove": {
       "action": "Remove playlist “{{name}}”",
       "title": "Remove playlist?",
       "message": "“{{name}}” will no longer be monitored. Videos already processed stay in the archive.",
       "done": "The playlist was removed.",
-      "label": "Remove playlist"
+      "label": "Remove playlist",
+      "short": "Remove"
     },
     "original_name": "Original name: {{name}}",
     "all_paused": {
@@ -524,15 +534,15 @@
       "hint": "Leave empty to use the name on YouTube.",
       "url": "Address of the playlist",
       "done": "Renamed to “{{name}}”.",
-      "restored": "The name on YouTube is used again: “{{name}}”."
+      "restored": "The name on YouTube is used again: “{{name}}”.",
+      "action": "Rename",
+      "title": "Rename playlist"
     },
-    "pause": "Pause playlist “{{name}}”",
     "resume": "Resume playlist “{{name}}”",
     "paused_on": "“{{name}}” is paused.",
     "paused_off": "“{{name}}” resumed.",
     "pause_short": "Pause",
     "resume_short": "Resume",
-    "edit_short": "Edit",
     "margin": {
       "processing": "Running",
       "waiting": "Waiting",
@@ -543,8 +553,9 @@
       "attention": "Needs you"
     },
     "empty_intro": "No playlist yet.",
-    "youtube_short": "YouTube",
-    "youtube_label": "Open playlist “{{name}}” on YouTube"
+    "more": "More actions: {{name}}",
+    "pause_hint": "New videos of this playlist wait until you resume it.",
+    "open_youtube": "Open on YouTube"
   },
   "settings": {
     "saved": "Saved.",
@@ -569,13 +580,15 @@
     },
     "tags": {
       "title": "Default tags",
-      "hint": "Every new video gets the checked tags, and the AI suggests its own. “Remove” deletes a tag from this list.",
-      "no_tags": "With no tag checked, new videos get only the AI’s tags.",
+      "hint": "Every new video gets the marked tags, and the AI suggests its own. Tap a tag to switch it on or off.",
+      "no_tags": "With no tag marked, new videos get only the AI’s tags.",
       "new_tag": "New tag",
       "remove_tag": "Remove tag “{{tag}}”",
       "added": "The tag was added.",
       "removed": "Tag “{{tag}}” removed.",
-      "remove_short": "Remove"
+      "removing_hint": "Tap a tag to delete it from the list.",
+      "remove_mode": "Remove tags from the list …",
+      "remove_done": "Done"
     },
     "ai": {
       "title": "AI",
@@ -793,6 +806,10 @@
       "done": {
         "one": "One new summary was saved automatically.",
         "other": "{{count}} new summaries were saved automatically."
+      },
+      "refreshed": {
+        "one": "One saved note now has the new summary.",
+        "other": "{{count}} saved notes now have the new summary."
       }
     },
     "tags_updated": {
