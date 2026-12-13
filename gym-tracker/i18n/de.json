@@ -198,8 +198,7 @@
       "choose_short": "Muskelgruppen",
       "targets_short": "Wochenziele",
       "search": "Muskelgruppe suchen",
-      "select_all": "Alle auswählen",
-      "select_none": "Alle abwählen",
+      "select_all": "Alle ({{count}})",
       "no_match": "Keine Muskelgruppe passt zu „{{query}}“.",
       "results": {
         "one": "{{count}} Muskelgruppe gefunden",

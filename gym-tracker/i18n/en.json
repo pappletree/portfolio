@@ -198,8 +198,7 @@
       "choose_short": "Muscle groups",
       "targets_short": "Weekly targets",
       "search": "Search muscle group",
-      "select_all": "Select all",
-      "select_none": "Select none",
+      "select_all": "All ({{count}})",
       "no_match": "No muscle group matches “{{query}}”.",
       "results": {
         "one": "{{count}} muscle group found",

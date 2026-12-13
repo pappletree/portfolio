@@ -1,1 +1,0 @@
-import{O as o,T as n,ca as a,ja as r}from"./chunk-FFXROS7R.js";var c=class t{nowState=r(Date.now());now=this.nowState.asReadonly();constructor(){let e=setInterval(()=>this.nowState.set(Date.now()),1e3);n(a).onDestroy(()=>clearInterval(e))}static \u0275fac=function(i){return new(i||t)};static \u0275prov=o({token:t,factory:t.\u0275fac,providedIn:"root"})};export{c as a};
