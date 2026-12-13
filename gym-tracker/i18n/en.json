@@ -266,7 +266,7 @@
       "title": "Progression",
       "set": "Set up progression",
       "remove": "Remove progression",
-      "hint": "Once you reach the maximum in every set, more weight is suggested when you finish the workout.",
+      "hint": "Each set that reaches the maximum gets more weight when you finish the workout.",
       "rep_min": "Reps min",
       "rep_max": "Reps max",
       "increment": "Increment ({{unit}})",
@@ -404,9 +404,10 @@
     "show_history": "Show history",
     "plan_update": {
       "apply": "Update plan “{{name}}” for the next workout",
-      "hint": "Takes over the values you achieved. If you hit the top of the rep range everywhere, the weight goes up.",
+      "hint": "Takes over the values you achieved. Where a set hit the top of the rep range, its weight goes up.",
       "progressed": "{{sign}}{{weight}}",
-      "set": "Set {{number}}"
+      "set": "Set {{number}}",
+      "set_progressed": "Weight increased"
     },
     "previous_hint": "From {{date}} – tap to take over",
     "effort_advice": {
@@ -414,7 +415,11 @@
       "keep": "Last time avg. {{effort}} – right in the target range.",
       "limit": "Last time avg. {{effort}} – at the limit, keep the weight.",
       "reps_increase": "Last time {{reps}} reps in every set – add weight.",
-      "reps_decrease": "Last time fewer than {{reps}} reps on average – lower the weight."
+      "reps_decrease": "Last time fewer than {{reps}} reps on average – lower the weight.",
+      "sets_increase": {
+        "one": "Last time {{reps}} reps in set {{sets}} – add weight there.",
+        "other": "Last time {{reps}} reps in sets {{sets}} – add weight there."
+      }
     },
     "expand": "Expand exercise",
     "collapse": "Collapse exercise",
@@ -447,7 +452,8 @@
     },
     "select_set": "Edit set {{number}} ({{exercise}})",
     "start": "Start",
-    "notes_available": "has a note"
+    "notes_available": "has a note",
+    "add_weight": "Add weight: reached the top of the rep range last time"
   },
   "history": {
     "detail_title": "Workout",
@@ -820,7 +826,7 @@
       "unit": "Weight unit",
       "unit_hint": "Weights are always stored in kg – switching only converts values, records and charts for display.",
       "rep_range": "Rep range",
-      "rep_range_hint": "For exercises without their own range in the plan. Reach the top in every set and the workout suggests more weight; fall below the bottom and it suggests less.",
+      "rep_range_hint": "For exercises without their own range in the plan. A set that reaches the top gets a tip for more weight; fall below the bottom and it suggests less.",
       "rep_range_min": "From",
       "rep_range_max": "To",
       "weekly_goal": "Weekly goal",
@@ -1049,6 +1055,7 @@
       "title": "Symbols",
       "record": "New personal record.",
       "progression": "Exercise improved over the last workout – measured by the estimated 1RM (from weight, reps and RIR), so more weight at fewer reps counts too. Body-weight exercises: added weight or reps; assisted ones: less assistance.",
+      "add_weight": "Next to the set number: this set reached the top of the rep range last time – add weight here.",
       "superset": "Superset: exercises in alternation. The rest starts after the last exercise of the round."
     },
     "tip": {

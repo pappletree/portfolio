@@ -266,7 +266,7 @@
       "title": "Progression",
       "set": "Progression festlegen",
       "remove": "Progression entfernen",
-      "hint": "Schaffst du in allen Sätzen das Maximum, wird beim Abschluss des Trainings mehr Gewicht vorgeschlagen.",
+      "hint": "Jeder Satz, der das Maximum schafft, bekommt beim Abschluss des Trainings mehr Gewicht.",
       "rep_min": "Wdh. min.",
       "rep_max": "Wdh. max.",
       "increment": "Steigerung ({{unit}})",
@@ -404,9 +404,10 @@
     "show_history": "Verlauf anzeigen",
     "plan_update": {
       "apply": "Plan „{{name}}“ für das nächste Training anpassen",
-      "hint": "Übernimmt deine geschafften Werte. Hast du überall die obere Wiederholungsgrenze erreicht, wird das Gewicht erhöht.",
+      "hint": "Übernimmt deine geschafften Werte. Wo ein Satz die obere Wiederholungsgrenze erreicht hat, wird dort das Gewicht erhöht.",
       "progressed": "{{sign}}{{weight}}",
-      "set": "Satz {{number}}"
+      "set": "Satz {{number}}",
+      "set_progressed": "Gewicht erhöht"
     },
     "previous_hint": "Vom {{date}} – antippen zum Übernehmen",
     "effort_advice": {
@@ -414,7 +415,11 @@
       "keep": "Letztes Mal Ø {{effort}} – im Zielbereich.",
       "limit": "Letztes Mal Ø {{effort}} – am Limit, Gewicht halten.",
       "reps_increase": "Letztes Mal {{reps}} Wdh. in allen Sätzen geschafft – Gewicht steigern.",
-      "reps_decrease": "Letztes Mal im Schnitt unter {{reps}} Wdh. – Gewicht senken."
+      "reps_decrease": "Letztes Mal im Schnitt unter {{reps}} Wdh. – Gewicht senken.",
+      "sets_increase": {
+        "one": "Letztes Mal {{reps}} Wdh. in Satz {{sets}} geschafft – dort Gewicht steigern.",
+        "other": "Letztes Mal {{reps}} Wdh. in den Sätzen {{sets}} geschafft – dort Gewicht steigern."
+      }
     },
     "expand": "Übung ausklappen",
     "collapse": "Übung einklappen",
@@ -447,7 +452,8 @@
     },
     "select_set": "Satz {{number}} bearbeiten ({{exercise}})",
     "start": "Start",
-    "notes_available": "Notiz vorhanden"
+    "notes_available": "Notiz vorhanden",
+    "add_weight": "Gewicht steigern: letztes Mal obere Wiederholungsgrenze erreicht"
   },
   "history": {
     "detail_title": "Training",
@@ -820,7 +826,7 @@
       "unit": "Gewichtseinheit",
       "unit_hint": "Gespeichert wird intern immer in kg – ein Wechsel rechnet alle Werte, Rekorde und Diagramme nur für die Anzeige um.",
       "rep_range": "Wiederholungsbereich",
-      "rep_range_hint": "Gilt für Übungen ohne eigenen Bereich im Plan. Schaffst du in allen Sätzen die obere Grenze, schlägt das Training mehr Gewicht vor, unter der unteren weniger.",
+      "rep_range_hint": "Gilt für Übungen ohne eigenen Bereich im Plan. Schafft ein Satz die obere Grenze, schlägt das Training dort mehr Gewicht vor; liegst du unter der unteren, weniger.",
       "rep_range_min": "Von",
       "rep_range_max": "Bis",
       "weekly_goal": "Wochenziel",
@@ -1049,6 +1055,7 @@
       "title": "Symbole",
       "record": "Neuer persönlicher Rekord.",
       "progression": "Übung gesteigert gegenüber dem letzten Training – gemessen am geschätzten 1RM (aus Gewicht, Wdh. und RIR), sodass auch mehr Gewicht bei weniger Wdh. zählt. Bei Körpergewicht: Zusatzgewicht bzw. Wdh., bei Unterstützung: weniger Unterstützung.",
+      "add_weight": "Neben der Satznummer: Dieser Satz hat letztes Mal die obere Grenze des Wiederholungsbereichs erreicht – steigere hier das Gewicht.",
       "superset": "Supersatz: Übungen im Wechsel. Die Pause startet nach der letzten Übung der Runde."
     },
     "tip": {
