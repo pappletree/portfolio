@@ -1,0 +1,82 @@
+PROPRIETARY LICENSE NOTICE - ALL RIGHTS RESERVED
+SPDX-License-Identifier: LicenseRef-Proprietary-NoAI
+
+Copyright (c) 2026 Patrick Abfalter. All rights reserved.
+Contact for permission requests: contact@patrick-abfalter.com
+
+This is not an open-source license.
+
+1. Scope
+"Work" means everything in this repository that was created by the copyright
+holder, including source code, documentation, configuration, designs, images
+and compiled output, in whole or in part, in every past and future version.
+Parts of the Work were created with the help of AI tools under the direction of
+the copyright holder. Rights are claimed to the extent that the law protects
+the Work.
+
+2. No license granted
+The Work may be read on the website where the copyright holder publishes it,
+and demos hosted by the copyright holder may be used in a browser as offered
+there. No other right is granted. In particular, without the prior written
+permission of the copyright holder, nobody may copy, download, modify,
+translate, merge, publish, distribute, sublicense, sell, run, deploy or
+otherwise use the Work, or create derivative works from it, for any purpose,
+whether private, educational, scientific or commercial.
+
+3. Reservation of rights: text and data mining, AI training
+The copyright holder expressly reserves all rights to reproduce and extract
+the Work for text and data mining, under Article 4(3) of Directive (EU)
+2019/790, Section 44b(3) of the German Copyright Act (UrhG) and equivalent
+provisions in other jurisdictions.
+
+Without prior written permission it is prohibited to collect, scrape, crawl,
+copy, store or otherwise use the Work, by automated or other means, in order to
+  a) train, pre-train, fine-tune, distill, test, evaluate or improve any
+     artificial intelligence or machine learning model or system, including
+     large language models and code generation tools;
+  b) create, extend or distribute datasets, embeddings or indexes for the
+     purposes in a); or
+  c) carry out text and data mining for any other purpose.
+
+This applies to every person, company, crawler and bot, whether named or not,
+including those operated by or for Anthropic, Amazon, Apple, ByteDance, Common
+Crawl, Google, Meta, Microsoft, Mistral AI, OpenAI, Perplexity and xAI.
+
+Deutsch: Der Rechteinhaber behält sich die Nutzung des Werkes für Text und
+Data Mining gemäß § 44b Abs. 3 UrhG ausdrücklich vor. Die Nutzung
+zum Training, zur Entwicklung oder zur Verbesserung von KI-Modellen ist
+untersagt.
+
+Machine-readable reservation:
+tdm-reservation: 1
+ai-training: disallow
+
+4. Rights that remain unaffected
+This notice does not limit
+  a) rights that mandatory law grants and that cannot be excluded;
+  b) rights that the copyright holder has granted to the operator of the
+     hosting platform and its users by accepting that platform's terms of
+     service (on GitHub: for example, viewing and forking within GitHub). Such
+     rights extend no further than those terms require; or
+  c) the copyright holder's own use of the Work, including with AI tools that
+     the copyright holder chooses, and use by service providers acting on the
+     copyright holder's instructions. Such use is not permission to train
+     models on the Work.
+
+5. Third-party material
+Libraries, fonts, images, texts, trademarks and other material belonging to
+third parties are not part of the Work. They remain subject to the rights and
+license terms of their respective owners.
+
+6. Liability
+The Work is made available for viewing only, free of charge and without any
+promise as to quality, accuracy or fitness for a purpose. The copyright holder
+is liable without limitation for intent and gross negligence, for injury to
+life, body or health, and wherever mandatory law requires it. Any further
+liability is excluded to the extent permitted by law.
+
+7. Final provisions
+Permission is valid only if the copyright holder grants it in writing (email
+is sufficient). Not enforcing a right is not a waiver of it. If a provision is
+invalid, the remaining provisions stay in effect. German law applies,
+excluding its conflict-of-law rules, to the extent permitted by law.

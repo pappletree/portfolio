@@ -60,6 +60,12 @@ excerpts from the real code. Every app also has a demo with sample data.
 The excerpts are copied from the private repositories, sometimes shortened (marked with `// …`).
 They show the code as it is, not code written for this page.
 
+### License
+
+Proprietary, all rights reserved: you are welcome to read this repository and try the demos. Any
+other use, text and data mining and AI training are prohibited without written permission. See
+[LICENSE](LICENSE).
+
 ## Deutsch
 
 Ich bin Patrick, ein leidenschaftlicher Techie und seit knapp neun Jahren Fullstack-Entwickler.
@@ -121,3 +127,9 @@ Demo mit Beispieldaten.
 Die Auszüge stammen aus den privaten Repositories, teils gekürzt (markiert mit `// …`). Sie
 zeigen den Code, wie er ist – keinen Code, der für diese Seite geschrieben wurde. Code und
 Kommentare sind, wie in allen meinen Projekten, auf Englisch.
+
+### Lizenz
+
+Proprietär, alle Rechte vorbehalten: Lesen und Ausprobieren der Demos ist willkommen. Jede andere
+Nutzung sowie Text und Data Mining und KI-Training sind ohne schriftliche Erlaubnis untersagt.
+Siehe [LICENSE](LICENSE).
